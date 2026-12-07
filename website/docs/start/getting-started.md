@@ -186,6 +186,9 @@ Install `react-native-loom` and every `@react-native-loom/*` package in the app'
 
 Run `npx loom doctor` in CI: it exits 1 when the app and Loom do not match. Android builds download Loom's prebuilt from Maven Central; set `LOOM_MAVEN_REPOSITORY` to a directory or URL to use a mirror. `node_modules/.loom` is rebuilt from `node_modules` by `loom materialize`, so it needs no caching of its own.
 
+If the app uses Reanimated or `react-native-worklets`, also enable Worklets Bundle Mode. It is required:
+[Reanimated](/docs/motion/reanimated#worklets-bundle-mode-is-required).
+
 ## Check it
 
 ```sh
