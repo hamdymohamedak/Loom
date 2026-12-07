@@ -1,12 +1,12 @@
 # Contributing to Loom
 
-Thank you for contributing to Loom. Before making changes, read [ARCHITECTURE.md](ARCHITECTURE.md)
-to understand how the JavaScript renderer, C++ core, platform hosts, Babel plugin, and override
-system fit together.
+Thank you for contributing to Loom. Before making changes, read the
+[architecture overview](website/architecture/overview.md) to understand how the JavaScript renderer,
+C++ core, platform hosts, Babel plugin, and override system fit together.
 
 ## Prerequisites
 
-- **Node.js** `>= 20` and **Yarn** (`1.22.x`)
+- **Node.js** `>= 20` and **Yarn 1** (classic)
 - **Android**: Android SDK, NDK/CMake (matching React Native's pinned versions), and an emulator or
   device for Android verification
 - **iOS**: macOS with Xcode, CocoaPods, and an iOS simulator for iOS verification
@@ -21,8 +21,6 @@ system fit together.
 - `apps/loom-compat-app/`: Compatibility suite covering third-party React Native libraries.
 - `apps/loom-bench-app/`: Benchmark suite for verifying rendering and startup performance.
 - `website/`: VitePress documentation site (`cd website && npm run dev`).
-
-See [ARCHITECTURE.md](ARCHITECTURE.md) for the full directory map.
 
 ## Working with overrides
 
