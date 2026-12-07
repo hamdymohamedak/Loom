@@ -1,0 +1,100 @@
+# Dependencies & package manager caches
+node_modules/
+vendor/
+Pods/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/install-state.gz
+
+# Lockfiles
+yarn.lock
+package-lock.json
+pnpm-lock.yaml
+Gemfile.lock
+Podfile.lock
+
+# Loom materialized outputs, snapshots & local scratch
+.loom/
+.local/
+loom-snapshots/
+apps/loom-compat-app/ios/.variant
+
+# Website / VitePress build output & cache
+website/.vitepress/dist/
+website/.vitepress/cache/
+
+# Android / Gradle / C++ native build artifacts
+.gradle/
+.cxx/
+.kotlin/
+build/
+local.properties
+*.hprof
+*.apk
+*.aab
+*.aar
+*.keystore
+**/gradle/wrapper/gradle-wrapper.jar
+
+# iOS / Xcode build artifacts & user metadata
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcarchive
+*.ipa
+*.dSYM/
+*.hmap
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.xccheckout
+*.moved-aside
+**/.xcode.env.local
+
+# Metro / React Native bundle & watcher caches
+.metro-health-check*
+.watchman-cookie*
+*.jsbundle
+*.jsbundle.map
+
+# Test, coverage, benchmark & fastlane outputs
+coverage/
+reports/
+**/fastlane/report.xml
+**/fastlane/Preview.html
+**/fastlane/screenshots/
+**/fastlane/test_output/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Brand & binary/media assets
+brand/
+apps/loom-bench-app/server/assets/showcase/photos/
+apps/loom-bench-app/server/assets/showcase/avatars/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.ico
+*.mp4
+*.mov
+*.ttf
+*.otf
+*.woff
+*.woff2
+*.zip
+*.tar.gz
+
+# Python, editors & OS files
+__pycache__/
+*.pyc
+.DS_Store
+.idea/
+.vscode/
+*.iml
