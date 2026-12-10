@@ -126,11 +126,14 @@ library, publishes numbers to. Each channel is a native value like `scroll.y`, s
 without JavaScript running per frame.
 
 ```tsx
+import {useEffect} from 'react';
 import {useSource} from 'react-native-loom';
 
 function Meter({level}: {level: number}) {
   const meter = useSource('app.meter', ['level']);
-  meter.set('level', level); // publish from JavaScript, as often as you like
+  useEffect(() => {
+    meter.set('level', level); // publish from JavaScript, as often as you like
+  }, [level]);
   return <View style={{width: meter.level.interpolate([0, 1], [20, 220])}} />;
 }
 ```

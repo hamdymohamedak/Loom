@@ -31,6 +31,10 @@ between rows:
 />
 ```
 
+## Inverted lists
+
+`inverted` flips the list as FlatList does, so the first item sits at the bottom. It cannot be combined with sticky rows or `reorderable`. For a chat, `alignItemsAtEnd` and `maintainScrollAtEnd` keep the normal order ([Chats](/guide/lists/scrolling#chats)).
+
 ## Masonry
 
 Add `masonry` to a grid, and each item goes into the shortest column instead of a row. Use it for items

@@ -47,6 +47,3 @@ default in a React Native app.
 ## Comparing the two renderers
 
 Each renderer needs its own build: bundle one with the default and one with `jsRenderer: 'fabric'`.
-On a low-end phone, alternate the two (A, B, A, B) in one sitting rather than running all of A and
-then all of B: these phones slow down by 15 to 20 percent as they warm up, which is bigger than many
-of the differences you want to see.

@@ -10,6 +10,12 @@ aside: false
 the view bends with it (text, images, buttons, drawings), but it all stays real and touchable. Only the
 pixels move.
 
+## Where it works
+
+- **Android:** Android 13 and later, except `warp.curl`, which works on every version. Older versions draw
+  the view without the effect.
+- **iOS:** the view is drawn to a picture and a shader bends it.
+
 ```tsx
 import {Image, Text, View} from 'react-native';
 import {useTouchSource, warp} from 'react-native-loom';
@@ -33,8 +39,7 @@ or `clock`, so an effect can follow your finger, the clock or a scroll with no J
 Lengths are in points.
 
 ::: tip TypeScript
-`warp` is part of Loom's opt-in types: `loom setup` makes `tsconfig.json` extend
-`./node_modules/.loom/tsconfig.json` ([Prop types](/reference/build-tools#prop-types)).
+These types are opt-in: add Loom's `tsconfig.json` entry ([Prop types](/reference/build-tools#prop-types)).
 :::
 
 ## The effects
@@ -113,11 +118,11 @@ const film = paint(() => [
   roundRect({w: W, h: H, radius: H / 2, fill: linear([0, 0], [W, H], ['rgba(255,255,255,0.6)', 'rgba(255,255,255,0.05)'])}),
 ]);
 
-export function SaveButton() {
+export function SaveButton({onSave}: {onSave: () => void}) {
   const pan = usePanSource({release: {snapX: [-W, 0]}});
   return (
     <View style={{width: W, height: H}}>
-      <Button title="Save" />
+      <Button title="Save" onPress={onSave} />
       <View
         onTouchStart={pan}
         paint={film}
@@ -176,12 +181,6 @@ the background and the children, and the whole picture is warped.
 
 Every effect takes `fps`, for example `warp.wave({fps: 30})`: the most frames a second it redraws while it
 animates. A warp that is off screen, hidden, or scrolled out of its list draws nothing.
-
-## Where it works
-
-- **Android:** Android 13 and later, except `warp.curl`, which works on every version. Older versions draw
-  the view without the effect.
-- **iOS:** the view is drawn to a picture and a shader bends it.
 
 ## Cost
 

@@ -97,8 +97,7 @@ move](/guide/motion/paint-interaction) explains moving numbers, the clock and mo
 behind and in front of the text. On a `ScrollView` it stays fixed to the box while the content scrolls.
 
 ::: tip TypeScript
-Loom's props are opt-in types. `loom setup` adds them for you: it makes `tsconfig.json` extend
-`./node_modules/.loom/tsconfig.json` ([Prop types](/reference/build-tools#prop-types)).
+These types are opt-in: add Loom's `tsconfig.json` entry ([Prop types](/reference/build-tools#prop-types)).
 :::
 
 ## Where to go next

@@ -29,9 +29,7 @@ npm install --save-exact @react-native-loom/transitions@<react-native-loom versi
 ```
 
 ::: tip TypeScript
-Loom's additions to React Native's types are opt-in: `loom setup` makes `tsconfig.json` extend
-`./node_modules/.loom/tsconfig.json` ([Prop types](/reference/build-tools#prop-types)). Without it, React
-Native's types stay as they are.
+These types are opt-in: add Loom's `tsconfig.json` entry ([Prop types](/reference/build-tools#prop-types)).
 :::
 
 What animates: `opacity`, `backgroundColor`, `borderColor`, `borderRadius`, `transform`, the view's

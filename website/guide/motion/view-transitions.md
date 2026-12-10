@@ -9,13 +9,20 @@ Wrap what should animate and make the update a transition (`startTransition`, `u
 or a Suspense reveal):
 
 ```tsx
-import {startTransition, ViewTransition} from 'react';
+import {startTransition, useState, ViewTransition} from 'react';
+import {Button, View} from 'react-native';
 
-<ViewTransition name="card">
-  <View style={open ? styles.cardOpen : styles.card} />
-</ViewTransition>
-
-startTransition(() => setOpen(true));
+function Card() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <ViewTransition name="card">
+        <View style={open ? styles.cardOpen : styles.card} />
+      </ViewTransition>
+      <Button title="Open" onPress={() => startTransition(() => setOpen(true))} />
+    </>
+  );
+}
 ```
 
 | Case | What you see |
@@ -30,7 +37,7 @@ startTransition(() => setOpen(true));
   LegendList or FlatList. In a list that recycles cells (FlashList, LegendList), give it
   `name={`row-${item.id}`}` so a reused cell is a new item rather than a moved one.
 - Old views are captured on the UI thread right before the commit mounts, and the new ones animate
-  with Core Animation, so nothing runs in JavaScript during the animation and React never waits for a
+  with the platform's animation system, so nothing runs in JavaScript during the animation and React never waits for a
   layout. Reduced motion turns it off.
 
 ## Timing with classes

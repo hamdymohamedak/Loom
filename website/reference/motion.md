@@ -144,6 +144,48 @@ Draws shapes, gradients and text behind and in front of a view's children, on `V
 Distorts a view and its children on the GPU: `warp.ripple`, `warp.wave`, `warp.pinch` and the other
 effects, and `warp.curl`, which peels the view back. Guide: [Warping views](/guide/motion/warp).
 
+### `useTouchSource`
+
+The touch on the `View` that holds the paint, as `x`, `y`, `down` (1 while a finger is down), `vx` and `vy` (points per second), `taps` (the last 8 touch-downs, newest first, for a second) and `trail` (the last 48 positions while touching, for a second). It only observes: the view's children and handlers work as before. Guide: [Making paint move](/guide/motion/paint-interaction).
+
+<p class="api-meta"><code>useTouchSource(): LoomTouchSource</code></p>
+
+### `createTouchSource`
+
+The same source made outside a component.
+
+<p class="api-meta"><code>createTouchSource(): LoomTouchSource</code></p>
+
+### `useMotionSource`
+
+The device's motion, read on the UI thread with no JavaScript per sample: `gravity` and `rotation` (each with `x`, `y`, `z`; gravity in g, rotation in rad/s) and `shake` (0 at rest, above 1 for a hard shake, falling back within a second). The sensors run only while something reads them.
+
+<p class="api-meta"><code>useMotionSource(): LoomMotionSource</code></p>
+
+### `clock`
+
+Seconds since the view first drew. A paint that reads it redraws every frame.
+
+<p class="api-meta"><code>clock: LoomNativeValue</code></p>
+
+### `size`
+
+The width and height of the view being drawn, as `size.w` and `size.h`.
+
+<p class="api-meta"><code>size: &#123;w: LoomNativeValue; h: LoomNativeValue&#125;</code></p>
+
+### `noise`
+
+Smooth noise from -1 to 1 of one number or two, computed on the UI thread: `noise(clock.multiply(0.8))`.
+
+<p class="api-meta"><code>noise(x, y?): LoomNativeValue</code></p>
+
+### `toImage`
+
+Renders a `paint` to an image file, bleed included, and resolves with its `uri`, `width` and `height`. Moving numbers are saved as they are at that moment. The file is written to the app's cache directory (`loom-paint` inside the iOS Caches folder; the Android cache directory) and Loom does not delete it: move or delete it when you are done.
+
+<p class="api-meta"><code>toImage(paint, &#123;width, height, scale?, format?: 'png' | 'jpeg', quality?&#125;): Promise&lt;LoomImage&gt;</code></p>
+
 ## Types
 
 - **`LoomTransition`**: `number | LoomTransitionTiming | ReadonlyArray<LoomTransitionTiming>`.

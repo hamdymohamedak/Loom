@@ -49,6 +49,8 @@ const styles = StyleSheet.create({
 });
 ```
 
+LoomList grows and shrinks to the space its parent gives it, so put it in a parent with a bounded height, such as a screen container with `flex: 1`.
+
 `keyExtractor` is required. Keys identify items across data changes, so they must be unique and
 stable: a message keeps its key when the list around it changes.
 

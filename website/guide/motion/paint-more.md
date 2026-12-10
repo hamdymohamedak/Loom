@@ -60,7 +60,7 @@ export function Card() {
 What keeps a part from being built ahead of time: a prop, a hook result (a touch source, a signal), a call
 to a function that is not one of Loom's drawing functions or a pure helper in the same file, `Math.random`,
 `Date`, a `let` variable, and a constant the file changes somewhere (such as an array it pushes to). That
-part simply stays code and works as before, so nothing a drawing can do is lost. If the compiler cannot
+part stays code and works as before, so nothing a drawing can do is lost. If the compiler cannot
 build something, for example because a value is not valid, it leaves it alone and you see the error at run
 time as usual.
 
@@ -83,7 +83,7 @@ const {uri, width, height} = await toImage(card, {width: 600, height: 400, scale
 ```
 
 It renders a `paint` to a file, including its bleed. `format` is `'png'` (default) or `'jpeg'`
-(with `quality`). Moving numbers are saved as they are at that moment.
+(with `quality`). Moving numbers are saved as they are at that moment. The file goes to the app's cache directory and Loom does not delete it; move or delete it when you are done.
 
 ## Limits
 

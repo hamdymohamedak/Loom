@@ -28,7 +28,7 @@ JavaScript side:
 - **It renders two fibers for each `View` and `Text`.** The component you import wraps the native
   component, so React does twice the reconciliation work for the most common elements.
 
-None of this is wrong; it is the cost of the design. It just isn't the cheapest way to tell native
+None of this is wrong; it is the cost of the design. It isn't the cheapest way to tell native
 "these three props changed".
 
 ::: tip Think of building a house

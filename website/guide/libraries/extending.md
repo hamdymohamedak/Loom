@@ -4,7 +4,7 @@ aside: false
 
 # Adding props and style keys
 
-A library can add a prop to React Native's own components, or a key to the style object, and say what it does. A `css` prop on every `View`, a `glow` style key, a `marginX` shorthand: none of them needs a change to Loom or to React Native. This needs `LOOM_API_VERSION >= 1`.
+A library can add a prop to React Native's own components, or a key to the style object, and say what it does. A `css` prop on every `View`, a `glow` style key, a `marginX` shorthand: none of them needs a change to Loom or to React Native. An app can use the JavaScript form for its own shorthands. This needs `LOOM_API_VERSION >= 1`.
 
 A prop is defined once in JavaScript, so React passes it on, and can be expanded there with no native code. When it has to react to the window, animate, or run on many views, the same prop is defined natively too. Native is the recommended place for anything past a shorthand.
 

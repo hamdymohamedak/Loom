@@ -32,6 +32,13 @@ render; a read in a component's body renders it again. See [The compiler](/guide
 
 Records how each component's props reach its views, so LoomList binds recycled cells natively. Outside a LoomList the added props are `undefined`.
 
+In a release bundle, it records bindings only for the components a list can show in a cell: the ones its
+`renderItem`, section and header props render, the app files those import, and the packages they use.
+The rest of the app compiles as plain components, so it adds nothing to the bundle. A render prop
+the compiler can't follow, such as a `renderItem` passed in through a component's props, keeps the
+bindings for every component. A component it misses still renders in a cell, from JavaScript.
+
+
 <p class="api-meta"><code>boolean</code> · default <code>true</code></p>
 
 ### `fold`

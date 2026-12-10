@@ -63,7 +63,7 @@ export function Likes() {
 
 The second read decides which elements exist, so a binding can't express it. The plugin makes the
 component track the values its body reads instead, and `Likes` renders again whenever `likes`
-changes, just as it would with `useState`. The first text is still a binding.
+changes, as it would with `useState`. The first text is still a binding.
 
 To render only when the badge actually appears or disappears, not on every like, derive the
 condition and read that:

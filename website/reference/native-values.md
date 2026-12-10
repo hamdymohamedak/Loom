@@ -23,7 +23,7 @@ keyboard), with no JavaScript. Put it straight in a style. Guide:
 ### `useScrollSource`
 
 A scroll view's content offset as `x` and `y`. Give it to a ScrollView, FlashList, LegendList or
-FlatList as `onScroll`.
+FlatList as `onScroll`. A `LoomList` scrolls with its own native scroller, which does not publish into a scroll source; use the list's `onScroll`, which reports the content offset to JavaScript.
 
 <p class="api-meta"><code>useScrollSource(): LoomScrollSource</code></p>
 

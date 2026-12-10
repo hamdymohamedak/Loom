@@ -49,7 +49,7 @@ input, selection, likes.
 With Loom state, a change follows the reads. Loom knows which views showed the value, so it updates
 those views and nothing else: no component renders and React compares nothing. When a component's
 own logic depends on the value (which screen to show, whether a branch exists), that component, and
-only that one, renders again, just as it would with React state.
+only that one, renders again, as it would with React state.
 
 ## The pieces
 
@@ -64,8 +64,6 @@ only that one, renders again, just as it would with React state.
 You read values the way you read any variable. Where the read happens decides what updates; that is
 the one idea to learn ([Reading values](/guide/state/reading)). The Babel plugin makes it work
 ([The compiler](/guide/state/compiler)).
-
-<LoomDiagram name="readsites" />
 
 ## Requirements
 

@@ -21,9 +21,7 @@ flash of the wrong layout.
 ```
 
 ::: tip TypeScript
-Loom's additions to React Native's types are opt-in: `loom setup` makes `tsconfig.json` extend
-`./node_modules/.loom/tsconfig.json` ([Prop types](/reference/build-tools#prop-types)). Without it, React
-Native's types stay as they are.
+These types are opt-in: add Loom's `tsconfig.json` entry ([Prop types](/reference/build-tools#prop-types)).
 :::
 
 - An entry applies while the parent's content size (inside its padding and border) is within every
@@ -42,13 +40,14 @@ Native's types stay as they are.
 
 ```tsx
 const [layout, onLayout] = useLayout();
+const label = useLoomComputed(() => `${Math.round(layout.value.width)} pt wide`);
 
 <View onLayout={onLayout}>
-  <Text>{useLoomComputed(() => `${Math.round(layout.value.width)} pt wide`)}</Text>
+  <Text>{label}</Text>
 </View>
 ```
 
 Binding the signal, or a computed value of it, updates only what shows it. The component doesn't
 render again. It's zeros until the first layout.
 
-`when` needs the Loom JS renderer. `useLayout` works everywhere.
+`when` also takes `colorScheme` and `reduceMotion` conditions ([Interaction states](/guide/motion/interaction-states)). It needs the Loom JS renderer. `useLayout` works everywhere.

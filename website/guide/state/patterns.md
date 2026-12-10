@@ -116,8 +116,8 @@ and native patches the views ([Native updates](/guide/state/native)).
 
 ## Animations and gestures
 
-Continuous animation and gesture-driven motion belong on the UI thread, which is what
-[Reanimated](/guide/motion/reanimated) is for. Use Loom state for the state the animation starts from and
+Continuous animation and gesture-driven motion belong on the UI thread: use Loom's [transitions](/guide/motion/style-transitions) and [native values](/guide/motion/native-values), or
+[Reanimated](/guide/motion/reanimated). Use Loom state for the state the animation starts from and
 ends at (open or closed, the selected tab), and for values shown in text.
 
 ## Context
@@ -170,7 +170,5 @@ only hears the result, so a signal `value` never has to undo a keystroke:
 `'alphanumeric'`.
 
 ::: tip TypeScript
-Loom's additions to React Native's types are opt-in: `loom setup` makes `tsconfig.json` extend
-`./node_modules/.loom/tsconfig.json` ([Prop types](/reference/build-tools#prop-types)). Without it, React
-Native's types stay as they are.
+These types are opt-in: add Loom's `tsconfig.json` entry ([Prop types](/reference/build-tools#prop-types)).
 :::

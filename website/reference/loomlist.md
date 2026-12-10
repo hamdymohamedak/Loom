@@ -312,6 +312,20 @@ animate back to your data's order.
 onReorder={({fromIndex, toIndex}) => setItems(items => move(items, fromIndex, toIndex))}
 ```
 
+## Library components
+
+### `registerListAdapter`
+
+Makes a library component bindable in rows, so a prop built from the item follows the item natively as cells recycle. Without an adapter, a row that passes a library component item data falls back to values mode. `props` says, per prop, `true` (it follows the item through the adapter) or the reason it cannot; `host(provenance, hostProps)` runs on the component's native view with the props it rendered and returns that view's bindings as `[key, program]` pairs (`style.<key>` for a style key), throwing for a form it cannot express. The native view must receive the component's `loomProps`, which most components pass through to it. `rest` gives the reason for any prop `props` does not list.
+
+<p class="api-meta"><code>registerListAdapter(Component, &#123;props, rest?, host&#125;)</code></p>
+
+### `registerListProcessor`
+
+Registers a named function that computes a value in JavaScript per item for a native prop. It must be a pure function of its input.
+
+<p class="api-meta"><code>registerListProcessor(name: string, fn: (value) =&gt; value)</code></p>
+
 ## Ref handle
 
 `LoomListHandle`, from `ref`.

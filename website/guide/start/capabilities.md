@@ -95,6 +95,10 @@ view back like a sticker. [Warping views](/guide/motion/warp)
 - **Screens that open at once.** Snapshot or prerender any screen, so a second visit shows its content
   immediately. [Screens that open at once](/guide/startup/screens)
 
+## Your own props
+
+- **Shorthands.** `defineProp` and `defineStyle` add a prop or a style key of your own, such as `size` for width and height, in JavaScript with no native code. [Adding props and style keys](/guide/libraries/extending)
+
 ## Performance tools
 
 - **Performance reporter.** Launch timings, long frames by phase and a JavaScript profile, in release

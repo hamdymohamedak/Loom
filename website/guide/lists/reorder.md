@@ -22,7 +22,7 @@ JavaScript is told once, at the drop.
 
 `tasks` is React state here, and `move` returns a new array with the item moved. When the data is a Loom store, change it in place instead: `const [moved] = tasks.splice(fromIndex, 1); tasks.splice(toIndex, 0, moved);`.
 
-A long press lifts a row. When the user drops it, `onReorder` reports the item's key, where it was and
+A long press anywhere on a row lifts it; there is no separate drag handle. When the user drops it, `onReorder` reports the item's key, where it was and
 where it went (and, in a list with sections, which section it went to).
 
 ## Confirming the move

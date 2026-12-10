@@ -5,7 +5,9 @@ out and rasterizes every paragraph in `drawRect:` on the main thread, every time
 Loom moves that work to a background queue in the common case, and keeps it on the main thread
 where moving it would show.
 
-## What draws where
+## iOS
+
+### What draws where
 
 | A paragraph…                                                                           | Drawn                                 | What you see                              |
 | -------------------------------------------------------------------------------------- | ------------------------------------- | ----------------------------------------- |
@@ -22,28 +24,13 @@ view still has the size it was drawn for, so text is never shown stretched, clip
 place. Background drawings use an 8-bit bitmap unless the text uses a color outside sRGB
 (Display P3), matching what UIKit's own backing stores do.
 
-## Android
-
-On Android (10 and later) a paragraph's text is recorded into a `RenderNode` on a background thread,
-from the layout Loom already prepared off the main thread; the view then draws that recording with
-one call instead of recording every glyph run on the main thread.
-
-| A paragraph…                                                       | Drawn                                 |
-| ------------------------------------------------------------------ | ------------------------------------- |
-| changes its text but keeps its size                                | in the background, a frame later      |
-| appears for the first time                                         | in the background, a frame later      |
-| changes size                                                       | waits for its recording, same frame   |
-| is selectable, has clickable spans, or spans that draw themselves  | on the main thread                    |
-
-On Android it has no release switch: `adb shell setprop debug.loom.async_text 0` turns it off in a debug build (read at launch). `Loom.asyncText` switches it on iOS.
-
-## Cost
+### Cost
 
 Moving the drawing off the main thread cuts main-thread time when many labels change at once.
 
-## Switching it off
+### Switching it off
 
-Asynchronous text is on with the Loom renderer. Two switches, read once at launch from
+Asynchronous text is on with the Loom renderer. `Loom.asyncText` switches it while the app runs. Two switches, read once at launch from
 `NSUserDefaults` (so they also work as launch arguments):
 
 - **`LoomAsyncText`** (default `YES`): `NO` draws all text synchronously, as React Native does.
@@ -60,5 +47,17 @@ Asynchronous text is on with the Loom renderer. Two switches, read once at launc
 UserDefaults.standard.set(false, forKey: "LoomAsyncTextFirstDraw")
 ```
 
-At compile time, `LOOM_IOS_ASYNC_TEXT=0` removes the feature and
-`LOOM_IOS_ASYNC_TEXT_FIRST_DRAW=0` changes the first-draw default.
+## Android
+
+On Android (10 and later) a paragraph's text is recorded into a `RenderNode` on a background thread,
+from the layout Loom already prepared off the main thread; the view then draws that recording with
+one call instead of recording every glyph run on the main thread.
+
+| A paragraph…                                                       | Drawn                                 |
+| ------------------------------------------------------------------ | ------------------------------------- |
+| changes its text but keeps its size                                | in the background, a frame later      |
+| appears for the first time                                         | in the background, a frame later      |
+| changes size                                                       | waits for its recording, same frame   |
+| is selectable, has clickable spans, or spans that draw themselves  | on the main thread                    |
+
+It has no release switch: `adb shell setprop debug.loom.async_text 0` turns it off in a debug build (read at launch).

@@ -130,7 +130,7 @@ A ref to a view inside a row points at the cell, whichever item it shows.
 ## Images
 
 React Native's `Image` binds natively, so a `source` built from the item (`{uri: item.avatarUrl}`) changes the image as rows
-recycle. Image components from libraries need an adapter to bind; without one, a row that passes them
+recycle. Image components from libraries need an adapter to bind ([`registerListAdapter`](/reference/loomlist#registerlistadapter)); without one, a row that passes them
 item data falls back to values mode.
 
 ## Animating inserts and removals
