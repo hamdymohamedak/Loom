@@ -2,7 +2,7 @@
 aside: false
 ---
 
-# Loom state
+# Why Loom state
 
 Loom state is a way to hold values that change often (a count, a progress value, the text in a
 field, a user's profile) so that a change reaches exactly the views that show it, without React

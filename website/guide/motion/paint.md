@@ -77,15 +77,15 @@ export function Follow() {
 }
 ```
 
-A red dot follows your finger. `touch.x` and `touch.y` are moving numbers: they change on their own as
+A red dot follows your finger. `touch.x` and `touch.y` are native values: they change on their own as
 you drag, and the dot follows them without your component re-rendering. [Making paint
-move](/guide/motion/paint-interaction) explains moving numbers, the clock and more.
+move](/guide/motion/paint-interaction) explains native values, the clock and more.
 
 ## How it works, in plain words
 
 - The function you give `paint` runs once per render and returns a list of shapes. It does not run on
   every frame.
-- Anything that should change over time is a moving number inside the list. Loom updates those
+- Anything that should change over time is a native value inside the list. Loom updates those
   natively every frame, so animations stay smooth even when JavaScript is busy.
 - The drawing sits behind the view's children. Put shapes in `above([...])` to draw them in front.
 - Painting does not change the view's layout, its touches or its accessibility.

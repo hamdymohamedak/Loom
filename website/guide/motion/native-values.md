@@ -4,7 +4,7 @@ aside: false
 
 # Scroll, gesture, pointer and keyboard values
 
-A native source is a value the UI thread produces: a scroll offset, a finger's pan, a pinch, the
+A native value is a number the UI thread produces: a scroll offset, a finger's pan, a pinch, the
 keyboard height. Styles computed from it update natively in the same frame, without JavaScript and without a
 React render. Collapsing headers, parallax and views riding on the keyboard need no animation library.
 

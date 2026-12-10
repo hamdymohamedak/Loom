@@ -2,7 +2,7 @@
 aside: false
 ---
 
-# Why a new JS renderer
+# The Loom JS renderer
 
 React itself doesn't know about native views. A small piece of code called the *renderer* sits
 between React and the platform. React tells it what changed, and it tells the platform. React

@@ -34,7 +34,7 @@ export function Cover({cover}: {cover: number}) {
 Touch the card and it bulges under your finger. You pick an effect (`warp.pinch` here), give it numbers,
 and put it in the `warp` prop.
 
-Every number in an effect can be a [moving number](/guide/motion/paint-interaction), like `touch.x` above
+Every number in an effect can be a [native value](/guide/motion/paint-interaction), like `touch.x` above
 or `clock`, so an effect can follow your finger, the clock or a scroll with no JavaScript per frame.
 Lengths are in points.
 

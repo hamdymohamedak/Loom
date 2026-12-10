@@ -82,7 +82,7 @@ Colors that go around `center` like a color wheel, starting at `start` degrees.
 ### `color(value).alpha(n)`
 
 The same color with transparency `n` from 0 to 1. `color(value).mix(other, t)` blends two colors, and
-`t` can be a moving number so the color changes over time.
+`t` can be a native value so the color changes over time.
 
 ## Groups
 

@@ -7,9 +7,9 @@ aside: false
 A drawing can move by itself, follow your finger, react to taps or tilt with the phone. None of it needs
 your component to re-render, so it stays smooth even when your JavaScript is busy.
 
-## Moving numbers
+## Native values
 
-A normal number is fixed the moment you write it. A **moving number** (Loom calls it a native value) is a
+A normal number is fixed the moment you write it. A **native value** (a "moving number", in plain words) is a
 number that changes on its own, every frame. You can use one anywhere a number or a color goes inside a
 drawing. The simplest is `clock`, the seconds since the view first drew:
 
@@ -28,7 +28,7 @@ Read it from right to left: `clock.loop(2000)` goes from 0 to 1 every 2000 milli
 `.lerp(30, 270)` turns that into a position between 30 and 270. So the circle slides across and starts
 over.
 
-You cannot use `+` or `*` on a moving number, so it has methods instead:
+You cannot use `+` or `*` on a native value, so it has methods instead:
 
 - **Math:** `add`, `sub`, `mul`, `div`, `min`, `max`, `clamp(low, high)` and `mod`. For example,
   `w.div(2)` is half the width.
@@ -38,7 +38,7 @@ You cannot use `+` or `*` on a moving number, so it has methods instead:
 - **Time helpers:** `loop(ms)` repeats every `ms` milliseconds, `progress(ms)` goes from 0 to 1 over `ms`,
   `lerp(a, b)` turns a fraction from 0 to 1 into a value between `a` and `b`, and `fade(n)` turns a fraction into a value that starts at `n` and falls to 0, which is handy for fading something out.
 
-`w` and `h` in `paint(({w, h}) => ...)` are moving numbers too: they hold the view's size and follow it
+`w` and `h` in `paint(({w, h}) => ...)` are native values too: they hold the view's size and follow it
 when it changes. Use `w.div(2)`, not `w / 2`.
 
 A [Loom signal](/guide/state/) works the same way: put it in a drawing and the drawing follows it.
@@ -60,7 +60,7 @@ Give it a second number to walk through a field of noise.
 
 ## Follow the finger: `useTouchSource`
 
-`useTouchSource()` gives you the touch on the view as moving numbers:
+`useTouchSource()` gives you the touch on the view as native values:
 
 - `x`, `y`: where the finger is.
 - `down`: 1 while a finger is down, 0 otherwise.
@@ -143,7 +143,7 @@ paint(() => [
 
 ## Tilt and shake: `useMotionSource`
 
-The phone's motion sensors, as moving numbers:
+The phone's motion sensors, as native values:
 
 - `gravity.x`, `gravity.y`, `gravity.z`: which way is down, in g. Holding the phone upright in portrait
   gives `y = -1`, lying face up gives `z = -1`, and tilting it to the right makes `x` positive.

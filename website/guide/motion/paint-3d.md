@@ -52,7 +52,7 @@ This is a normal view transform, so it works on any view, with or without `paint
 
 ## Tilt with scrolling
 
-Any [native source](/guide/motion/native-values) can drive the tilt. This header tips back as you scroll:
+Any [native value](/guide/motion/native-values) can drive the tilt. This header tips back as you scroll:
 
 ```tsx
 import {ScrollView, View} from 'react-native';

@@ -1,4 +1,4 @@
-# Large updates and transitions
+# Large updates
 
 With JavaScript on the main thread, rendering competes with drawing. Loom keeps frames
 flowing for work that can be split:

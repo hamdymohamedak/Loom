@@ -1,4 +1,4 @@
-# Expo plugin options
+# Expo plugin
 
 The `react-native-loom` config plugin applies Loom's Android, iOS and Metro edits on every
 `npx expo prebuild` and writes the startup settings. Read this page for the meaning and default of

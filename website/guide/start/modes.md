@@ -11,7 +11,7 @@ loom.js=background   # default
 loom.js=main
 ```
 
-## Loom's JS thread mode
+## Background mode
 
 Background mode keeps React Native's threading, but most of what makes React Native's JS thread slow
 is gone:
@@ -201,7 +201,7 @@ debug render is often under a frame in release.
 ## Tricks for background mode
 
 Loom already takes layout, text and diffing off the JS thread (see
-[Loom's JS thread mode](#loom-s-js-thread-mode)), so what is left there is your own JavaScript. The work
+[Background mode](#background-mode)), so what is left there is your own JavaScript. The work
 that causes jank on the main thread causes stale content here, so most of the tricks above apply too.
 Specific to background mode:
 

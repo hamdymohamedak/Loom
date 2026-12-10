@@ -2,7 +2,7 @@
 aside: false
 ---
 
-# LoomList
+# Why LoomList
 
 LoomList is a list component whose scrolling runs no JavaScript. Rows are ordinary React components;
 Loom renders a few of each kind once and then reuses them natively for every item that scrolls into
