@@ -52,6 +52,7 @@ export const sidebar = {
         {text: 'Layouts', link: '/guide/lists/layouts'},
         {text: 'Scrolling', link: '/guide/lists/scrolling'},
         {text: 'Reordering', link: '/guide/lists/reorder'},
+      {text: 'Accessibility and right-to-left', link: '/guide/lists/accessibility'},
         {text: 'Coming from FlatList', link: '/guide/lists/from-flatlist'},
       ],
     },
