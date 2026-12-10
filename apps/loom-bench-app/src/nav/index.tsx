@@ -1,5 +1,6 @@
 import {AccessibilityScreen} from '../screens/accessibility';
 import {BindingsScreen} from '../screens/bindings';
+import {RtlHorizontalScreen} from '../screens/rtlHorizontal';
 import React, {useState} from 'react';
 import {JankTestScreen, SourceLayoutScreen} from '../screens/jankTest';
 import {FlatList, Pressable, StyleSheet, Text, View} from 'react-native';
@@ -316,6 +317,7 @@ const PROFILE_SCREENS: [string, () => React.ComponentType<any>][] = [
   ['loomlist-reorder-lists', () => LoomListReorderLists],
   ['a11y', () => AccessibilityScreen],
   ['bindings', () => BindingsScreen],
+  ['rtlh', () => RtlHorizontalScreen],
   ['loomlist-reorder-nested', () => LoomListReorderNested],
   ['loomlist-carousels', () => LoomListCarousels],
   ['loomlist-empty', () => LoomListEmpty],
