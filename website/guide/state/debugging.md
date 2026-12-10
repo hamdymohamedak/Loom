@@ -12,7 +12,7 @@ rewrite the compiler made. This page shows where to find each of these.
 
 There are two ways to see the same data:
 - **The Loom panel** in React Native DevTools, next to the React tabs. It appears when the app's
-  dev dependencies include `@rozenite/metro` and its Metro config goes through Loom's integration
+  dev dependencies include `@rozenite/metro` (`npm install --save-dev @rozenite/metro`) and its Metro config goes through Loom's integration
   (`withLoom`), which serves the panel.
 - **`<LoomDevOverlay />`**, an in-app panel for setups without DevTools. Render it once near the root;
   it renders nothing in production.

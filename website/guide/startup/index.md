@@ -88,9 +88,10 @@ If nothing matches the launch, it is a normal launch with no delay.
 | [Setup](/guide/startup/setup)                           | Turn snapshots on, call `capture`, name the launch                   |
 | [LoomShell](/guide/startup/loomshell)                   | Show placeholders for data instead of last session's content         |
 | [Bundled snapshots](/guide/startup/bundled)             | Cover the first launch after an install or update                    |
+| [Splash screens](/guide/startup/splash)                 | Hide a native splash; animated splashes and presets                 |
+| [Screens that open at once](/guide/startup/screens)     | Snapshot a screen the user opens later                               |
 | [Misses and mismatches](/guide/startup/misses)          | Understand why a launch was normal, and keep the first render stable |
 | [Privacy and the lifecycle API](/guide/startup/privacy) | Handle logout, variants and sensitive screens                        |
-| [Splash screens](/guide/startup/splash)                 | Hide a native splash; animated splashes and presets                 |
 | [Debugging](/guide/startup/debugging)                   | Read the panel and the trace                                         |
 
 ## What a snapshot covers

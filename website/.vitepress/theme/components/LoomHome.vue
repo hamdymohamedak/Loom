@@ -177,7 +177,7 @@ const laid = computed(() =>
 
 const stats = [
   {value: '34% faster', label: 'cold launch, average', sub: '1765 ms against 2678 ms across 20 screens', stock: 100, loom: 66},
-  {value: '97% fewer', label: 'slow frames while scrolling a feed', sub: '1 against 35 frames over 32 ms in the fling test, Legend List on both', stock: 100, loom: 3},
+  {value: '97% fewer', label: 'slow frames while scrolling a feed', sub: '1 against 40 frames over 32 ms in the fling test, Legend List on both', stock: 100, loom: 3},
   {value: '3× more frames', label: 'updating text with useState', sub: '15 against 5 frames a second with 240 of 1,200 text cells rewritten every frame', stock: 100, loom: 33},
 ];
 const feats = [

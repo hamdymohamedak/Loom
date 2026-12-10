@@ -121,7 +121,7 @@ On a phone with no pointer, `inside` stays 0.
 
 ## Your own values
 
-A source does not have to come from the platform. `createSource` makes one that your code, or a native
+A source does not have to come from the platform. `useSource` makes one that your code, or a native
 library, publishes numbers to. Each channel is a native value like `scroll.y`, so any prop can follow it
 without JavaScript running per frame.
 

@@ -17,7 +17,7 @@ module.exports = {
 };
 ```
 
-`react-native-loom/babel` is Loom's one Babel plugin. Each feature is an option, and all are on by default:
+`react-native-loom/babel` is Loom's one Babel plugin. List it after the preset and before any plugin that must stay last, such as the worklets plugin. Each feature is an option, and all are on by default:
 `['react-native-loom/babel', {fold: false}]` turns one off. Under `withLoom`, `listBind` and `paint` run when the
 [`@react-native-loom/list`](/reference/configuration#feature-packages) and `@react-native-loom/paint` packages are installed. Under another renderer the output still runs.
 

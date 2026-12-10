@@ -203,6 +203,14 @@ end
 
 Lists, paint, transitions and startup snapshots are separate packages, each installed from its own guide: [LoomList](/guide/lists/basics#install), [paint](/guide/motion/paint#install), [transitions](/guide/motion/style-transitions#install) and [snapshots](/guide/startup/setup#install). [Feature packages](/reference/configuration#feature-packages) describes each.
 
+## Monorepos
+
+Install `react-native-loom` and every `@react-native-loom/*` package in the app's own `package.json`, the app that builds. Loom's tree is written to `node_modules/.loom` next to the `react-native` the app resolves. Keep Metro's `watchFolders` to the folders you need ([Babel and Metro](/reference/build-tools#withloom)).
+
+## Continuous integration
+
+Run `npx loom doctor` in CI: it exits 1 when the app and Loom do not match. Android builds download Loom's prebuilt from Maven Central; set `LOOM_MAVEN_REPOSITORY` to a directory or URL to use a mirror. `node_modules/.loom` is rebuilt from `node_modules` by `loom materialize`, so it needs no caching of its own.
+
 ## Check it
 
 ```sh
@@ -237,7 +245,7 @@ The peer dependency enforces the match. Within a line, versions are looser:
 - **Your own patches.** Patches to `react-native` (patch-package, `pnpm patch`) have no effect on files
   Loom replaces, and `loom materialize` lists them as warnings.
 
-`npx loom doctor` reports whether your React Native version is one this Loom supports, and which version to move to. Upgrading React Native is the app's own step; Loom runs on the version you install.
+`npx loom doctor` reports whether your React Native version is one this Loom supports, and which version to move to. [Upgrading React Native](/guide/start/upgrading) lists the steps.
 
 Loom needs Node.js 20 or newer.
 
@@ -249,7 +257,7 @@ To remove Loom, undo the edits `loom setup` made: the Gradle settings and `react
 
 ## Tests
 
-Jest needs to resolve React Native the same way Metro does:
+Install Jest's React Native preset (`npm install --save-dev @react-native/jest-preset`). Jest then needs to resolve React Native the same way Metro does:
 
 ```js
 // jest.config.js

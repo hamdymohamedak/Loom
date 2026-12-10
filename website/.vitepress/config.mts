@@ -38,6 +38,7 @@ export default defineConfig({
             {text: 'What Loom can do', link: '/guide/start/capabilities'},
             {text: 'Getting started', link: '/guide/start/getting-started'},
             {text: 'Choosing a mode', link: '/guide/start/modes'},
+            {text: 'Upgrading React Native', link: '/guide/start/upgrading'},
           ],
         },
         {
@@ -190,7 +191,6 @@ export default defineConfig({
           items: [
             {text: 'Overview', link: '/architecture/overview'},
             {text: 'Overrides model', link: '/architecture/overrides'},
-            {text: 'Upgrading React Native', link: '/architecture/upgrading'},
             {text: 'Implementing a platform', link: '/architecture/platforms'},
           ],
         },

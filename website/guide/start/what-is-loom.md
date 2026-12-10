@@ -7,7 +7,7 @@ aside: false
 **Loom** is a renderer for React Native. It replaces **Fabric**'s shadow tree and mounting
 pipeline with its own retained node tree, Yoga layout and mount batches, and it lets JavaScript
 run on the main thread or on its own thread. React code, components and libraries are
-unchanged.
+unchanged. Loom is in alpha.
 
 Loom is not a fork. It is a package of overrides applied to the unmodified `react-native` from
 npm, so it tracks React Native releases. It supports React Native 0.87 and newer.

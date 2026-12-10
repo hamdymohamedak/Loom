@@ -127,6 +127,12 @@ function Counter() {
 }
 ```
 
+### `useLoomState`
+
+A signal per key of `initial`, created once as one hook, cheaper than one `useLoomSignal` call per value.
+
+<p class="api-meta"><code>useLoomState&lt;T&gt;(initial: T | (() =&gt; T)): &#123;[K in keyof T]: Signal&lt;T[K]&gt;&#125;</code></p>
+
 ### `useLoomComputed`
 
 A computed value created once. `fn` always sees the latest closure, so it can read props.
@@ -197,18 +203,6 @@ True for a store, or a nested object or array of one.
 ### `Snapshot<T>`
 
 `T`, read-only at every depth. Functions stay as they are.
-
-### `setKey`
-
-Write `store[key] = value` instead; it is tracked.
-
-<p class="api-meta">deprecated</p>
-
-### `deleteKey`
-
-Write `delete store[key]` (an object) or `splice` (an array) instead; it is tracked.
-
-<p class="api-meta">deprecated</p>
 
 ## Components
 

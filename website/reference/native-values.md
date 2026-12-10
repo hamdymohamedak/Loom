@@ -216,73 +216,105 @@ scroll.y.interpolate([0, 200], ['#ffffff', '#1d9bf0']);
 
 The sum.
 
-<p class="api-meta"><code>add(other: number | LoomNativeValue): LoomNativeValue</code></p>
+<p class="api-meta"><code>add(other: number | LoomNativeValue | ReadonlySignal&lt;number&gt;): LoomNativeValue</code></p>
 
 ### `subtract`
 
 The difference.
 
-<p class="api-meta"><code>subtract(other: number | LoomNativeValue): LoomNativeValue</code></p>
+<p class="api-meta"><code>subtract(other: number | LoomNativeValue | ReadonlySignal&lt;number&gt;): LoomNativeValue</code></p>
 
 ### `multiply`
 
 The product.
 
-<p class="api-meta"><code>multiply(other: number | LoomNativeValue): LoomNativeValue</code></p>
+<p class="api-meta"><code>multiply(other: number | LoomNativeValue | ReadonlySignal&lt;number&gt;): LoomNativeValue</code></p>
 
 ### `divide`
 
 The quotient.
 
-<p class="api-meta"><code>divide(other: number | LoomNativeValue): LoomNativeValue</code></p>
+<p class="api-meta"><code>divide(other: number | LoomNativeValue | ReadonlySignal&lt;number&gt;): LoomNativeValue</code></p>
+
+`sub`, `mul` and `div` are the short names of `subtract`, `multiply` and `divide`.
+
+### `mod`
+
+The remainder after dividing by `other`; never negative for a positive `other`.
+
+<p class="api-meta"><code>mod(other: number | LoomNativeValue | ReadonlySignal&lt;number&gt;): LoomNativeValue</code></p>
+
+### `lerp`
+
+For a fraction from 0 to 1: `from` at 0 up to `to` at 1.
+
+<p class="api-meta"><code>lerp(from, to): LoomNativeValue</code></p>
+
+### `loop`
+
+For a time in seconds: a fraction from 0 to 1 that starts over every `ms` milliseconds.
+
+<p class="api-meta"><code>loop(ms: number): LoomNativeValue</code></p>
+
+### `progress`
+
+For a time in seconds: 0 at 0 and 1 at `ms` milliseconds, then 1.
+
+<p class="api-meta"><code>progress(ms: number): LoomNativeValue</code></p>
+
+### `fade`
+
+For a fraction from 0 to 1: `from` (default 1) at 0 down to 0 at 1.
+
+<p class="api-meta"><code>fade(from?: number | LoomNativeValue | ReadonlySignal&lt;number&gt;): LoomNativeValue</code></p>
 
 ### `min`
 
 The smaller of the two.
 
-<p class="api-meta"><code>min(other: number | LoomNativeValue): LoomNativeValue</code></p>
+<p class="api-meta"><code>min(other: number | LoomNativeValue | ReadonlySignal&lt;number&gt;): LoomNativeValue</code></p>
 
 ### `max`
 
 The larger of the two.
 
-<p class="api-meta"><code>max(other: number | LoomNativeValue): LoomNativeValue</code></p>
+<p class="api-meta"><code>max(other: number | LoomNativeValue | ReadonlySignal&lt;number&gt;): LoomNativeValue</code></p>
 
 ### `clamp`
 
 Held between `low` and `high`.
 
-<p class="api-meta"><code>clamp(low: number | LoomNativeValue, high: number | LoomNativeValue): LoomNativeValue</code></p>
+<p class="api-meta"><code>clamp(low: number | LoomNativeValue | ReadonlySignal&lt;number&gt;, high: number | LoomNativeValue | ReadonlySignal&lt;number&gt;): LoomNativeValue</code></p>
 
 ### `isAbove`
 
 A condition: 1 while the value is above `limit`, else 0 (`true`/`false` in `get` and listeners).
 
-<p class="api-meta"><code>isAbove(limit: number | LoomNativeValue): LoomNativeValue</code></p>
+<p class="api-meta"><code>isAbove(limit: number | LoomNativeValue | ReadonlySignal&lt;number&gt;): LoomNativeValue</code></p>
 
 ### `isBelow`
 
 A condition: 1 while the value is below `limit`.
 
-<p class="api-meta"><code>isBelow(limit: number | LoomNativeValue): LoomNativeValue</code></p>
+<p class="api-meta"><code>isBelow(limit: number | LoomNativeValue | ReadonlySignal&lt;number&gt;): LoomNativeValue</code></p>
 
 ### `isBetween`
 
 A condition: 1 while the value is between `low` and `high`, both included, in either order.
 
-<p class="api-meta"><code>isBetween(low: number | LoomNativeValue, high: number | LoomNativeValue): LoomNativeValue</code></p>
+<p class="api-meta"><code>isBetween(low: number | LoomNativeValue | ReadonlySignal&lt;number&gt;, high: number | LoomNativeValue | ReadonlySignal&lt;number&gt;): LoomNativeValue</code></p>
 
 ### `and`
 
 1 while both conditions hold.
 
-<p class="api-meta"><code>and(other: number | LoomNativeValue): LoomNativeValue</code></p>
+<p class="api-meta"><code>and(other: number | LoomNativeValue | ReadonlySignal&lt;number&gt;): LoomNativeValue</code></p>
 
 ### `or`
 
 1 while either condition holds.
 
-<p class="api-meta"><code>or(other: number | LoomNativeValue): LoomNativeValue</code></p>
+<p class="api-meta"><code>or(other: number | LoomNativeValue | ReadonlySignal&lt;number&gt;): LoomNativeValue</code></p>
 
 ### `not`
 
@@ -295,7 +327,7 @@ A condition: 1 while the value is between `low` and `high`, both included, in ei
 `whenTrue` while the condition holds (the value is not 0), else `whenFalse`: two numbers or values, or
 two colors.
 
-<p class="api-meta"><code>select(whenTrue: number | LoomNativeValue | string, whenFalse: number | LoomNativeValue | string): LoomNativeValue</code></p>
+<p class="api-meta"><code>select(whenTrue: number | LoomNativeValue | ReadonlySignal&lt;number&gt; | string, whenFalse: number | LoomNativeValue | ReadonlySignal&lt;number&gt; | string): LoomNativeValue</code></p>
 
 ### `timing`
 

@@ -35,8 +35,7 @@ one call instead of recording every glyph run on the main thread.
 | changes size                                                       | waits for its recording, same frame   |
 | is selectable, has clickable spans, or spans that draw themselves  | on the main thread                    |
 
-Turn it off with
-`adb shell setprop debug.loom.async_text 0` (read at launch).
+On Android it has no release switch: `adb shell setprop debug.loom.async_text 0` turns it off in a debug build (read at launch). `Loom.asyncText` switches it on iOS.
 
 ## Cost
 

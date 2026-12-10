@@ -18,7 +18,7 @@ transform->operations.push_back(
     {loom::PropTransform::Op::TranslateX, loom::PropTransform::Unit::Number, 0, 12});
 props.set(loom::Key::Transform, loom::PropValue::adopt(transform));
 
-runtime->updateAnimatedProps(surfaceId, tag, props);
+renderer->updateAnimatedProps(surfaceId, tag, props);
 ```
 
 - **Keys** are small ids. React Native's props have fixed ones (`loom::Key::Opacity`, `Key::Width`,
