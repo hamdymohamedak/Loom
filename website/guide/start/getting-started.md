@@ -148,27 +148,29 @@ module.exports = {
 </template>
 </PlatformTabs>
 
-## Yarn
+## Package managers
 
-Loom works with Yarn 2 and newer (Berry) when it installs into `node_modules`. Yarn's Plug'n'Play mode, its default, has no `node_modules`, and React Native's Gradle, CocoaPods and Metro builds read it, so Loom needs the linker switched:
+npm, Yarn and pnpm all work. Run Loom's commands through your package manager (`yarn loom materialize`, `pnpm loom materialize`). The `reactNativePath` helper in `react-native.config.js` rebuilds Loom's tree after an install that prunes it, so no `postinstall` script is needed.
+
+### Yarn
+
+Yarn 1 needs nothing. Yarn 2 and newer (Berry) work with `node_modules` installs, which React Native's Gradle, CocoaPods and Metro builds read:
 
 ```yaml
 # .yarnrc.yml
 nodeLinker: node-modules
 ```
 
-`npx loom setup` (`yarn loom setup`) sets this for you when it finds Yarn Berry. Then delete `.pnp.cjs` and `.pnp.loader.mjs`, run `yarn install`, and run setup again. In a workspace, the setting lives in the repository's root `.yarnrc.yml`.
-
-Run Loom's commands through Yarn: `yarn loom materialize`, `yarn loom setup`. `yarn add react-native-loom@0.89` installs it like any package. Yarn 1 needs nothing.
+`npx loom setup` (`yarn loom setup`) sets this when it finds Yarn Berry. Delete `.pnp.cjs` and `.pnp.loader.mjs`, run `yarn install`, then run setup again. In a workspace, the setting lives in the repository's root `.yarnrc.yml`.
 
 ## iOS with dynamic frameworks
 
-With `use_frameworks! :linkage => :dynamic`, React Native builds from source and every pod is its own framework. A library that uses a React Native framework without declaring it as a dependency then fails to link. Link the framework in `post_install` for the pods that need it:
+Loom works with `use_frameworks! :linkage => :dynamic`, where React Native builds from source and every pod is its own framework. A library that uses a React Native framework links it by declaring the dependency; for one that does not, add the framework to that pod in `post_install`:
 
 ```ruby
 post_install do |installer|
   installer.pods_project.targets.each do |t|
-    next unless t.name == '<the failing pod>'
+    next unless t.name == '<the pod>'
     t.build_configurations.each do |c|
       c.build_settings['OTHER_LDFLAGS'] = ['$(inherited)', '-framework "React_FabricImage"', '-framework "CoreModules"']
     end
@@ -177,13 +179,19 @@ post_install do |installer|
 end
 ```
 
-`loom setup` points `react_native_post_install` at Loom's tree whatever path expression the Podfile used. Static linkage (the default) and pnpm need nothing extra.
+`loom setup` points `react_native_post_install` at Loom's tree whatever path expression the Podfile used. Static linkage, the default, needs nothing extra.
+
+## Optional features
+
+Lists, paint, transitions and startup snapshots are separate packages, each installed from its own guide: [LoomList](/guide/lists/basics#install), [paint](/guide/motion/paint#install), [transitions](/guide/motion/style-transitions#install) and [snapshots](/guide/startup/setup#install). [Feature packages](/reference/configuration#feature-packages) describes each.
 
 ## Check it
 
 ```sh
-npx loom validate
+npx loom doctor
 ```
+
+It checks the installed `react-native` against this Loom, the feature packages' versions, the Android toolchain values React Native asks for, and each setup step, and says what to change. `npx loom validate` checks Loom's overrides against the installed `react-native`.
 
 In the app, `Loom.jsRenderer` reads `'loom'`:
 
@@ -210,6 +218,8 @@ The peer dependency enforces the match. Within a line, versions are looser:
 - **Loom patches.** Loom's patch numbers are its own: Loom 0.87.4 can run on React Native 0.87.1.
 - **Your own patches.** Patches to `react-native` (patch-package, `pnpm patch`) have no effect on files
   Loom replaces, and `loom materialize` lists them as warnings.
+
+`npx loom doctor` reports whether your React Native version is one this Loom supports, and which version to move to. Upgrading React Native is the app's own step; Loom runs on the version you install.
 
 Loom needs Node.js 20 or newer.
 

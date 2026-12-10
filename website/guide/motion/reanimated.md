@@ -8,12 +8,7 @@ aside: false
 styles and shared values, `measure` and `scrollTo`, layout animations (`entering`, `exiting`,
 `layout`), and shared element transitions.
 
-| react-native-reanimated | react-native-worklets |
-| ----------------------- | --------------------- |
-| 4.7.1                   | 0.13.x                |
-| 4.8.0                   | 0.14.x                |
-
-Each Reanimated version needs its own worklets version, as Reanimated's own compatibility table says.
+Loom supports Reanimated 4.7.1, 4.8.0 and 4.8.1. To use Reanimated, install one of these versions, with the `react-native-worklets` version Reanimated's own compatibility table lists for it. A build with another version logs a warning naming the supported ones.
 
 ## Animations
 
