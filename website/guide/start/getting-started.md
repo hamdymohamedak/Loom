@@ -12,6 +12,63 @@ it takes about five minutes.
 
 Loom is in alpha, and first-screen snapshots are experimental.
 
+## New app
+
+No app yet? Create one, then follow the steps for its kind. They are the same as for an existing app, with the extra steps a new project needs.
+
+<PlatformTabs :tabs="['React Native CLI', 'Expo']">
+<template #tab0>
+
+```sh
+npx @react-native-community/cli@latest init MyApp
+cd MyApp
+npm install react-native-loom
+bundle install
+npx loom setup
+```
+
+`init` picks the latest React Native. To pick another minor, add `--version <minor>` and install the Loom release with the same minor ([versions](#loom-and-react-native-versions)). A new app does not have its CocoaPods installed yet: `bundle install` installs the version its `Gemfile` asks for, and `setup` then runs `pod install` through it. Without that step `setup` reports the `pod install` as one to run by hand.
+
+`setup` changes the Gradle, Podfile, `Info.plist`, Metro, Babel, `tsconfig.json` and `react-native.config.js` files. Optional features are installed the same way, from [Optional features](#optional-features). Then build:
+
+```sh
+npx react-native run-android   # or run-ios
+```
+
+</template>
+<template #tab1>
+
+```sh
+npx create-expo-app@latest MyApp --template blank-typescript
+cd MyApp
+npx expo install react-native-loom
+```
+
+Use an Expo SDK that ships a React Native minor Loom supports ([Expo SDK](/reference/expo-plugin#expo-sdk)). A new Expo app has a plugin list but no Metro or Babel config, so add all three, as in [Install](#install):
+
+```json
+{"expo": {"plugins": ["react-native-loom"]}}
+```
+
+```sh
+npx expo customize metro.config.js
+```
+
+```js
+// babel.config.js
+module.exports = function (api) {
+  api.cache(true);
+  return {presets: ['babel-preset-expo'], plugins: ['react-native-loom/babel']};
+};
+```
+
+`npx expo prebuild` then creates the `android` and `ios` folders with Loom set up, and `npx expo run:android` or `run:ios` builds.
+
+</template>
+</PlatformTabs>
+
+Check it with `npx loom doctor`, and see [Check it](#check-it) for what the app should read.
+
 ## Install
 
 <PlatformTabs :tabs="['Expo', 'Bare React Native']">
