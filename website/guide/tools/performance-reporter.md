@@ -7,7 +7,8 @@ Time to interactive, janky frames and a JavaScript profile, measured in the buil
 // index.js, before AppRegistry.registerComponent
 import {LoomPerformance} from 'react-native-loom';
 
-if (internalBuild) {
+// an internal or test build of your app, not the store build
+if (isInternalBuild) {
   LoomPerformance.enableReporter();
 }
 ```

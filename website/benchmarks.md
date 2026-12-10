@@ -85,6 +85,7 @@ A screen of about 1,200 absolutely positioned text cells. Every frame, 240 of th
 | Loom | 91 (90-93) | 15.3 | 5.0 s |
 
 Loom draws 3.0× as many frames, with 5 runs per build and no overlap between the ranges.
+
 ## Animation
 
 300 small circles bouncing inside a box, each with its own animated style, once with Reanimated (a worklet per circle, driven by one frame callback) and once with React Native's own `Animated` and the native driver. The screen draws nothing else: the frame rate and CPU are read from outside by the bench's native probe over a 10 s window, after 3 s of warm-up. 3 runs per build; the range is in brackets. CPU per frame is the CPU time of every thread of the app divided by the frames drawn.
