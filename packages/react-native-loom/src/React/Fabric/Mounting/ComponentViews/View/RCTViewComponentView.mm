@@ -2171,3 +2171,12 @@ Class<RCTComponentViewProtocol> RCTViewCls(void)
 {
   return RCTViewComponentView.class;
 }
+
+#if LOOM_RENDERER
+void RCTLoomDecorationSync(UIView *view)
+{
+  if ([view isKindOfClass:RCTViewComponentView.class]) {
+    [(RCTViewComponentView *)view loomDecorationSync];
+  }
+}
+#endif
