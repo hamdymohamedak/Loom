@@ -83,33 +83,17 @@ const rotate = spin.interpolate({inputRange: [0, 1], outputRange: ['0deg', '360d
 A component that checks or converts the prop in JavaScript first, such as `Text`'s `numberOfLines`,
 still needs a plain value. This needs the Loom JS renderer.
 
-## Reading values
+## Reading where a value is
 
-`value.__getValue()` returns the value now, even while native animates it, with no listener:
+`value.stopAnimation(callback)` stops the animation and passes the callback the value native had reached, so it is where the view stopped, even for an animation that ran with `useNativeDriver: true`:
 
 ```tsx
-Animated.timing(x, {toValue: 300, duration: 500, useNativeDriver: false}).start();
-// ...later, in a handler, mid-animation:
-const where = x.__getValue(); // where the view is now
+x.stopAnimation(where => {
+  // where the view stopped
+});
 ```
 
-- **While native drives the value** (a running animation, or a native `Animated.event`), the
-  read asks native for it, about a microsecond. With JavaScript on the main thread, native and
-  JavaScript share the thread, so the read is a direct call: it is exactly what is on screen.
-  With JavaScript on its own thread, the read waits at most for the frame step in progress, a
-  few microseconds, and returns the latest frame.
-- **Otherwise** JavaScript already has the value, and the read costs nothing extra.
-- **`setValue(v)`** reads back `v` at once. It stops a running animation, and native applies
-  the write on its next frame.
-- **`stopAnimation()`** keeps the value native reached, so a read right after it is where the
-  view stopped.
-
-Interpolations and other derived values read through their inputs, so they are current too.
-
-::: tip Think of a shop's display board
-Without this, asking for the value is like reading a price list that was printed when the
-animation started. Loom gives you a window onto the board itself: a glance, not a phone call.
-:::
+`setValue(v)` stops a running animation and native applies the write on its next frame. Interpolations and other derived values read through their inputs. A value you only show needs no read: bind it to a style and native follows it.
 
 ## What runs in JavaScript
 
