@@ -6,7 +6,7 @@ aside: false
 
 The Loom JS renderer is on by default. This page shows how to bundle React Native's renderer instead, how to check which renderer is
 running, and how to compare the two. You need Loom installed first
-([Getting started](/guide/start/getting-started)).
+([Getting started](/docs/start/getting-started)).
 
 ## The setting
 

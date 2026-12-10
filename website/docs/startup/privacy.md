@@ -5,7 +5,7 @@ aside: false
 # Privacy and the lifecycle API
 
 ::: warning Experimental
-First-screen snapshots are experimental and under development. Their behavior, APIs and stored format can change between releases. Use them with care: a snapshot is a copy of what was on screen, saved on the device. Keep private data out of it by marking such screens `sensitive`, wrapping private parts in [LoomShell](/guide/startup/loomshell), and calling `clearAll()` on logout.
+First-screen snapshots are experimental and under development. Their behavior, APIs and stored format can change between releases. Use them with care: a snapshot is a copy of what was on screen, saved on the device. Keep private data out of it by marking such screens `sensitive`, wrapping private parts in [LoomShell](/docs/startup/loomshell), and calling `clearAll()` on logout.
 :::
 
 A snapshot is a copy of a screen in the app's private storage (`filesDir` on Android, Caches on
@@ -29,7 +29,7 @@ Call `clearAll()`. Native code can do the same: `LoomSnapshotEvents.clearAll(con
 ## Sensitive screens
 
 `capture(route, {sensitive: true})` saves nothing. For a screen that mixes private and public
-content, wrap the private part in [LoomShell](/guide/startup/loomshell): its text, image URIs and
+content, wrap the private part in [LoomShell](/docs/startup/loomshell): its text, image URIs and
 accessibility labels are never written to disk.
 
 Bundled snapshots ship in your binary, so bundle only screens that are the same for everyone, or

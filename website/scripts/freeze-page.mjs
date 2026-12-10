@@ -1,5 +1,5 @@
 // Copies a page's current text into versioned/<version>/ for the versions named, so a change to the page in next does
-// not reach them: node scripts/freeze-page.mjs <path under website/, e.g. guide/lists/reorder.md> <version...>
+// not reach them: node scripts/freeze-page.mjs <path under website/, e.g. docs/lists/reorder.md> <version...>
 import fs from 'node:fs';
 import path from 'node:path';
 import {loadVersions, root} from '../.vitepress/versions.mjs';

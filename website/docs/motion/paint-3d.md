@@ -52,7 +52,7 @@ This is a normal view transform, so it works on any view, with or without `paint
 
 ## Tilt with scrolling
 
-Any [native value](/guide/motion/native-values) can drive the tilt. This header tips back as you scroll:
+Any [native value](/docs/motion/native-values) can drive the tilt. This header tips back as you scroll:
 
 ```tsx
 import {ScrollView, View} from 'react-native';
@@ -109,7 +109,7 @@ smaller, tilt the view with `perspective`, as in the first example.
 
 ## Peel a view back
 
-[`warp.curl`](/guide/motion/warp#warp-curl) peels any view back like a sticker or a page, with the back of
+[`warp.curl`](/docs/motion/warp#warp-curl) peels any view back like a sticker or a page, with the back of
 the film showing and a shadow underneath.
 
 ## What you can and cannot do

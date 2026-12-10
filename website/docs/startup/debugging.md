@@ -5,7 +5,7 @@ aside: false
 # Debugging
 
 ::: warning Experimental
-First-screen snapshots are experimental, and their behavior and stored format can change between releases. Read [Privacy](/guide/startup/privacy) before using them.
+First-screen snapshots are experimental, and their behavior and stored format can change between releases. Read [Privacy](/docs/startup/privacy) before using them.
 :::
 
 Read this page when a launch did not replay, or hydration reported a mismatch.
@@ -61,5 +61,5 @@ second line is a warm start, which never replays.
 | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
 | Every launch is normal               | The load outcome: was there a file for this launch key and environment?                                                     |
 | Replays, then the screen flashes     | Mismatches in the trace: what differed in the first render                                                                  |
-| A route stopped replaying            | Two mismatches in a row disable it until the app version or build changes: [Misses and mismatches](/guide/startup/misses) |
-| First launch after install is normal | Ship a [bundled snapshot](/guide/startup/bundled)                                                                         |
+| A route stopped replaying            | Two mismatches in a row disable it until the app version or build changes: [Misses and mismatches](/docs/startup/misses) |
+| First launch after install is normal | Ship a [bundled snapshot](/docs/startup/bundled)                                                                         |

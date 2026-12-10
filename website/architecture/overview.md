@@ -68,7 +68,7 @@ binding writes the same `TEXT` op straight away.
 | Worker | Reconciles, lays out and measures commits; runs the snapshot replay job |
 | Background | Reads and parses a snapshot; warms the Android text stack at startup |
 
-How JavaScript is scheduled depends on the mode ([Choosing a mode](/guide/start/modes)):
+How JavaScript is scheduled depends on the mode ([Choosing a mode](/docs/start/modes)):
 - **Main-thread mode** runs JavaScript on the main thread (Android's main looper). Taps reach JavaScript during input
   handling, `requestAnimationFrame` callbacks run before the frame's traversal, and non-urgent React
   work yields to frames.
@@ -90,7 +90,7 @@ How JavaScript is scheduled depends on the mode ([Choosing a mode](/guide/start/
 | State keys, `when`, style math | Overrides React's keys through the node's query; resolves lengths before Yoga | [State and conditional styles](/architecture/styles) |
 | Performance reporter | Attributes UI-thread time to phases; records long frames and launch marks | [Frame monitoring](/architecture/performance) |
 | Asynchronous text | Draws paragraph text on a background queue (iOS) or records it on a background thread (Android) and swaps it in when ready | [Text](/architecture/text) |
-| Libraries | Fabric's C++ contracts, presented on Loom's tree, or the native API in `<react/loom/Loom.h>` | [Supporting Loom in your library](/guide/libraries/) |
+| Libraries | Fabric's C++ contracts, presented on Loom's tree, or the native API in `<react/loom/Loom.h>` | [Supporting Loom in your library](/docs/libraries/) |
 
 ## Startup
 

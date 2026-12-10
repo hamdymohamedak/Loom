@@ -5,13 +5,13 @@ aside: false
 # Snapshots and hydration
 
 ::: warning Experimental
-First-screen snapshots are experimental and under development. Their behavior, APIs and stored format can change between releases. Use them with care: a snapshot is a copy of what was on screen, saved on the device. Keep private data out of it by marking such screens `sensitive`, wrapping private parts in [LoomShell](/guide/startup/loomshell), and calling `clearAll()` on logout ([Privacy](/guide/startup/privacy)).
+First-screen snapshots are experimental and under development. Their behavior, APIs and stored format can change between releases. Use them with care: a snapshot is a copy of what was on screen, saved on the device. Keep private data out of it by marking such screens `sensitive`, wrapping private parts in [LoomShell](/docs/startup/loomshell), and calling `clearAll()` on logout ([Privacy](/docs/startup/privacy)).
 :::
 
-This page follows a [first-screen snapshot](/guide/startup/) through its life: what is recorded
+This page follows a [first-screen snapshot](/docs/startup/) through its life: what is recorded
 while the app runs, what the file holds, how native draws it on the next launch before JavaScript
 has loaded, and how React then takes the views over instead of creating them again. It is for
-contributors. For regions with placeholders, see [LoomShell](/guide/startup/loomshell).
+contributors. For regions with placeholders, see [LoomShell](/docs/startup/loomshell).
 
 ```text
 launch 1   React renders ─▶ LoomSnapshot.capture('home') ─▶ native exports the tree ─▶ file
@@ -48,7 +48,7 @@ has nothing to hydrate. From then on, the host config calls `record(node)` when 
 |---|---|
 | `type`, `nativeType` | What React passed as the host type, and what native created (an elided `Text` is `LoomText` to React and `RCTText` natively) |
 | `hash` | A digest of the props as JavaScript holds them, compared again at hydration |
-| `shell` | `{id, color}` for a [LoomShell](/guide/startup/loomshell) root |
+| `shell` | `{id, color}` for a [LoomShell](/docs/startup/loomshell) root |
 | `sb`, `se` | Suspense boundaries opened and closed here, read from the root fiber |
 
 The digest is a 32-bit FNV-1a over the props:

@@ -10,8 +10,8 @@ import {LoomPerformance} from 'react-native-loom';
 LoomPerformance.enableReporter();
 ```
 
-Guides: [Performance reporter](/guide/tools/performance-reporter),
-[Finding main-thread jank](/guide/tools/jank-reporter).
+Guides: [Performance reporter](/docs/tools/performance-reporter),
+[Finding main-thread jank](/docs/tools/jank-reporter).
 
 ## LoomPerformance: the reporter
 
@@ -122,7 +122,7 @@ platform's recycle pool, iOS), `nodes` and `textAttributes` (as of the last comm
 
 ## Devtools
 
-Guide: [Debugging Loom state](/guide/state/debugging).
+Guide: [Debugging Loom state](/docs/state/debugging).
 
 ### `LoomDevOverlay`
 

@@ -169,4 +169,4 @@ An app that installs the library sees `css` on every component and `size` in eve
 
 ## Without Loom
 
-`defineProp` and `defineStyle` need the Loom renderer; on stock React Native they throw a `TypeError`. A library that supports both guards them the way it guards native Loom code (see [Detect Loom and build](/guide/libraries/setup)).
+`defineProp` and `defineStyle` need the Loom renderer; on stock React Native they throw a `TypeError`. A library that supports both guards them the way it guards native Loom code (see [Detect Loom and build](/docs/libraries/setup)).

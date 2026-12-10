@@ -82,13 +82,13 @@ is gone:
 - **The JS thread only runs your JavaScript and React.** Reconciling commits, layout and text
   measuring run on Loom's worker thread, not on the JS thread. With Fabric they run on the JS thread,
   after every render.
-- **A commit costs less JavaScript.** The [Loom JS renderer](/guide/rendering/js-renderer) sends one
+- **A commit costs less JavaScript.** The [Loom JS renderer](/docs/rendering/js-renderer) sends one
   buffer per commit instead of a host call per node.
 - **Results don't wait for a frame.** Events reach JavaScript as soon as they happen, and finished
   commits are posted to the main thread as messages that a pending frame can't hold back.
-- **Many updates skip the JS thread.** [Loom state](/guide/state/) updates bound views without
-  a render, [native values](/guide/motion/native-values) and [transitions](/guide/motion/style-transitions)
-  animate on the UI thread, and [LoomList](/guide/lists/) binds recycled rows on the worker.
+- **Many updates skip the JS thread.** [Loom state](/docs/state/) updates bound views without
+  a render, [native values](/docs/motion/native-values) and [transitions](/docs/motion/style-transitions)
+  animate on the UI thread, and [LoomList](/docs/lists/) binds recycled rows on the worker.
 
 Slow JavaScript of your own can still show as late content, as the next sections explain, but much
 less JavaScript runs per frame.
@@ -163,8 +163,8 @@ In main-thread mode Loom's scheduler knows when the next refresh is due:
 - **The renderer's own work moves off.** Loom's worker thread does layout, text measurement
   and diffing for large commits (small ones run inline, where a handoff would cost more). The
   main thread is left with your JavaScript and applying views. See
-  [What is Loom?](/guide/start/what-is-loom#where-javascript-runs).
-- **Debug builds report blocks.** The [jank reporter](/guide/tools/jank-reporter) names every task
+  [What is Loom?](/docs/start/what-is-loom#where-javascript-runs).
+- **Debug builds report blocks.** The [jank reporter](/docs/tools/jank-reporter) names every task
   that blocked the main thread, with sampled JavaScript stacks, and shows them as `longtask`
   entries in React Native DevTools.
 
@@ -182,4 +182,4 @@ reporter help with. The full native-style setup is main-thread mode with heavy l
 workers: the main thread only renders and applies views, the Loom worker lays out, and workers do the
 rest.
 
-How to keep JavaScript fast in either mode is in [Keeping JavaScript fast](/guide/start/keeping-js-fast).
+How to keep JavaScript fast in either mode is in [Keeping JavaScript fast](/docs/start/keeping-js-fast).

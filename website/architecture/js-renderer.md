@@ -8,7 +8,7 @@ The Loom JS renderer (`loom-js`) replaces React Native's `ReactFabric`. React's 
 (`react-reconciler`) drives a small host config of Loom's own, which writes each commit into numeric
 buffers and sends them to native in one call, `loomCommit`. This page explains that host config,
 the buffer format and what native does with it. For turning it on and what changes for apps, see
-the [guide](/guide/rendering/js-renderer).
+the [guide](/docs/rendering/js-renderer).
 
 <LoomDiagram name="jsrflow" />
 

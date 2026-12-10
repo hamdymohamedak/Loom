@@ -52,7 +52,7 @@ while scrolling. Reason: `formatDate` gets item data but is not compiled for Loo
 ```
 
 The same reason is listed in the DevTools **Compiler** tab
-([Debugging](/guide/state/debugging#compiler)).
+([Debugging](/docs/state/debugging#compiler)).
 
 ## State per item
 
@@ -90,7 +90,7 @@ const pressed = useLoomSignal(false, {scope: 'cell'});
 ```
 
 State shared by many rows (the selected id, the signed-in user) belongs outside the list: in a
-[store](/guide/state/stores), or passed as `extraData`.
+[store](/docs/state/stores), or passed as `extraData`.
 
 ## Taps and other events
 
@@ -137,7 +137,7 @@ item data falls back to values mode.
 
 Wrap the row in React's `<ViewTransition>` and rows move to their new place natively when items are
 inserted, removed or change size, instead of jumping. It is the same API every list uses (see
-[View transitions](/guide/motion/view-transitions)):
+[View transitions](/docs/motion/view-transitions)):
 
 ```tsx
 import {ViewTransition} from 'react';

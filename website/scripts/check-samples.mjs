@@ -82,7 +82,7 @@ function header(code) {
   return lines;
 }
 
-const targets = process.argv.slice(2).length > 0 ? process.argv.slice(2).map(p => path.resolve(p)) : [...pages(path.join(website, 'guide')), ...pages(path.join(website, 'reference')), path.join(website, 'index.md')];
+const targets = process.argv.slice(2).length > 0 ? process.argv.slice(2).map(p => path.resolve(p)) : [...pages(path.join(website, 'docs')), ...pages(path.join(website, 'reference')), path.join(website, 'index.md')];
 const samples = targets.flatMap(blocks);
 
 // Inside the app, so React, React Native and Loom resolve as they do for app code. Removed when done.

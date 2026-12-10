@@ -24,7 +24,7 @@ const tabs = [
   onReorder={({fromIndex, toIndex}) => move(fromIndex, toIndex)}
 />`,
     note: 'Rows are recycled in native code. Scrolling runs no JavaScript.',
-    href: '/guide/lists/',
+    href: '/docs/lists/',
   },
   {
     id: 'State',
@@ -38,7 +38,7 @@ const tabs = [
   );
 }`,
     note: 'A tap updates the Text natively. LikeButton never renders again.',
-    href: '/guide/state/',
+    href: '/docs/state/',
   },
   {
     id: 'Motion',
@@ -52,7 +52,7 @@ const tabs = [
   {children}
 </View>`,
     note: 'Animates to the height the content needs. No measuring.',
-    href: '/guide/motion/style-transitions',
+    href: '/docs/motion/style-transitions',
   },
   {
     id: 'Scroll',
@@ -65,7 +65,7 @@ const tabs = [
   backgroundColor: scroll.y.interpolate([0, 200], ['#fff', '#1d9bf0']),
 }} />`,
     note: 'The UI thread computes the style every frame.',
-    href: '/guide/motion/native-values',
+    href: '/docs/motion/native-values',
   },
   {
     id: 'Gestures',
@@ -81,7 +81,7 @@ const tabs = [
   ]}}
 />`,
     note: 'Drag, pinch and hover drive styles on the UI thread.',
-    href: '/guide/motion/native-values',
+    href: '/docs/motion/native-values',
   },
   {
     id: 'Paint',
@@ -97,7 +97,7 @@ const tabs = [
   warp={warp.curl({fold: pan.x.add(W).clamp(0, W)})}
 />`,
     note: 'Shapes and gradients drawn natively, bent by a curl, ripple or swirl.',
-    href: '/guide/motion/paint',
+    href: '/docs/motion/paint',
   },
   {
     id: 'Startup',
@@ -110,7 +110,7 @@ const tabs = [
   );
 }`,
     note: 'A second visit shows the last screen at once, then React takes over.',
-    href: '/guide/startup/screens',
+    href: '/docs/startup/screens',
   },
 ];
 const active = ref(0);
@@ -187,12 +187,12 @@ const feats = [
     {label: 'Reanimated, stock', note: '6.6 fps · 213 ms CPU, all threads', video: '/hero/anim-reanimated-stock.mp4', poster: '/hero/anim-reanimated-stock-poster.png'},
     {label: 'Reanimated, Loom', note: '29.9 fps · 49 ms CPU, all threads', video: '/hero/anim-reanimated-loom.mp4', poster: '/hero/anim-reanimated-loom-poster.png', loom: true},
     {label: 'Animated, Loom', note: '60 fps · 27 ms CPU, all threads', video: '/hero/anim-animated-loom.mp4', poster: '/hero/anim-animated-loom-poster.png', loom: true},
-  ], href: '/guide/motion/'},
+  ], href: '/docs/motion/'},
   {title: 'Lists that never go blank.', line: 'FlatList and FlashList need JavaScript every frame while you scroll, and slow JavaScript shows up as blank rows. LoomList recycles rows and fills them with the next item in native code, so scrolling runs no JavaScript. Reordering is built in. In fast flings through a long feed, Legend List on stock leaves 60% of the list blank on average and LoomList leaves none, on 27% less CPU per frame, summed over all threads.', stat: '0% blank, against 60% on stock', phones: [
     {label: 'Legend List, stock', note: '55 fps · 33 ms CPU, all threads · 60% blank', video: '/hero/lists-legend-stock.mp4', poster: '/hero/lists-legend-stock-poster.png'},
     {label: 'Legend List, Loom', note: '57 fps · 29 ms CPU, all threads · 26% blank', video: '/hero/lists-legend-loom.mp4', poster: '/hero/lists-legend-loom-poster.png', loom: true},
     {label: 'LoomList', note: '55 fps · 24 ms CPU, all threads · 0% blank', video: '/hero/lists-loomlist.mp4', poster: '/hero/lists-loomlist-poster.png', loom: true},
-  ], href: '/guide/lists/'},
+  ], href: '/docs/lists/'},
 ];
 
 const libs = [
@@ -212,7 +212,7 @@ const libs = [
         per commit. No rewrites, and your libraries keep working.
       </p>
       <div class="lh-actions">
-        <a class="lh-btn" :href="withBase('/guide/start/getting-started')">Get started</a>
+        <a class="lh-btn" :href="withBase('/docs/start/getting-started')">Get started</a>
         <a class="lh-btn lh-btn-line" href="https://github.com/streetwriters/Loom"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
       </div>
       <button class="lh-install" @click="copy">
@@ -253,7 +253,7 @@ const libs = [
         <div class="lh-feat-text">
           <h2>Loom vs Fabric</h2>
           <p>Fabric clones the changed nodes, diffs the old tree against the new one, and makes one native call for each view it creates. Loom updates the nodes in place and sends one batch of view operations per commit.</p>
-          <a :href="withBase('/guide/start/what-is-loom')">What Loom replaces ›</a>
+          <a :href="withBase('/docs/start/what-is-loom')">What Loom replaces ›</a>
         </div>
         <div class="lh-feat-vis">
         <div class="lh-viz" aria-label="Illustration: Fabric creates each element with its own native call; Loom sends the whole commit in one.">
@@ -297,7 +297,7 @@ const libs = [
           <h2>Choose your JS thread.</h2>
           <p>Run JavaScript on a background thread of its own, or on the main (UI) thread. On the main thread, a tap is handled and drawn in the next frame, and slow JavaScript drops a frame but never shows stale content. In the background, the main thread keeps drawing, and slow JavaScript shows up as late content, such as blank list rows.</p>
           <code class="lh-feat-code">loom.js=background   # default<br>loom.js=main</code>
-          <a :href="withBase('/guide/start/modes')">Choosing a mode ›</a>
+          <a :href="withBase('/docs/start/modes')">Choosing a mode ›</a>
         </div>
         <div class="lh-feat-vis">
           <div class="lh-modes" aria-label="Illustration: a 30 ms JavaScript task on the main thread delays a frame; in background mode frames draw on time with older content.">
@@ -362,7 +362,7 @@ const libs = [
       <div class="lh-chips">
         <span v-for="l in libs" :key="l">{{ l }}</span>
       </div>
-      <a class="lh-link" :href="withBase('/guide/compatibility/libraries')">Versions and test screens ›</a>
+      <a class="lh-link" :href="withBase('/docs/compatibility/libraries')">Versions and test screens ›</a>
     </section>
     <section class="lh-more">
       <h2>What else Loom adds.</h2>
@@ -394,7 +394,7 @@ const libs = [
       <h2>Try it.</h2>
       <p>Setup takes about five minutes. Switch Loom off to go back to stock. MIT licensed.</p>
       <div class="lh-actions">
-        <a class="lh-btn" :href="withBase('/guide/start/getting-started')">Get started</a>
+        <a class="lh-btn" :href="withBase('/docs/start/getting-started')">Get started</a>
         <a class="lh-btn lh-btn-line" href="https://github.com/streetwriters/Loom"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Star on GitHub</a>
       </div>
     </section>

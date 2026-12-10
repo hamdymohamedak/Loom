@@ -45,9 +45,9 @@ Because the tree is shared and a commit may be in flight, a read says which mome
 - `synced()` first waits until every commit submitted before the call is applied, like waiting for the pen to go down,
   so JavaScript reads its own writes.
 
-[Reading and writing nodes](/guide/libraries/nodes) has the details.
+[Reading and writing nodes](/docs/libraries/nodes) has the details.
 
 ## Fabric's contracts still work
 
 Loom presents Fabric's C++ contracts on its own tree, so a library written for Fabric links, loads and works:
-[What keeps working](/guide/libraries/fallback). The Loom API is how a library gets Loom's behavior and speed.
+[What keeps working](/docs/libraries/fallback). The Loom API is how a library gets Loom's behavior and speed.

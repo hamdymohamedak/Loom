@@ -5,10 +5,10 @@ aside: false
 # LoomShell
 
 ::: warning Experimental
-First-screen snapshots are experimental, and their behavior and stored format can change between releases. Read [Privacy](/guide/startup/privacy) before using them.
+First-screen snapshots are experimental, and their behavior and stored format can change between releases. Read [Privacy](/docs/startup/privacy) before using them.
 :::
 
-`<LoomShell>` marks part of a screen to be stored in a [snapshot](/guide/startup/) as
+`<LoomShell>` marks part of a screen to be stored in a [snapshot](/docs/startup/) as
 placeholders instead of as it was drawn. On a replayed launch the region shows rounded bars where
 text was and color boxes where images or other content were, and the real content takes its place
 when React has it. Use it for the part of a screen that is data: a message list, a feed, a notes

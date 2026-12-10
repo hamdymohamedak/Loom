@@ -5,15 +5,15 @@ outline: [2, 3]
 # Startup
 
 ::: warning Experimental
-First-screen snapshots are experimental and under development. Their behavior, APIs and stored format can change between releases. A snapshot is a copy of what was on screen, saved on the device: mark private screens `sensitive` and call `clearAll()` on logout ([Privacy](/guide/startup/privacy)).
+First-screen snapshots are experimental and under development. Their behavior, APIs and stored format can change between releases. A snapshot is a copy of what was on screen, saved on the device: mark private screens `sensitive` and call `clearAll()` on logout ([Privacy](/docs/startup/privacy)).
 :::
 
 Components and calls that show content before JavaScript has finished. Snapshots are a startup setting,
-off by default; see [Snapshots](/guide/startup/) and [Setup](/guide/startup/setup).
+off by default; see [Snapshots](/docs/startup/) and [Setup](/docs/startup/setup).
 
 ## Screens that open at once
 
-Guide: [Screens that open at once](/guide/startup/screens). Both need the Loom JS renderer.
+Guide: [Screens that open at once](/docs/startup/screens). Both need the Loom JS renderer.
 
 ### `LoomScreenSnapshot`
 
@@ -62,7 +62,7 @@ Set it to `false` to pause, for example while the user scrolls or on a slow netw
 
 ## First-screen snapshots
 
-Guide: [First-screen snapshots](/guide/startup/).
+Guide: [First-screen snapshots](/docs/startup/).
 
 ### `LoomSnapshot`
 
@@ -163,7 +163,7 @@ True when this launch's first screen was replayed from a snapshot. Constant afte
 ### `LoomShell`
 
 A region a snapshot stores as placeholders. Where nothing is replayed it is a plain `View`. Guide:
-[LoomShell](/guide/startup/loomshell).
+[LoomShell](/docs/startup/loomshell).
 
 <p class="api-meta"><code>ComponentType&lt;LoomShellProps&gt;</code> · takes View props</p>
 
@@ -187,7 +187,7 @@ The placeholder color. The default is a neutral gray that follows the color sche
 
 ## Splash
 
-Guide: [Splash screens](/guide/startup/splash).
+Guide: [Splash screens](/docs/startup/splash).
 
 ### `LoomSnapshotSplash`
 
@@ -266,7 +266,7 @@ segment that ends at it (any `(t) => number`, React Native's or Reanimated's `Ea
 
 ## Native snapshot API
 
-For launch code that runs before JavaScript. See [Setup](/guide/startup/setup) and [Privacy](/guide/startup/privacy).
+For launch code that runs before JavaScript. See [Setup](/docs/startup/setup) and [Privacy](/docs/startup/privacy).
 
 ### `Android`
 

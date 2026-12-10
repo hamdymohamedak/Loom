@@ -82,7 +82,7 @@ can't follow (an unknown function call over item data, the item passed to a hook
 back to **values mode**: its cells render in JavaScript for each item they show, the way FlashList
 works. The list stays correct; that type scrolls with JavaScript. Development builds log the
 reason once and show it in DevTools, so you can fix it.
-[Rows and state](/guide/lists/rows) explains what can be bound.
+[Rows and state](/docs/lists/rows) explains what can be bound.
 
 <LoomDiagram name="listmodes" />
 
@@ -105,9 +105,9 @@ the row bindings. It doesn't work on React Native's own renderer.
 
 | Page | Read it to |
 |---|---|
-| [Getting started](/guide/lists/basics) | Render a list, choose row types, add headers |
-| [Rows and state](/guide/lists/rows) | Write rows that bind natively, and keep state per item |
-| [Layouts](/guide/lists/layouts) | Grids, masonry, horizontal lists, sections, sticky rows |
-| [Scrolling](/guide/lists/scrolling) | Initial position, scrolling from code, chats, pagination |
-| [Reordering](/guide/lists/reorder) | Let users drag rows into a new order |
-| [Coming from FlatList](/guide/lists/from-flatlist) | Move an existing list over |
+| [Getting started](/docs/lists/basics) | Render a list, choose row types, add headers |
+| [Rows and state](/docs/lists/rows) | Write rows that bind natively, and keep state per item |
+| [Layouts](/docs/lists/layouts) | Grids, masonry, horizontal lists, sections, sticky rows |
+| [Scrolling](/docs/lists/scrolling) | Initial position, scrolling from code, chats, pagination |
+| [Reordering](/docs/lists/reorder) | Let users drag rows into a new order |
+| [Coming from FlatList](/docs/lists/from-flatlist) | Move an existing list over |

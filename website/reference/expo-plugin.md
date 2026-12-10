@@ -34,7 +34,7 @@ Loom's renderer, or plain React Native. See [Settings](/reference/settings#build
 
 ### `js`
 
-Where JavaScript runs. See [Choosing a mode](/guide/start/modes).
+Where JavaScript runs. See [Choosing a mode](/docs/start/modes).
 
 <p class="api-meta"><code>&#x27;main&#x27; | &#x27;background&#x27;</code> · default <code>&#x27;background&#x27;</code></p>
 
@@ -50,26 +50,26 @@ Written to the manifest (`loom.<name>`) and the `Loom` dictionary of `Info.plist
 
 ### `jsRenderer`
 
-[The Loom JS renderer](/guide/rendering/js-renderer), on by default. `'fabric'` bundles React Native's own JS renderer
+[The Loom JS renderer](/docs/rendering/js-renderer), on by default. `'fabric'` bundles React Native's own JS renderer
 instead; the plugin writes the choice into `metro.config.js`.
 
 <p class="api-meta"><code>'fabric' | 'loom'</code> · default <code>'loom'</code></p>
 
 ### `jsFold`
 
-[Folding](/guide/rendering/folding). Has an effect only with the Loom JS renderer, the default.
+[Folding](/docs/rendering/folding). Has an effect only with the Loom JS renderer, the default.
 
 <p class="api-meta"><code>boolean</code> · default <code>true</code></p>
 
 ### `snapshot`
 
-[First-screen snapshots](/guide/startup/setup).
+[First-screen snapshots](/docs/startup/setup).
 
 <p class="api-meta"><code>boolean</code> · default <code>false</code></p>
 
 ### `snapshotTrace`
 
-[Snapshot trace](/guide/startup/debugging).
+[Snapshot trace](/docs/startup/debugging).
 
 <p class="api-meta"><code>boolean</code> · default <code>false</code></p>
 
@@ -83,7 +83,7 @@ One snapshot for light and dark.
 
 ### `snapshots`
 
-Copies the directory (the output of `loom snapshot pull`) into `android/app/src/main/assets/loom-snapshots` and into the iOS app bundle as the folder reference `loom-snapshots`. The directory must exist. See [Bundled snapshots](/guide/startup/bundled).
+Copies the directory (the output of `loom snapshot pull`) into `android/app/src/main/assets/loom-snapshots` and into the iOS app bundle as the folder reference `loom-snapshots`. The directory must exist. See [Bundled snapshots](/docs/startup/bundled).
 
 <p class="api-meta"><code>&#123;bundledDir: string&#125;</code></p>
 
@@ -103,4 +103,4 @@ Each Loom release line works with the Expo SDK that ships its React Native minor
 
 - The @@rn@@ line works with Expo SDK @@expo@@.
 
-Install the Loom line that matches your SDK's React Native minor ([Getting started](/guide/start/getting-started#loom-and-react-native-versions)).
+Install the Loom line that matches your SDK's React Native minor ([Getting started](/docs/start/getting-started#loom-and-react-native-versions)).

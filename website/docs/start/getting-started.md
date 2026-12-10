@@ -92,7 +92,7 @@ npx expo install react-native-loom
 ```
 
 To run JavaScript on the main thread, pass `["react-native-loom", {"js": "main"}]`; see
-[Choosing a mode](/guide/start/modes).
+[Choosing a mode](/docs/start/modes).
 
 **3. Create a Metro config** if the project has none. The plugin edits this file and does not create it:
 
@@ -101,7 +101,7 @@ npx expo customize metro.config.js
 ```
 
 **4. Add the Babel plugin**, which makes Loom state work and folds view trees
-([The compiler](/guide/state/compiler)):
+([The compiler](/docs/state/compiler)):
 
 ```js
 // babel.config.js
@@ -145,7 +145,7 @@ npx loom setup
 ```
 
 It asks where JavaScript should run, turns on the Loom JS renderer, edits each native, Metro and Babel
-file listed in [Manual setup](/guide/start/manual-setup), and offers to run `pod install`. Each edit looks for one anchor
+file listed in [Manual setup](/docs/start/manual-setup), and offers to run `pod install`. Each edit looks for one anchor
 in its file, so custom setups work too. When an anchor is missing, that step changes nothing and prints
 the edit to make by hand, with a link to this page. Running it again is safe. `--dry-run` shows what it
 would change; `--yes` takes the defaults without asking.
@@ -154,7 +154,7 @@ would change; `--yes` takes the defaults without asking.
 
 **4. Build and run** as usual (`npx react-native run-android`, `run-ios`).
 
-**Manual setup.** When `setup` skips a step, or to see what it does, make the edits by hand: [Manual setup](/guide/start/manual-setup).
+**Manual setup.** When `setup` skips a step, or to see what it does, make the edits by hand: [Manual setup](/docs/start/manual-setup).
 
 </template>
 </PlatformTabs>
@@ -176,7 +176,7 @@ nodeLinker: node-modules
 
 ## Optional features
 
-Lists, paint, transitions and startup snapshots are separate packages, each installed from its own guide: [LoomList](/guide/lists/basics#install), [paint](/guide/motion/paint#install), [transitions](/guide/motion/style-transitions#install) and [snapshots](/guide/startup/setup#install). [Feature packages](/reference/settings#feature-packages) describes each.
+Lists, paint, transitions and startup snapshots are separate packages, each installed from its own guide: [LoomList](/docs/lists/basics#install), [paint](/docs/motion/paint#install), [transitions](/docs/motion/style-transitions#install) and [snapshots](/docs/startup/setup#install). [Feature packages](/reference/settings#feature-packages) describes each.
 
 ## Monorepos
 
@@ -220,13 +220,13 @@ The peer dependency enforces the match. Within a line, versions are looser:
 - **Your own patches.** Patches to `react-native` (patch-package, `pnpm patch`) have no effect on files
   Loom replaces, and `loom materialize` lists them as warnings.
 
-`npx loom doctor` reports whether your React Native version is one this Loom supports, and which version to move to. [Upgrading React Native](/guide/start/upgrading) lists the steps.
+`npx loom doctor` reports whether your React Native version is one this Loom supports, and which version to move to. [Upgrading React Native](/docs/start/upgrading) lists the steps.
 
 Loom needs Node.js 20 or newer.
 
 ## Turn Loom off or remove it
 
-To build stock React Native without removing anything, set `loom.renderer=false` in `android/gradle.properties` and `"loom.renderer": "false"` in `ios/Podfile.properties.json`<!--expo--> (Expo: the plugin option `"renderer": false`)<!--/expo-->, then rebuild. The app then uses React Native's own artifacts and none of Loom's native code. To bundle React Native's JS renderer too, set `jsRenderer: 'fabric'` ([Choosing a renderer](/guide/rendering/setup)).
+To build stock React Native without removing anything, set `loom.renderer=false` in `android/gradle.properties` and `"loom.renderer": "false"` in `ios/Podfile.properties.json`<!--expo--> (Expo: the plugin option `"renderer": false`)<!--/expo-->, then rebuild. The app then uses React Native's own artifacts and none of Loom's native code. To bundle React Native's JS renderer too, set `jsRenderer: 'fabric'` ([Choosing a renderer](/docs/rendering/setup)).
 
 To remove Loom, undo the edits `loom setup` made: the Gradle settings and `reactNativeDir` lines, the Podfile lines, `withLoom` in `metro.config.js`, `reactNativePath` in `react-native.config.js`, the Babel plugin and the `tsconfig.json` entry. Then uninstall `react-native-loom` and every `@react-native-loom/*` package, run `pod install` and rebuild.<!--expo--> On Expo, remove the plugin from `app.json` and prebuild again.<!--/expo-->
 
@@ -245,8 +245,8 @@ module.exports = {preset: '@react-native/jest-preset', ...loomJestConfig(__dirna
 
 - **Pick where JavaScript runs.** It runs on its own thread by default. Set `loom.js=main` in
   `android/gradle.properties` and `ios/Podfile.properties.json`<!--expo--> (Expo: `"js": "main"`)<!--/expo--> to run it on the
-  main thread. See [Choosing a mode](/guide/start/modes).
-- **Opt into features.** [What Loom can do](/guide/start/capabilities) lists them, each with its guide.
+  main thread. See [Choosing a mode](/docs/start/modes).
+- **Opt into features.** [What Loom can do](/docs/start/capabilities) lists them, each with its guide.
 - **Types.** The `tsconfig.json` step adds Loom's props and style types ([Prop types](/reference/build-tools#prop-types)).
 - **Turn Loom off or remove it.** See [below](#turn-loom-off-or-remove-it).
 - **Every setting** is on [Settings](/reference/settings).

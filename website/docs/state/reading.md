@@ -55,7 +55,7 @@ renders. A parent that owns the state but doesn't read it in its body never rend
 
 Inside `useLoomComputed`, `computed`, `useLoomEffect` or `effect`, a read is a **dependency**: the
 computed value recomputes, or the effect runs again, when the value changes.
-[Derived values and effects](/guide/state/derived) covers both.
+[Derived values and effects](/docs/state/derived) covers both.
 
 ## In a handler: just a value
 
@@ -81,4 +81,4 @@ Read where the value is needed, and let the cost follow:
 
 Without the plugin, a read in a component's body returns the value once and never updates.
 Development builds catch this and show a LogBox error once per place, naming the component and the
-value ([When a read is missed](/guide/state/compiler#when-a-read-is-missed)).
+value ([When a read is missed](/docs/state/compiler#when-a-read-is-missed)).

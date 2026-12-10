@@ -14,7 +14,7 @@ this page will say when it does.
 
 ## Why your trees render unfolded
 
-Loom's [view folding](/guide/rendering/folding) renders a whole tree of React Native's `View` and `Text` as one block:
+Loom's [view folding](/docs/rendering/folding) renders a whole tree of React Native's `View` and `Text` as one block:
 one fiber instead of one per element. Your `View` is a component with its own render and hooks, so a tree that uses it
 cannot be one block. It still renders correctly, but unfolded.
 
@@ -108,5 +108,5 @@ when the installed major version is one it was written for and every file it imp
 imports before it sets anything. A release that changes those files makes it step aside: the trees render unfolded, and
 nothing breaks.
 
-Each adapter is removed once its library ships `loomHost`. [UI kits](/guide/compatibility/libraries#ui-kits) lists what
+Each adapter is removed once its library ships `loomHost`. [UI kits](/docs/compatibility/libraries#ui-kits) lists what
 each library needs to do.

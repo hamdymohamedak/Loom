@@ -53,7 +53,7 @@ Stores are listed with their whole current value.
 Which components rendered again because of Loom state, how many times, and which write caused each
 render (`Inbox <- session`). A component listed here is reading a value in its body. If it renders
 more than you expect, read a computed value instead
-([Reading values](/guide/state/reading#choosing-where-to-read)).
+([Reading values](/docs/state/reading#choosing-where-to-read)).
 
 ```text
 Re-rendered by a signal read in the body (component <- written signal)
@@ -65,7 +65,7 @@ Read it as: "`Inbox` rendered 14 times, each time because `session` was written"
 needs to know whether someone is signed in, read a computed `signedIn` instead, and it renders twice.
 
 The tab also lists the components that track reads, the
-[`loomComponent`](/guide/state/components) bodies that ran more than once, and the fold summary.
+[`loomComponent`](/docs/state/components) bodies that ran more than once, and the fold summary.
 
 ## Compiler
 
@@ -90,13 +90,13 @@ src/Cart.tsx
 ```
 
 LoomList row types that fall back to rendering in JavaScript (values mode) are listed at the top with
-their reason ([Rows and state](/guide/lists/rows)).
+their reason ([Rows and state](/docs/lists/rows)).
 
 ## Warnings
 
 Development builds report each of these once per place. The first two are LogBox errors:
 - a component that reads Loom state during its render with nothing tracking it, with the reason
-  ([When a read is missed](/guide/state/compiler#when-a-read-is-missed));
+  ([When a read is missed](/docs/state/compiler#when-a-read-is-missed));
 - a store passed to a native view's prop, which the view would never see change;
 - a signal used as a primitive (`count + 1` instead of `count.value + 1`), which throws;
 - a binding marked `native` that has to run in JavaScript, with the reason;

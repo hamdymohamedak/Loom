@@ -15,7 +15,7 @@ long in release it will drop frames; split the work or move it off the main thre
 It reports three kinds of block:
 
 - **A slow JavaScript task**, when JavaScript runs on the main thread
-  ([Choosing a mode](/guide/start/modes)). The report names the cause: an event handler, a timer or
+  ([Choosing a mode](/docs/start/modes)). The report names the cause: an event handler, a timer or
   animation-frame callback (with where it was scheduled), or a React render. It includes JavaScript
   stacks sampled while the task ran, mapped to your source through Metro, and native stacks for
   native work (Java frames on Android, native symbols on iOS).
@@ -73,4 +73,4 @@ LoomPerformance.launchTimings();
   `snapshot_first_frame` and `snapshot_hydrate_end`.
 - Send these to your own analytics to see what users see.
 
-It works on iOS and Android. The [performance reporter](/guide/tools/performance-reporter) shows the same frames in the app.
+It works on iOS and Android. The [performance reporter](/docs/tools/performance-reporter) shows the same frames in the app.

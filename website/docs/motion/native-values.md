@@ -30,7 +30,7 @@ function Screen() {
 
 ## Sources
 
-Gestures and the pointer have their own page: [Gesture and pointer values](/guide/motion/gestures).
+Gestures and the pointer have their own page: [Gesture and pointer values](/docs/motion/gestures).
 
 A source is also an event handler: give it to the event prop that drives it, `onScroll` or
 `onTouchStart`. Loom attaches it natively when the view mounts, before the first event, so it adds

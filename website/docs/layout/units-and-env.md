@@ -50,7 +50,7 @@ things follow it:
 
 ## `useEnv`
 
-`useEnv(name)` gives an `env()` value as a [native value](/guide/motion/native-values), for opacity and
+`useEnv(name)` gives an `env()` value as a [native value](/docs/motion/native-values), for opacity and
 transforms. It starts at the current value and changes without a render.
 
 ```tsx

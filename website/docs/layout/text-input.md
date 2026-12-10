@@ -17,11 +17,11 @@ function EmailField({form}: {form: {email: string}}) {
 
 A derived value, such as a character count or a validation message, belongs in a `Text`, which binds the
 same way. Writing the signal from anywhere (a button, a reset, a response) reaches the field without a
-render too. See [Forms](/guide/state/patterns#forms).
+render too. See [Forms](/docs/state/patterns#forms).
 
 Only a `TextInput` and a `Switch` imported from `react-native` take the signal for `value`. Every other
 prop, such as `placeholder`, and a `TextInput` from another module, are read while the component renders, so
-the component renders again when they change ([What binds](/guide/state/reading)).
+the component renders again when they change ([What binds](/docs/state/reading)).
 
 ## Filtering what's typed
 

@@ -85,6 +85,6 @@ in a handler.
 ## Folding
 
 Independently of Loom state, the plugin compiles a tree of `View` and `Text` elements into one
-element that React reconciles as a unit ([Folding](/guide/rendering/folding)). A binding inside a
+element that React reconciles as a unit ([Folding](/docs/rendering/folding)). A binding inside a
 folded tree is a slot in it, updated directly. A component can use React state, Loom state or both,
 and its views still fold.

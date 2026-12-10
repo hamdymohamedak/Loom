@@ -5,7 +5,7 @@ aside: false
 # Splash screens
 
 ::: warning Experimental
-First-screen snapshots are experimental, and their behavior and stored format can change between releases. Read [Privacy](/guide/startup/privacy) before using them.
+First-screen snapshots are experimental, and their behavior and stored format can change between releases. Read [Privacy](/docs/startup/privacy) before using them.
 :::
 
 A native splash that waits for JavaScript would cover the replayed screen. Read this page if your

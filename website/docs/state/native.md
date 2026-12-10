@@ -37,9 +37,9 @@ the value it was created with, so React's diff does not fight the signal.
 A value native cannot represent (a function, a host object, a platform color) takes the ordinary
 JavaScript binding instead. The result is the same on screen; it goes through a commit. The
 development panel marks each binding as `js` or `native` with the reason
-([Debugging](/guide/state/debugging)).
+([Debugging](/docs/state/debugging)).
 
 Only reads in a `View` or `Text` are bindings, native or not. A read passed to another component is
-part of that component's render ([Reading values](/guide/state/reading)).
+part of that component's render ([Reading values](/docs/state/reading)).
 
 `native` needs the Loom JS renderer and is ignored elsewhere.

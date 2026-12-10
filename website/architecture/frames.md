@@ -27,9 +27,9 @@ app this mostly does not matter.
 
 What does change is anything built on having both trees. Reanimated's layout animations work on
 Fabric by rewriting its mount transactions, so Loom gives them an adapter
-([Reanimated](/guide/motion/reanimated)). Libraries that reach into Fabric's shadow nodes, state or
+([Reanimated](/docs/motion/reanimated)). Libraries that reach into Fabric's shadow nodes, state or
 commit hooks go through the compatibility layer described above, and are the ones to test in your own
-app. [Differences from Fabric](/guide/rendering/differences) lists every deliberate difference.
+app. [Differences from Fabric](/docs/rendering/differences) lists every deliberate difference.
 
 ## How a frame is woven
 

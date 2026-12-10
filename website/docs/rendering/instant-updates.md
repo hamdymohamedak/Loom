@@ -16,5 +16,5 @@ the next screen refresh has to come (up to one frame: 16.7 ms at 60 Hz, 8.3 ms a
 
 ::: tip Keep handlers small
 A handler that runs for 40 ms delays that frame by 40 ms. Large renders belong in
-`startTransition`; see [Large updates and transitions](/guide/rendering/large-updates).
+`startTransition`; see [Large updates and transitions](/docs/rendering/large-updates).
 :::

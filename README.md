@@ -9,9 +9,9 @@
 
 **A faster renderer for React Native.**
 
-<a href="website/guide/start/what-is-loom.md">Documentation</a> ·
-<a href="website/guide/start/getting-started.md">Getting started</a> ·
-<a href="website/guide/compatibility/libraries.md">Supported libraries</a> ·
+<a href="website/docs/start/what-is-loom.md">Documentation</a> ·
+<a href="website/docs/start/getting-started.md">Getting started</a> ·
+<a href="website/docs/compatibility/libraries.md">Supported libraries</a> ·
 <a href="website/benchmarks.md">Benchmarks</a>
 
 </div>
@@ -36,7 +36,7 @@ On a low-end Android phone (Infinix X6516), Loom launches 34% faster than stock 
 npm install react-native-loom
 ```
 
-See [Getting started](website/guide/start/getting-started.md) for the Android, iOS, Metro and Jest setup. Loom tracks React Native releases and supports React Native 0.87 and newer.
+See [Getting started](website/docs/start/getting-started.md) for the Android, iOS, Metro and Jest setup. Loom tracks React Native releases and supports React Native 0.87 and newer.
 
 ## Status
 

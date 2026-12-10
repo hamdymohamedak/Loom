@@ -4,7 +4,7 @@
 
 `Animated` builds its graph of values, interpolations and animations in React Native's C++ Native
 Animated. Each frame, Loom steps that graph and writes the results through the same animation lane
-Reanimated uses ([Reanimated](/guide/motion/reanimated)):
+Reanimated uses ([Reanimated](/docs/motion/reanimated)):
 
 - paint props (`opacity`, `transform`, colors) go straight to the view;
 - layout props (`width`, `height`, `top`, margins, ...) are laid out by Loom and mounted in the
@@ -23,4 +23,4 @@ All of a frame's paint-only writes reach the views in one call to the platform.
 It works the same on iOS and Android, with JavaScript on the main thread or on its own thread. With
 JavaScript on its own thread, animations keep running while JavaScript is busy. With JavaScript on
 the main thread, a long JavaScript task still delays the frame, as everything on that thread does
-([Choosing a mode](/guide/start/modes)).
+([Choosing a mode](/docs/start/modes)).

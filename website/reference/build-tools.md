@@ -5,7 +5,7 @@ outline: [2, 3]
 # Babel and Metro
 
 The build-time pieces: the Babel plugin, the Metro and Jest helpers, and the opt-in prop types. Setup
-steps are in [Getting started](/guide/start/getting-started).
+steps are in [Getting started](/docs/start/getting-started).
 
 ## Babel plugin
 
@@ -24,7 +24,7 @@ module.exports = {
 ### `reactive`
 
 Signal and store reads need no hook. A read in a `View` or `Text` prop or text becomes a binding, with no
-render; a read in a component's body renders it again. See [The compiler](/guide/state/compiler).
+render; a read in a component's body renders it again. See [The compiler](/docs/state/compiler).
 
 <p class="api-meta"><code>boolean</code> · default <code>true</code></p>
 
@@ -43,7 +43,7 @@ bindings for every component. A component it misses still renders in a cell, fro
 
 ### `fold`
 
-Host JSX trees become one hoisted descriptor and one block element per render. See [Folding](/guide/rendering/folding).
+Host JSX trees become one hoisted descriptor and one block element per render. See [Folding](/docs/rendering/folding).
 
 <p class="api-meta"><code>boolean</code> · default <code>true</code></p>
 
@@ -51,7 +51,7 @@ Host JSX trees become one hoisted descriptor and one block element per render. S
 
 Drawings and `warp` effects are built when the app is built wherever they use only fixed values; in a
 drawing that also reads props or hooks, the parts that use only fixed values are built ahead of time and the
-rest runs as before. See [Drawing with paint](/guide/motion/paint-more#built-when-your-app-is-built).
+rest runs as before. See [Drawing with paint](/docs/motion/paint-more#built-when-your-app-is-built).
 
 <p class="api-meta"><code>boolean</code> · default <code>true</code></p>
 
@@ -99,7 +99,7 @@ behind it, so the bundle carries only the parts of React Native in use instead o
 
 #### `jsRenderer`
 
-Which JS renderer the bundle contains: `'loom'` (default) or `'fabric'`. See [Choosing a renderer](/guide/rendering/setup). The `LOOM_JS_RENDERER` environment variable sets it for one bundle.
+Which JS renderer the bundle contains: `'loom'` (default) or `'fabric'`. See [Choosing a renderer](/docs/rendering/setup). The `LOOM_JS_RENDERER` environment variable sets it for one bundle.
 
 <p class="api-meta"><code>'loom' | 'fabric'</code> · default <code>'loom'</code></p>
 
@@ -178,5 +178,5 @@ wrong value such as `opacity: 'x'`, is still an error.
 - View styles: `transition`, `when`, and the state keys such as `':pressed'`
   ([Motion](/reference/motion), [Layout and text](/reference/layout)).
 - Text styles: `when`.
-- `paint` on `View`, `Text`, `ScrollView` and `TextInput`, and `warp` on the same four ([Drawing with paint](/guide/motion/paint), [Warping views](/guide/motion/warp)).
+- `paint` on `View`, `Text`, `ScrollView` and `TextInput`, and `warp` on the same four ([Drawing with paint](/docs/motion/paint), [Warping views](/docs/motion/warp)).
 - TextInput: `textCase` and `allowedCharacters` ([Layout and text](/reference/layout#text)).

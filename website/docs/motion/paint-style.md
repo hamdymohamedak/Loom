@@ -4,7 +4,7 @@ aside: false
 
 # Colors, gradients and shadows
 
-How shapes are filled, outlined, lit and grouped. Every shape from [Shapes and text](/guide/motion/paint-shapes)
+How shapes are filled, outlined, lit and grouped. Every shape from [Shapes and text](/docs/motion/paint-shapes)
 takes these options.
 
 ```tsx
@@ -95,7 +95,7 @@ Draws several shapes together and lets you move, scale, rotate or clip them as o
   and scales around.
 - `alpha`: fade the whole group.
 - `clip`: cut the group to a `rect`, `roundRect` or `circle`.
-- `rotateX` and `rotateY`: tilt it in 3D. See [3D effects](/guide/motion/paint-3d).
+- `rotateX` and `rotateY`: tilt it in 3D. See [3D effects](/docs/motion/paint-3d).
 
 ```tsx
 import {circle, group, paint, roundRect} from 'react-native-loom';

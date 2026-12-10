@@ -39,7 +39,7 @@ The press sets `likes.value`. The `Text` that shows it is bound to it, so Loom u
 view. `Likes` does not render again, React compares nothing, and the button doesn't change.
 
 You didn't do anything to make the text a binding. The Babel plugin saw a read of `likes.value`
-inside a `Text` and compiled it into one ([Reading values](/guide/state/reading) has the rules).
+inside a `Text` and compiled it into one ([Reading values](/docs/state/reading) has the rules).
 
 ## Use it in a condition
 
@@ -75,7 +75,7 @@ const popular = useLoomComputed(() => likes.value > 10);
 ```
 
 `popular` changes twice in the whole count, so `Likes` renders twice.
-[Derived values and effects](/guide/state/derived) covers computed values.
+[Derived values and effects](/docs/state/derived) covers computed values.
 
 ## Signals outside components
 
@@ -89,7 +89,7 @@ export const unread = signal(0);
 ```
 
 Any component can show `unread.value`, and any code (a push notification handler, a network
-callback) can change it. [Stores](/guide/state/stores) covers state with more structure.
+callback) can change it. [Stores](/docs/state/stores) covers state with more structure.
 
 ## Peek
 
@@ -106,5 +106,5 @@ This effect re-runs when `likes` changes, but not when `unread` does.
 
 ## Next
 
-- [Reading values](/guide/state/reading): what each kind of read costs.
-- [Stores](/guide/state/stores): objects, lists and global state.
+- [Reading values](/docs/state/reading): what each kind of read costs.
+- [Stores](/docs/state/stores): objects, lists and global state.

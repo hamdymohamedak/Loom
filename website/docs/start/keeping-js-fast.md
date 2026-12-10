@@ -1,6 +1,6 @@
 # Keeping JavaScript fast
 
-The work that makes a frame late is the same in both modes: a piece of JavaScript that runs longer than the frame allows. On the main thread it makes frames late (jank); on a background thread it makes content stale. See [Choosing a mode](/guide/start/modes).
+The work that makes a frame late is the same in both modes: a piece of JavaScript that runs longer than the frame allows. On the main thread it makes frames late (jank); on a background thread it makes content stale. See [Choosing a mode](/docs/start/modes).
 
 ## In main-thread mode
 
@@ -70,7 +70,7 @@ async function processInChunks<T>(
 
 ### Keep list items cheap
 
-LoomList keeps rows cheap for you: it recycles cells and measures off the JavaScript thread ([Why LoomList](/guide/lists/)). With any list, the rules below hold.
+LoomList keeps rows cheap for you: it recycles cells and measures off the JavaScript thread ([Why LoomList](/docs/lists/)). With any list, the rules below hold.
 
 Lists are where main-thread mode is tested hardest, because new rows render while the user
 scrolls.
@@ -86,9 +86,9 @@ scrolls.
 ### Animate without JavaScript per frame
 
 A JavaScript callback on every frame shares the main thread with everything else. Run
-animations on the UI runtime with Reanimated (see [Reanimated](/guide/motion/reanimated)) or with the
+animations on the UI runtime with Reanimated (see [Reanimated](/docs/motion/reanimated)) or with the
 native driver. In main-thread mode a plain `setState` is as fast as `setNativeProps`
-([Instant updates](/guide/rendering/instant-updates)), but per-frame animation still belongs off the
+([Instant updates](/docs/rendering/instant-updates)), but per-frame animation still belongs off the
 JavaScript path.
 
 ### Measure in release
@@ -100,7 +100,7 @@ debug render is often under a frame in release.
 ## In background mode
 
 Loom already takes layout, text and diffing off the JS thread (see
-[Background mode](/guide/start/modes#background-mode)), so what is left there is your own JavaScript. The work
+[Background mode](/docs/start/modes#background-mode)), so what is left there is your own JavaScript. The work
 that causes jank on the main thread causes stale content here, so most of the tricks above apply too.
 Specific to background mode:
 

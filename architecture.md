@@ -52,7 +52,7 @@ App JS / React
 | `apps/loom-compat-app/` | Third-party library compatibility suite (+ Maestro) |
 | `apps/loom-bench-app/` | Performance benchmarks |
 | `examples/` | Example library and RNTester integration |
-| `website/` | Documentation site (`guide/`, `architecture/`, `reference/`) |
+| `website/` | Documentation site (`docs/`, `architecture/`, `reference/`) |
 | `tools/prebuild/` | Scripts that produce published native prebuilds |
 | `brand/` | Icon and marketing assets |
 | `AGENTS.md` | Rules for automated agents working in this repo |

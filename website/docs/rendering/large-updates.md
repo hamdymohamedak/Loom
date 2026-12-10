@@ -22,4 +22,4 @@ function onFilterChange(query: string) {
 ```
 
 Slicing applies in main-thread mode. In background mode the render runs beside frames and needs no
-slicing; see [Choosing a mode](/guide/start/modes).
+slicing; see [Choosing a mode](/docs/start/modes).

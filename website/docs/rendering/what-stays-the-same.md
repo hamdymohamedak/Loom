@@ -42,8 +42,8 @@ not the extra wrapper object that views have, which is also true of ReactFabric.
 
 Some libraries need a C++ shadow node rather than a handle, for example to read layout on the UI
 thread. Loom's compatibility layer builds one for exactly the components that need it.
-[Supported libraries](/guide/compatibility/libraries) lists what has been verified, and
-[Reanimated](/guide/motion/reanimated) covers the most common case in detail.
+[Supported libraries](/docs/compatibility/libraries) lists what has been verified, and
+[Reanimated](/docs/motion/reanimated) covers the most common case in detail.
 
 ## Fewer fibers
 
@@ -88,6 +88,6 @@ its JSX, what was expected, and how to fix it. Release builds don't include the 
 
 ## Next
 
-- [Differences from Fabric](/guide/rendering/differences): the deliberate changes, all in one
+- [Differences from Fabric](/docs/rendering/differences): the deliberate changes, all in one
   table.
-- [Folding](/guide/rendering/folding): one fiber for a whole tree of views.
+- [Folding](/docs/rendering/folding): one fiber for a whole tree of views.

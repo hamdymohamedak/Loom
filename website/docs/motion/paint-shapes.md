@@ -20,7 +20,7 @@ export const Art = () => <View style={{width: 220, height: 160}} paint={art} />;
 ```
 
 Positions are in points, measured from the top left corner of the view: `x` goes right, `y` goes down.
-Every shape also takes the [color and style options](/guide/motion/paint-style) such as `fill`, `stroke`
+Every shape also takes the [color and style options](/docs/motion/paint-style) such as `fill`, `stroke`
 and `shadow`.
 
 ## `rect`, `roundRect` and `oval`
@@ -117,7 +117,7 @@ path({d: 'M 10 80 Q 60 0 110 80 T 210 80', stroke: {color: '#8338ec', width: 4},
 ```
 
 `clock.loop(2000)` is a number that runs from 0 to 1 every two seconds ([Making paint
-move](/guide/motion/paint-interaction)). The fill is not trimmed.
+move](/docs/motion/paint-interaction)). The fill is not trimmed.
 
 ## Dashed lines: `dash` and `dashOffset`
 

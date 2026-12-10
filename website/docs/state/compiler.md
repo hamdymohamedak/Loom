@@ -52,7 +52,7 @@ Loom state. A component that reads `user.name` from an ordinary object costs not
 To see across files, Loom indexes your app when Metro starts: each source file is summarised once (what
 it exports, what each component reads, what it passes to whom), and only files changed since the last
 start are read again. The first start of a large app takes a few seconds; later starts are close to
-free. Libraries in `node_modules` are not indexed: they get [snapshots](/guide/state/stores#passing-store-data-to-other-components),
+free. Libraries in `node_modules` are not indexed: they get [snapshots](/docs/state/stores#passing-store-data-to-other-components),
 which are plain values.
 
 ### When it can't be sure
@@ -104,7 +104,7 @@ Some reads are left for the component's render instead, each for a reason:
 - **It picks a whole style object**, like `style={active.value ? s.on : s.off}`. Only the values
   inside a literal style object or array are bound.
 - **It's a prop of another component**: that component receives the value (or, for store data and a
-  library component, a [snapshot](/guide/state/stores#passing-store-data-to-other-components)).
+  library component, a [snapshot](/docs/state/stores#passing-store-data-to-other-components)).
 
 ## Reads in the render make the component track them
 
@@ -149,16 +149,16 @@ goes through the plugin's check and comes out as the plain value, exactly as wri
 
 ## Inside a LoomList row
 
-A row of a [LoomList](/guide/lists/) goes through a second compiler step that turns how the item
+A row of a [LoomList](/docs/lists/) goes through a second compiler step that turns how the item
 reaches the row's views into programs native can evaluate. A read the plugin rewrote into a computed
 value is understood by that step too, so a row with `{liked.value ? '♥' : '♡'}` still scrolls with no
-JavaScript ([Rows and state](/guide/lists/rows)).
+JavaScript ([Rows and state](/docs/lists/rows)).
 
 ## Seeing what it did
 
 In development builds, every rewrite is reported to DevTools with its file and line, the code, and
 what it became, including the reads left to a render and why. Open the **Compiler** tab
-([Debugging](/guide/state/debugging)). Production builds drop the report and the names.
+([Debugging](/docs/state/debugging)). Production builds drop the report and the names.
 
 ## When a read is missed
 

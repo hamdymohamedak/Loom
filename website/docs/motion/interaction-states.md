@@ -54,11 +54,11 @@ A TextInput is empty.
 
 ### `':stuck'`
 
-A [`position: 'sticky'`](/guide/layout/sticky-views) view is pinned.
+A [`position: 'sticky'`](/docs/layout/sticky-views) view is pinned.
 
 ## Device conditions
 
-`when` (see [Styles by available space](/guide/layout/available-space)) also takes the device's conditions:
+`when` (see [Styles by available space](/docs/layout/available-space)) also takes the device's conditions:
 
 ```tsx
 when: [

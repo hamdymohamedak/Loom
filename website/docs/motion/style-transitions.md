@@ -34,7 +34,7 @@ These types are opt-in: add Loom's `tsconfig.json` entry ([Prop types](/referenc
 
 What animates: `opacity`, `backgroundColor`, `borderColor`, `borderRadius`, `transform`, the view's
 layout frame (position and size), and a `Text`'s `color`. An array times properties separately, and
-states such as `':pressed'` animate with it: see [Interaction states](/guide/motion/interaction-states).
+states such as `':pressed'` animate with it: see [Interaction states](/docs/motion/interaction-states).
 
 ## Options
 

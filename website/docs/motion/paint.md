@@ -79,7 +79,7 @@ export function Follow() {
 
 A red dot follows your finger. `touch.x` and `touch.y` are native values: they change on their own as
 you drag, and the dot follows them without your component re-rendering. [Making paint
-move](/guide/motion/paint-interaction) explains native values, the clock and more.
+move](/docs/motion/paint-interaction) explains native values, the clock and more.
 
 ## How it works, in plain words
 
@@ -102,9 +102,9 @@ These types are opt-in: add Loom's `tsconfig.json` entry ([Prop types](/referenc
 
 ## Where to go next
 
-- [Shapes and text](/guide/motion/paint-shapes): everything you can draw.
-- [Colors, gradients and shadows](/guide/motion/paint-style): fills, outlines, gradients, grouping and glow.
-- [Making paint move](/guide/motion/paint-interaction): the clock, touch, taps, pressing shapes and device motion.
-- [3D effects](/guide/motion/paint-3d): tilt, flip and peel.
-- [SVG](/guide/motion/paint-svg): draw an SVG file and animate its parts.
-- [Good to know](/guide/motion/paint-more): speed, limits and saving a picture.
+- [Shapes and text](/docs/motion/paint-shapes): everything you can draw.
+- [Colors, gradients and shadows](/docs/motion/paint-style): fills, outlines, gradients, grouping and glow.
+- [Making paint move](/docs/motion/paint-interaction): the clock, touch, taps, pressing shapes and device motion.
+- [3D effects](/docs/motion/paint-3d): tilt, flip and peel.
+- [SVG](/docs/motion/paint-svg): draw an SVG file and animate its parts.
+- [Good to know](/docs/motion/paint-more): speed, limits and saving a picture.

@@ -39,7 +39,7 @@ When a paragraph's text changes inside a box of the same size, iOS draws the new
 queue and swaps it in when it's ready, instead of drawing in `drawRect:` on the main thread. A one-off
 resize can redraw in the background too (`asyncTextResize`), and so can a view's first drawing
 (`asyncTextFirstDraw`), where the text then appears a frame after its view. The settings are read on
-every draw, so a change applies to the next one. See [Asynchronous text](/guide/rendering/async-text).
+every draw, so a change applies to the next one. See [Asynchronous text](/docs/rendering/async-text).
 
 ## Asynchronous text on Android
 
@@ -48,7 +48,7 @@ layout the worker already prepared, and the view draws that recording with one c
 keeps its size, and text that appears for the first time, is recorded in the background and drawn a frame
 later. Text that changes size waits for its recording, so it still lands in the same frame. Selectable text,
 text with clickable spans and spans that draw themselves are drawn on the main thread.
-See [Asynchronous text](/guide/rendering/async-text).
+See [Asynchronous text](/docs/rendering/async-text).
 
 ## Color transitions
 

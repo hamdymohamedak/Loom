@@ -65,7 +65,7 @@ renderItem={({item, previous}) => (
 )}
 ```
 
-In a list with sections, it also gets the item's section ([Layouts](/guide/lists/layouts#sections)).
+In a list with sections, it also gets the item's section ([Layouts](/docs/lists/layouts#sections)).
 
 ## Row types
 
@@ -85,7 +85,7 @@ post and a text post, a date separator between messages), tell LoomList the type
 
 The rule is the same as for Android's RecyclerView: the root element that `renderItem` returns should
 depend only on the item's type. The list checks this for every item it binds. If items of one type
-choose different roots, that type falls back to [values mode](/guide/lists/rows#what-doesn-t),
+choose different roots, that type falls back to [values mode](/docs/lists/rows#what-doesn-t),
 and the reason tells you to return the choice from `getItemType`. Within a row, anything can still vary
 per item: a hidden view, a different text, a different color.
 
@@ -126,7 +126,7 @@ scroll.
 
 ## Using a store
 
-A [Loom store](/guide/state/stores) works as data. The plugin hands the list a snapshot of the
+A [Loom store](/docs/state/stores) works as data. The plugin hands the list a snapshot of the
 array, and when an item changes, LoomList sends only that item's changed fields to native:
 
 ```tsx

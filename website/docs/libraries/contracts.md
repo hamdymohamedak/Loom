@@ -15,7 +15,7 @@ shadow tree and mounting, not the interfaces libraries are written against:
   - React Native's shared animation backend writes animated props straight to views.
 
 React Native's own `Animated` runs every animation natively on Loom, including ones written with
-`useNativeDriver: false`. See [Animated](/guide/motion/animated).
+`useNativeDriver: false`. See [Animated](/docs/motion/animated).
 
 ::: tip Think of a travel adapter
 Libraries are built with Fabric-shaped plugs. Loom's wall sockets are a different shape, so Loom

@@ -18,8 +18,8 @@ import {LoomList, type LoomListHandle} from 'react-native-loom';
 
 A list whose scrolling runs no JavaScript: rows are recycled React cells that native binds to each item,
 from bindings the `react-native-loom/babel` plugin records. It takes `View` props as well as the ones
-below. Needs the Loom renderer. Guides: [Why LoomList](/guide/lists/),
-[Coming from FlatList](/guide/lists/from-flatlist).
+below. Needs the Loom renderer. Guides: [Why LoomList](/docs/lists/),
+[Coming from FlatList](/docs/lists/from-flatlist).
 
 ## Data
 
@@ -71,7 +71,7 @@ A footer below each section.
 ### `getItemType`
 
 Rows of one type share cells. The root element `renderItem` returns may depend only on the type. See
-[Rows](/guide/lists/rows).
+[Rows](/docs/lists/rows).
 
 <p class="api-meta"><code>(item: T, index: number) =&gt; string | number</code> · default: one type</p>
 
@@ -99,7 +99,7 @@ Rendered when there are no items.
 
 ## Layout
 
-See [Layouts](/guide/lists/layouts).
+See [Layouts](/docs/lists/layouts).
 
 ### `horizontal`
 
@@ -195,7 +195,7 @@ Section headers stick until the next section pushes them out.
 
 ## Scrolling
 
-See [Scrolling](/guide/lists/scrolling).
+See [Scrolling](/docs/lists/scrolling).
 
 ### `initialScrollIndex`
 
@@ -285,7 +285,7 @@ The keys that came into view, batched once a scroll settles. Use it for async wo
 
 ## Reordering
 
-See [Drag to reorder](/guide/lists/reorder).
+See [Drag to reorder](/docs/lists/reorder).
 
 ### `reorderable`
 

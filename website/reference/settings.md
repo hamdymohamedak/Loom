@@ -32,7 +32,7 @@ Loom's renderer, or plain React Native (Fabric). With `false` the app uses React
 
 ### `loom.js`
 
-JavaScript on its own thread, or on the main thread. Decided at app startup; the Loom binaries are the same for both. See [Choosing a mode](/guide/start/modes).
+JavaScript on its own thread, or on the main thread. Decided at app startup; the Loom binaries are the same for both. See [Choosing a mode](/docs/start/modes).
 
 <p class="api-meta"><code>background</code> (default), <code>main</code></p>
 
@@ -140,7 +140,7 @@ Rules for the JS object:
 ### `asyncText`
 
 Draw paragraph text on a background queue when it changes inside a box of the same size; see
-[Asynchronous text on iOS](/guide/rendering/async-text). With it off, drawings run in `drawRect:` and the
+[Asynchronous text on iOS](/docs/rendering/async-text). With it off, drawings run in `drawRect:` and the
 text counters report `syncDisabled`. Read on every draw, so a change applies to the next one.
 
 <p class="api-meta">boolean · default <code>true</code> · iOS · config key <code>asyncText</code> · override <code>NSUserDefaults</code> <code>LoomAsyncText</code>, launch argument <code>-LoomAsyncText NO</code></p>
@@ -193,7 +193,7 @@ library's setup, does not hold up what was just mounted.
 
 ### `jankReporter`
 
-Report main-thread tasks over the budget; see [Finding main-thread jank](/guide/tools/jank-reporter). Read
+Report main-thread tasks over the budget; see [Finding main-thread jank](/docs/tools/jank-reporter). Read
 on every task, so it can be switched while running.
 
 <p class="api-meta">boolean · default <code>true</code> · iOS and Android, debug builds · config key <code>jankReporter</code> (Android: <code>loom.jankReporter</code>) · override <code>NSUserDefaults</code> <code>LoomJankReporter</code>; <code>debug.loom.jank</code> (<code>0</code> turns it off)</p>
@@ -236,7 +236,7 @@ Read at startup; `jsFold` and the snapshot settings are fixed once the app runs.
 With Loom's JS renderer, run the `View` and `Text` trees that `react-native-loom/babel` compiled into
 blocks as one fiber each. On by default; set it to false and the compiled code builds the plain elements. Ignored
 under the Fabric JS renderer. Read-only for JavaScript (`Loom.jsFold`). See
-[Loom's JS renderer](/guide/rendering/js-renderer).
+[Loom's JS renderer](/docs/rendering/js-renderer).
 
 <p class="api-meta">startup setting, <code>true</code> by default<!--expo--> (the Expo plugin option <code>jsFold</code> writes it)<!--/expo--> · iOS, Android · config key <code>jsFold</code> (Android: <code>loom.jsFold</code>) · override <code>NSUserDefaults</code> <code>LoomJsFold</code>; <code>debug.loom.js_fold</code></p>
 
@@ -244,7 +244,7 @@ under the Fabric JS renderer. Read-only for JavaScript (`Loom.jsFold`). See
 
 First-screen snapshots: capture the native tree once a screen is ready and replay it before
 JavaScript runs on the next launch of the same route. With it off nothing in the snapshot path runs
-and a launch is unchanged. Needs the Loom JS renderer, which is the default: under ReactFabric, `capture` records nothing. See [First-screen snapshots](/guide/startup/), [Setup](/guide/startup/setup) and the
+and a launch is unchanged. Needs the Loom JS renderer, which is the default: under ReactFabric, `capture` records nothing. See [First-screen snapshots](/docs/startup/), [Setup](/docs/startup/setup) and the
 [tuning properties](#snapshot-tuning) below.
 
 <p class="api-meta">boolean · default <code>false</code> · iOS, Android · config key <code>snapshot</code> (Android: <code>loom.snapshot</code>) · override <code>NSUserDefaults</code> <code>LoomSnapshot</code>; <code>debug.loom.snapshot</code></p>
@@ -252,7 +252,7 @@ and a launch is unchanged. Needs the Loom JS renderer, which is the default: und
 ### `snapshotTrace`
 
 Log one trace line per capture, replay and hydration step through the platform logger. It only
-narrows what `snapshot` already enables. See [Debugging](/guide/startup/debugging).
+narrows what `snapshot` already enables. See [Debugging](/docs/startup/debugging).
 
 <p class="api-meta">boolean · default <code>false</code> · iOS, Android · config key <code>snapshotTrace</code> (Android: <code>loom.snapshotTrace</code>) · override <code>NSUserDefaults</code> <code>LoomSnapshotTrace</code>; <code>debug.loom.snapshot_trace</code></p>
 
@@ -273,7 +273,7 @@ The native renderer in this build.
 
 ### `jsRenderer`
 
-Which JavaScript renderer the bundle contains: Loom's (default) or React Native's `ReactFabric`. Metro decides when it bundles, so changing it means a new bundle; `Loom.jsRenderer` reads the result and is read-only. It is independent of `loom.renderer`, which replaces the native renderer. See [Loom's JS renderer](/guide/rendering/js-renderer).
+Which JavaScript renderer the bundle contains: Loom's (default) or React Native's `ReactFabric`. Metro decides when it bundles, so changing it means a new bundle; `Loom.jsRenderer` reads the result and is read-only. It is independent of `loom.renderer`, which replaces the native renderer. See [Loom's JS renderer](/docs/rendering/js-renderer).
 
 ```js
 // metro.config.js
@@ -286,7 +286,7 @@ For one bundle, set `LOOM_JS_RENDERER=fabric`.<!--expo--> On Expo, set the `jsRe
 
 ### `jsOnMainThread`
 
-JavaScript runs on the thread that owns native views (`loom.js` is `main`). See [Choosing a mode](/guide/start/modes).
+JavaScript runs on the thread that owns native views (`loom.js` is `main`). See [Choosing a mode](/docs/start/modes).
 
 <p class="api-meta"><code>boolean</code> · read-only</p>
 

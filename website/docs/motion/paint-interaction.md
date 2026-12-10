@@ -41,7 +41,7 @@ You cannot use `+` or `*` on a native value, so it has methods instead:
 `w` and `h` in `paint(({w, h}) => ...)` are native values too: they hold the view's size and follow it
 when it changes. Use `w.div(2)`, not `w / 2`.
 
-A [Loom signal](/guide/state/) works the same way: put it in a drawing and the drawing follows it.
+A [Loom signal](/docs/state/) works the same way: put it in a drawing and the drawing follows it.
 
 ## Wobble: `noise`
 

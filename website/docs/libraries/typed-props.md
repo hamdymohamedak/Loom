@@ -38,7 +38,7 @@ renderer->updateAnimatedProps(surfaceId, tag, props);
   views in one host call, the same path React Native's own animations take on Loom; keep one `Props` per
   view and write the new values into it each frame, and a running animation allocates nothing. The
   example library's `animate()` is a complete driver (`examples/loom-example-library/cpp/LoomExample.cpp`).
-  See [Animating from C++](/guide/libraries/animating).
+  See [Animating from C++](/docs/libraries/animating).
 - **React Native's bag still works:** `updateAnimatedProps(AnimatedPropBag)` reads a bag's typed props
   value by value (layout props included), its `rawProps` in place, and a `loomProps` member as it is.
   Only a prop with no direct form (filter, box shadow, cursor, the layout enums) goes through React

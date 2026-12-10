@@ -5,7 +5,7 @@ aside: false
 # First-screen snapshots
 
 ::: warning Experimental
-First-screen snapshots are experimental and under development. Their behavior, APIs and stored format can change between releases. Use them with care: a snapshot is a copy of what was on screen, saved on the device. Keep private data out of it by marking such screens `sensitive`, wrapping private parts in [LoomShell](/guide/startup/loomshell), and calling `clearAll()` on logout ([Privacy](/guide/startup/privacy)).
+First-screen snapshots are experimental and under development. Their behavior, APIs and stored format can change between releases. Use them with care: a snapshot is a copy of what was on screen, saved on the device. Keep private data out of it by marking such screens `sensitive`, wrapping private parts in [LoomShell](/docs/startup/loomshell), and calling `clearAll()` on logout ([Privacy](/docs/startup/privacy)).
 :::
 
 A snapshot is a saved copy of your app's first screen. On a cold launch Loom builds that screen
@@ -20,9 +20,9 @@ actors walk on (React), they don't rebuild the furniture. They take their places
 whatever is different tonight.
 :::
 
-First-screen snapshots ship as `@react-native-loom/startup`; [Setup](/guide/startup/setup#install) installs it.
+First-screen snapshots ship as `@react-native-loom/startup`; [Setup](/docs/startup/setup#install) installs it.
 
-Snapshots are off by default, and need the [Loom JS renderer](/guide/rendering/js-renderer). With the
+Snapshots are off by default, and need the [Loom JS renderer](/docs/rendering/js-renderer). With the
 setting off, nothing in the snapshot path runs.
 
 ## What the user sees
@@ -39,13 +39,13 @@ setting off, nothing in the snapshot path runs.
 
 The replayed screen shows what was on screen last time: the same text and images. React replaces
 whatever differs. To show placeholders instead of last session's data, use
-[LoomShell](/guide/startup/loomshell).
+[LoomShell](/docs/startup/loomshell).
 
 Snapshots move the moment the screen is visible, not the moment it can be used.
 
 ## In code
 
-Turn the `snapshot` setting on ([Setup](/guide/startup/setup)), then save the launch screen once
+Turn the `snapshot` setting on ([Setup](/docs/startup/setup)), then save the launch screen once
 it shows its content:
 
 ```tsx
@@ -70,7 +70,7 @@ bundle runs, and React adopts it when it renders.
 <LoomDiagram name="snapshotflow" />
 
 1. Native looks for a snapshot of the launch screen. The device's own saved file is used first, then
-   a [bundled](/guide/startup/bundled) one shipped with the build.
+   a [bundled](/docs/startup/bundled) one shipped with the build.
 2. If one matches, native builds the screen from it and shows it. No JavaScript is involved.
 3. The bundle loads in parallel. When React renders, each view it would create is matched against the
    replayed one. A match is adopted: the same native view now belongs to React.
@@ -85,14 +85,14 @@ If nothing matches the launch, it is a normal launch with no delay.
 
 | Page                                                      | Read it to                                                           |
 | --------------------------------------------------------- | -------------------------------------------------------------------- |
-| [Setup](/guide/startup/setup)                           | Turn snapshots on, call `capture`, name the launch                   |
-| [LoomShell](/guide/startup/loomshell)                   | Show placeholders for data instead of last session's content         |
-| [Bundled snapshots](/guide/startup/bundled)             | Cover the first launch after an install or update                    |
-| [Splash screens](/guide/startup/splash)                 | Hide a native splash; animated splashes and presets                 |
-| [Screens that open at once](/guide/startup/screens)     | Snapshot a screen the user opens later                               |
-| [Misses and mismatches](/guide/startup/misses)          | Understand why a launch was normal, and keep the first render stable |
-| [Privacy and the lifecycle API](/guide/startup/privacy) | Handle logout, variants and sensitive screens                        |
-| [Debugging](/guide/startup/debugging)                   | Read the panel and the trace                                         |
+| [Setup](/docs/startup/setup)                           | Turn snapshots on, call `capture`, name the launch                   |
+| [LoomShell](/docs/startup/loomshell)                   | Show placeholders for data instead of last session's content         |
+| [Bundled snapshots](/docs/startup/bundled)             | Cover the first launch after an install or update                    |
+| [Splash screens](/docs/startup/splash)                 | Hide a native splash; animated splashes and presets                 |
+| [Screens that open at once](/docs/startup/screens)     | Snapshot a screen the user opens later                               |
+| [Misses and mismatches](/docs/startup/misses)          | Understand why a launch was normal, and keep the first render stable |
+| [Privacy and the lifecycle API](/docs/startup/privacy) | Handle logout, variants and sensitive screens                        |
+| [Debugging](/docs/startup/debugging)                   | Read the panel and the trace                                         |
 
 ## What a snapshot covers
 

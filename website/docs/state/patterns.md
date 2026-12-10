@@ -88,10 +88,10 @@ when `valid` changes, because `Button` isn't a `View` or `Text`.
 ## Lists
 
 For a `FlatList` or FlashList, keep the items in a store and pass the array. The list receives a
-snapshot and updates the rows that changed ([Stores](/guide/state/stores#passing-store-data-to-other-components)).
+snapshot and updates the rows that changed ([Stores](/docs/state/stores#passing-store-data-to-other-components)).
 
-For lists that should scroll with no JavaScript at all, use [LoomList](/guide/lists/). Its rows can
-hold their own state per item, and that state survives scrolling ([Rows and state](/guide/lists/rows)).
+For lists that should scroll with no JavaScript at all, use [LoomList](/docs/lists/). Its rows can
+hold their own state per item, and that state survives scrolling ([Rows and state](/docs/lists/rows)).
 
 ## Frequent updates
 
@@ -112,12 +112,12 @@ function Upload({task}: {task: UploadTask}) {
 ```
 
 For values that change every frame, mark the signal `native` so each write skips the JavaScript commit
-and native patches the views ([Signals that skip JavaScript](/guide/state/native)).
+and native patches the views ([Signals that skip JavaScript](/docs/state/native)).
 
 ## Animations and gestures
 
-Continuous animation and gesture-driven motion belong on the UI thread: use Loom's [transitions](/guide/motion/style-transitions) and [native values](/guide/motion/native-values), or
-[Reanimated](/guide/motion/reanimated). Use Loom state for the state the animation starts from and
+Continuous animation and gesture-driven motion belong on the UI thread: use Loom's [transitions](/docs/motion/style-transitions) and [native values](/docs/motion/native-values), or
+[Reanimated](/docs/motion/reanimated). Use Loom state for the state the animation starts from and
 ends at (open or closed, the selected tab), and for values shown in text.
 
 ## Context

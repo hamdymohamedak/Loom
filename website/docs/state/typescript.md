@@ -17,7 +17,7 @@ plain number, so React Native's own prop types accept it:
 <Text>{count.value} items</Text>
 ```
 
-The Babel plugin turns these reads into bindings ([The compiler](/guide/state/compiler)), so the
+The Babel plugin turns these reads into bindings ([The compiler](/docs/state/compiler)), so the
 types and the runtime both see what you wrote.
 
 ## The types
@@ -32,7 +32,7 @@ function Badge(props: {count: ReadonlySignal<number>}) {/* reads props.count.val
 
 A computed value is a `ReadonlySignal`, so a prop typed `ReadonlySignal<number>` accepts either. Type a
 prop as a signal when the child should read it, so the parent doesn't render
-([Passing values to children](/guide/state/components#passing-values-to-children)).
+([Passing values to children](/docs/state/components#passing-values-to-children)).
 
 Stores keep the type of the object you give them, so `createStore({items: [] as Item[]})` is used as a
 plain `{items: Item[]}`. A snapshot of it is `Snapshot<Item[]>`: the same shape, read-only at every

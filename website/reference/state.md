@@ -11,7 +11,7 @@ import {useLoomSignal, createStore, computed} from 'react-native-loom';
 Signals and stores hold values outside React state. With the `react-native-loom/babel` plugin, a read is
 tracked where it happens: `.value` in a `View` or `Text` prop or text binds that prop (the view updates,
 nothing renders), `.value` in a component's body renders that component again when it changes, and
-`.value` inside a computed value or an effect makes it a dependency. Guide: [Loom state](/guide/state/).
+`.value` inside a computed value or an effect makes it a dependency. Guide: [Loom state](/docs/state/).
 
 ## Signals
 
@@ -99,11 +99,11 @@ What `computed` and `useLoomComputed` return.
 
 - `name?: string`: the name devtools show. Without one, development builds use the call site.
 - `native?: boolean`: lets a binding skip the JavaScript commit and write straight to the native view
-  (paint, layout and text props). Needs the Loom renderer. See [Signals that skip JavaScript](/guide/state/native).
+  (paint, layout and text props). Needs the Loom renderer. See [Signals that skip JavaScript](/docs/state/native).
 
 ## Hooks
 
-There is no hook for reading a value: read `.value`, and the compiler decides what the read subscribes. See [Reading values](/guide/state/reading).
+There is no hook for reading a value: read `.value`, and the compiler decides what the read subscribes. See [Reading values](/docs/state/reading).
 
 ### `useLoomSignal`
 
@@ -165,7 +165,7 @@ A store owned by this component, created on the first render and kept for its li
 
 ## Stores
 
-Guide: [Stores](/guide/state/stores).
+Guide: [Stores](/docs/state/stores).
 
 ### `createStore`
 
@@ -210,7 +210,7 @@ True for a store, or a nested object or array of one.
 
 A component whose body runs once. Its props arrive as signals, so a new prop value is a signal write that
 reaches the views through bindings, never a render. See
-[Components with Loom state](/guide/state/components).
+[Components with Loom state](/docs/state/components).
 
 <p class="api-meta"><code>loomComponent&lt;P extends object&gt;(fn: (props: SignalProps&lt;P&gt;) =&gt; ReactElement | null): ComponentType&lt;P&gt;</code></p>
 

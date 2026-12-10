@@ -9,7 +9,7 @@ The style keys and functions that animate natively. Style keys need the
 
 ## transition style
 
-Guide: [Animating style changes](/guide/motion/style-transitions).
+Guide: [Animating style changes](/docs/motion/style-transitions).
 
 ### `transition`
 
@@ -53,7 +53,7 @@ What animates. `'layout'` is the frame: position and size.
 
 Keys a style object may hold, applied natively while the view is in that state, with no React render.
 `transition` animates them. A state's style may set any key the view takes (a Text's `color`, an Image's
-`tintColor`). Guide: [Interaction states](/guide/motion/interaction-states).
+`tintColor`). Guide: [Interaction states](/docs/motion/interaction-states).
 
 ```tsx
 <Pressable style={{backgroundColor: '#eee', ':pressed': {backgroundColor: '#ddd'}, transition: 120}} />
@@ -101,7 +101,7 @@ A `position: 'sticky'` view while it is pinned.
 
 ## View transitions
 
-Guide: [View transitions](/guide/motion/view-transitions).
+Guide: [View transitions](/docs/motion/view-transitions).
 
 ### `<ViewTransition>`
 
@@ -137,16 +137,16 @@ heading for each shape, option and effect.
 ### `paint`
 
 Draws shapes, gradients and text behind and in front of a view's children, on `View`, `Text`,
-`ScrollView` and `TextInput`. Guide: [Drawing with paint](/guide/motion/paint).
+`ScrollView` and `TextInput`. Guide: [Drawing with paint](/docs/motion/paint).
 
 ### `warp`
 
 Distorts a view and its children on the GPU: `warp.ripple`, `warp.wave`, `warp.pinch` and the other
-effects, and `warp.curl`, which peels the view back. Guide: [Warping views](/guide/motion/warp).
+effects, and `warp.curl`, which peels the view back. Guide: [Warping views](/docs/motion/warp).
 
 ### `useTouchSource`
 
-The touch on the `View` that holds the paint, as `x`, `y`, `down` (1 while a finger is down), `vx` and `vy` (points per second), `taps` (the last 8 touch-downs, newest first, for a second) and `trail` (the last 48 positions while touching, for a second). It only observes: the view's children and handlers work as before. Guide: [Making paint move](/guide/motion/paint-interaction).
+The touch on the `View` that holds the paint, as `x`, `y`, `down` (1 while a finger is down), `vx` and `vy` (points per second), `taps` (the last 8 touch-downs, newest first, for a second) and `trail` (the last 48 positions while touching, for a second). It only observes: the view's children and handlers work as before. Guide: [Making paint move](/docs/motion/paint-interaction).
 
 <p class="api-meta"><code>useTouchSource(): LoomTouchSource</code></p>
 

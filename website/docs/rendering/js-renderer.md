@@ -69,7 +69,7 @@ Loom's native side keeps one mutable tree, so its JavaScript side can be much si
 - **Native merges styles.** Style layers arrive as they are, and C++ merges them and compares the
   result with what is on screen, using typed values instead of JavaScript objects.
 - **`View` and `Text` cost one fiber.** The wrapper component disappears from the tree, and with
-  [folding](/guide/rendering/folding) a whole tree of host elements can become a single fiber.
+  [folding](/docs/rendering/folding) a whole tree of host elements can become a single fiber.
 
 What you get is less JavaScript time per update, less garbage, and fewer frames lost while React
 is busy. It matters most where JavaScript is the bottleneck: low-end Android phones, large lists,
@@ -79,24 +79,24 @@ and screens that update often.
 
 Several Loom features are built on this renderer and are not available without it:
 
-- [Loom state](/guide/state/): signals and stores that update a view without rendering a
+- [Loom state](/docs/state/): signals and stores that update a view without rendering a
   component.
-- [Folding](/guide/rendering/folding): host trees compiled into one fiber.
-- [LoomList](/guide/lists/): a list that scrolls without running JavaScript.
-- [First-screen snapshots](/guide/startup/): the first screen drawn before JavaScript has loaded.
+- [Folding](/docs/rendering/folding): host trees compiled into one fiber.
+- [LoomList](/docs/lists/): a list that scrolls without running JavaScript.
+- [First-screen snapshots](/docs/startup/): the first screen drawn before JavaScript has loaded.
 
 ## What you give up
 
 Very little. Your app, React Native's components and the libraries Loom supports run unchanged;
-[What stays the same](/guide/rendering/what-stays-the-same) covers what that includes. A short list of behaviors
-differs on purpose; [Differences from Fabric](/guide/rendering/differences) lists all of them.
+[What stays the same](/docs/rendering/what-stays-the-same) covers what that includes. A short list of behaviors
+differs on purpose; [Differences from Fabric](/docs/rendering/differences) lists all of them.
 
-Loom is in alpha. The JS renderer is pinned to React @@react@@. Each bundle contains one renderer, so switching back to ReactFabric is a Metro option and a new bundle ([Choosing a renderer](/guide/rendering/setup)).
+Loom is in alpha. The JS renderer is pinned to React @@react@@. Each bundle contains one renderer, so switching back to ReactFabric is a Metro option and a new bundle ([Choosing a renderer](/docs/rendering/setup)).
 
 ## Next
 
-- [Choosing a renderer](/guide/rendering/setup)
-- [What stays the same](/guide/rendering/what-stays-the-same)
-- [Folding](/guide/rendering/folding)
-- [Differences from Fabric](/guide/rendering/differences)
+- [Choosing a renderer](/docs/rendering/setup)
+- [What stays the same](/docs/rendering/what-stays-the-same)
+- [Folding](/docs/rendering/folding)
+- [Differences from Fabric](/docs/rendering/differences)
 - [How it works](/architecture/js-renderer), for contributors

@@ -90,8 +90,8 @@ It renders a `paint` to a file, including its bleed. `format` is `'png'` (defaul
 - **Text is one line.** It does not wrap, and it is not pressable (put a shape behind it). Use a `Text`
   view for paragraphs.
 - **It draws shapes, not scenes.** There are no models, cameras or lighting. Tilting and flipping groups is
-  covered in [3D effects](/guide/motion/paint-3d).
-- **It does not bend the view's children.** That is [warp](/guide/motion/warp).
+  covered in [3D effects](/docs/motion/paint-3d).
+- **It does not bend the view's children.** That is [warp](/docs/motion/warp).
 - **A press ignores `trim` and `dash`:** the whole path is pressed.
 - **Without the Loom renderer** the `paint` prop is ignored.
 - On Android, reusing still shapes needs Android 10 or later. Older versions draw everything each frame.

@@ -9,7 +9,7 @@ Styles and functions for sizing. Style keys and props need the
 
 ## Styles by available space
 
-Guide: [Styles by available space](/guide/layout/available-space).
+Guide: [Styles by available space](/docs/layout/available-space).
 
 ### `when`
 
@@ -45,7 +45,7 @@ const [layout, onLayout] = useLayout();
 
 The size a `<Text style={style}>` holding `text` gets, from the same platform text layout a mounted
 `Text` uses. Synchronous. Throws a `TypeError` naming the problem for invalid arguments, or without the
-Loom renderer. Guide: [Measuring text](/guide/layout/measure-text).
+Loom renderer. Guide: [Measuring text](/docs/layout/measure-text).
 
 <p class="api-meta"><code>measureText(text: string, style?: StyleProp&lt;TextStyle&gt;, options?: MeasureTextOptions): TextMeasurement</code></p>
 
@@ -65,6 +65,6 @@ Typed and pasted text changes to this case natively, before it shows.
 
 ### `allowedCharacters`
 
-Typed and pasted characters outside this set are dropped natively, before they show. See [Filtering what's typed](/guide/state/patterns#filtering-what-s-typed).
+Typed and pasted characters outside this set are dropped natively, before they show. See [Filtering what's typed](/docs/state/patterns#filtering-what-s-typed).
 
 <p class="api-meta"><code>&#x27;digits&#x27; | &#x27;letters&#x27; | &#x27;alphanumeric&#x27;</code> · TextInput</p>

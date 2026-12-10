@@ -102,8 +102,8 @@ batch). Subscriptions are RAII: destroying the handle unsubscribes.
 - **`updateProps`**: a change that should behave like a React commit.
 - **`updateAnimatedProps`**: a value that changes every frame; writes of one frame are coalesced and laid out together.
 - **`updateAnimatedFrame`**: the animation lane, batched: a whole frame of many views in one call, the fastest path for an animation driver
-  ([Animating from C++](/guide/libraries/animating)).
+  ([Animating from C++](/docs/libraries/animating)).
 - **`updateNativeProps`**: like `setNativeProps`, remembered so the next commit does not undo it.
 
-Each call takes Loom's typed props ([Typed props](/guide/libraries/typed-props)), or a `folly::dynamic`, converted at the
+Each call takes Loom's typed props ([Typed props](/docs/libraries/typed-props)), or a `folly::dynamic`, converted at the
 call.

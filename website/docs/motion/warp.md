@@ -4,7 +4,7 @@ aside: false
 
 # Warping views
 
-`warp` needs the [`@react-native-loom/paint`](/guide/motion/paint#install) package, which also provides the touch and motion sources.
+`warp` needs the [`@react-native-loom/paint`](/docs/motion/paint#install) package, which also provides the touch and motion sources.
 
 `warp` bends a view like jelly: ripples, waves, a pinch, a swirl, or a page curl. Everything inside
 the view bends with it (text, images, buttons, drawings), but it all stays real and touchable. Only the
@@ -34,7 +34,7 @@ export function Cover({cover}: {cover: number}) {
 Touch the card and it bulges under your finger. You pick an effect (`warp.pinch` here), give it numbers,
 and put it in the `warp` prop.
 
-Every number in an effect can be a [native value](/guide/motion/paint-interaction), like `touch.x` above
+Every number in an effect can be a [native value](/docs/motion/paint-interaction), like `touch.x` above
 or `clock`, so an effect can follow your finger, the clock or a scroll with no JavaScript per frame.
 Lengths are in points.
 
@@ -175,7 +175,7 @@ the background and the children, and the whole picture is warped.
 
 ## 3D
 
-`warp.curl` is the 3D one here. For tilting and flipping cards, see [3D effects](/guide/motion/paint-3d).
+`warp.curl` is the 3D one here. For tilting and flipping cards, see [3D effects](/docs/motion/paint-3d).
 
 ## Save work: `fps`
 

@@ -38,7 +38,7 @@ A scroll source (`useScrollSource`) does not follow a LoomList, because the list
 
 ### `inverted`
 
-Same (flips the list as FlatList does; not with sticky rows or `reorderable`). For a chat, `alignItemsAtEnd` and `maintainScrollAtEnd` keep normal order ([Chats](/guide/lists/scrolling#chats))
+Same (flips the list as FlatList does; not with sticky rows or `reorderable`). For a chat, `alignItemsAtEnd` and `maintainScrollAtEnd` keep normal order ([Chats](/docs/lists/scrolling#chats))
 
 ### `getItemLayout`
 
@@ -66,9 +66,9 @@ Development builds warn about props LoomList doesn't support.
 
 The one real change is that rows are recycled natively. After switching, open the screen in a
 development build and scroll. If a row type falls back to values mode, the console and the DevTools
-Compiler tab say why, and [Rows and state](/guide/lists/rows#what-doesn-t) lists the usual fixes.
+Compiler tab say why, and [Rows and state](/docs/lists/rows#what-doesn-t) lists the usual fixes.
 A list whose rows all bind scrolls with no JavaScript at all.
 
 If your rows kept state with `useState` (liked, expanded), that state now belongs to the cell and
 starts over when the cell shows another item. Move it to `useLoomSignal`, which keeps it per item
-([State per item](/guide/lists/rows#state-per-item)).
+([State per item](/docs/lists/rows#state-per-item)).

@@ -35,7 +35,7 @@ loom.renderer=true
 loom.js=main
 ```
 
-`loom.settings.gradle` (see [Getting started](/guide/start/getting-started)) reads them. The prebuilt is
+`loom.settings.gradle` (see [Getting started](/docs/start/getting-started)) reads them. The prebuilt is
 `io.github.ammarahm-ed:react-android` (plus `-profiling` for
 `loom.releaseProfiling`), and Hermes keeps React Native's own `com.facebook` coordinates. The
 repository comes from the `LOOM_MAVEN_REPOSITORY` environment variable (a local directory works).
@@ -69,7 +69,7 @@ of that pod only. The prebuilt is
 switches; do not set them.
 
 iOS draws paragraph text on a background queue when it changes inside a box of the same size
-([Asynchronous text on iOS](/guide/rendering/async-text)).
+([Asynchronous text on iOS](/docs/rendering/async-text)).
 
 Runtime settings are on [Settings](/reference/settings#runtime-settings). `NSUserDefaults` keys, also accepted as launch
 arguments such as `-LoomAsyncText NO`, are the overrides with the highest precedence short of JavaScript.
@@ -113,7 +113,7 @@ Time budget of one main-queue slice while the replayed tree is mounted (up to 48
 
 ### `-LoomSnapshotLaunchKey <key>` / `LoomSnapshotLaunchKey`
 
-Names the launch key. See [Setup](/guide/startup/setup#name-the-launch).
+Names the launch key. See [Setup](/docs/startup/setup#name-the-launch).
 
 <p class="api-meta">iOS launch argument / <code>NSUserDefaults</code> · default the deep link, else <code>default</code></p>
 
@@ -126,11 +126,11 @@ Snapshots are stored under `loom-snapshots` in the app's files directory (Androi
 directory (iOS), at most 16 files and 4 environments per route. A runtime snapshot is used only when
 the app version, build number, color scheme, variant, locale, font scale and window size (within one
 dp) match the launch. Bundled snapshots match more loosely; see
-[Bundled snapshots](/guide/startup/bundled).
+[Bundled snapshots](/docs/startup/bundled).
 
 ## Signals
 
-Signals have no runtime setting of their own and need the Loom JS renderer, the default; see [Loom state](/guide/state/).
+Signals have no runtime setting of their own and need the Loom JS renderer, the default; see [Loom state](/docs/state/).
 
 ## Desktop and headless hosts
 

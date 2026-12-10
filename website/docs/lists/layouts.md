@@ -33,7 +33,7 @@ between rows:
 
 ## Inverted lists
 
-`inverted` flips the list as FlatList does, so the first item sits at the bottom. It cannot be combined with sticky rows or `reorderable`. For a chat, `alignItemsAtEnd` and `maintainScrollAtEnd` keep the normal order ([Chats](/guide/lists/scrolling#chats)).
+`inverted` flips the list as FlatList does, so the first item sits at the bottom. It cannot be combined with sticky rows or `reorderable`. For a chat, `alignItemsAtEnd` and `maintainScrollAtEnd` keep the normal order ([Chats](/docs/lists/scrolling#chats)).
 
 ## Masonry
 
@@ -86,4 +86,4 @@ isStickyItem={item => item.kind === 'date'}
 
 `alignItemsAtEnd` places content that is shorter than the list at its end instead of its start. Chats
 use it so that the first few messages sit at the bottom, next to the input
-([Scrolling](/guide/lists/scrolling#chats)).
+([Scrolling](/docs/lists/scrolling#chats)).

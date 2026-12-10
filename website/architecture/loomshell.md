@@ -28,7 +28,7 @@ absolutely positioned boxes at their captured frames, clipped to the region. A r
 simple views whatever the screen's structure.
 
 A runtime snapshot is replayed only when the window size matches the capture (within 1 dp), so
-placeholders are never stretched. A [bundled snapshot](/guide/startup/bundled) matches any width,
+placeholders are never stretched. A [bundled snapshot](/docs/startup/bundled) matches any width,
 so a bundled shell's placeholders sit at the captured frames.
 
 | Live node                                            | Becomes                                                                                                                                                                                               |

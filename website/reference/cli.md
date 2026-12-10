@@ -76,7 +76,7 @@ Options:
 ### `loom snapshot pull`
 
 Copies the snapshots a debug build captured and writes the `manifest.json` that bundled snapshots
-need ([Bundled snapshots](/guide/startup/bundled)).
+need ([Bundled snapshots](/docs/startup/bundled)).
 
 ```sh
 npx loom snapshot pull --platform android --out loom-snapshots

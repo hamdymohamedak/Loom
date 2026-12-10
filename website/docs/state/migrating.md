@@ -74,7 +74,7 @@ item (next step).
 the rows that changed, and `Checkout` renders when the list changes. That is the same work as before,
 but only when the list really changed: typing in the coupon field no longer touches it.
 
-To take scrolling off the JavaScript thread, switch to [LoomList](/guide/lists/). A quantity change
+To take scrolling off the JavaScript thread, switch to [LoomList](/docs/lists/). A quantity change
 still hands it a new snapshot, but LoomList sends only the changed field to native, which updates
 that row's text. No row renders, and scrolling runs no JavaScript:
 

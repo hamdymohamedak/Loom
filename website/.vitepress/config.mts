@@ -56,7 +56,7 @@ export default defineConfig({
     logo: '/logo.svg',
     siteTitle: 'Loom',
     nav: [
-      {text: 'Docs', link: '/guide/start/what-is-loom'},
+      {text: 'Docs', link: '/docs/start/what-is-loom'},
       {text: 'API Reference', link: '/reference/configuration'},
       {text: 'Architecture', link: '/architecture/overview'},
       {text: 'Benchmarks', link: '/benchmarks'},

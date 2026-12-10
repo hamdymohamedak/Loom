@@ -2,8 +2,8 @@
 
 `paint` draws a view's shapes and `warp` bends the view and its children, both from numbers that can be
 native values. This page covers how a draw list becomes pixels on each platform and how the warp
-effects, `warp.curl` included, are made. The props are documented in [Drawing with paint](/guide/motion/paint)
-and [Warping views](/guide/motion/warp).
+effects, `warp.curl` included, are made. The props are documented in [Drawing with paint](/docs/motion/paint)
+and [Warping views](/docs/motion/warp).
 
 ```text
  JavaScript (once)             C++ (any thread)                  UI thread (every frame)

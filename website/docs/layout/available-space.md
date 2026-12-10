@@ -29,7 +29,7 @@ These types are opt-in: add Loom's `tsconfig.json` entry ([Prop types](/referenc
 - Several entries can apply; a later one wins over an earlier one for the same key.
 - `style` takes any style the view takes, layout and paint alike, including `StyleSheet` styles.
 - When no entry sets a key any more, the view goes back to its own value for it.
-- Combine it with [`transition`](/guide/motion/style-transitions) to animate the change.
+- Combine it with [`transition`](/docs/motion/style-transitions) to animate the change.
 - Mistakes (a bound that isn't a number, an entry without a style, an unknown key inside `style`)
   log an error in development naming the component and the file and line. Loom ignores the invalid
   entry.
@@ -50,4 +50,4 @@ const label = useLoomComputed(() => `${Math.round(layout.value.width)} pt wide`)
 Binding the signal, or a computed value of it, updates only what shows it. The component doesn't
 render again. It's zeros until the first layout.
 
-`when` also takes `colorScheme` and `reduceMotion` conditions ([Interaction states](/guide/motion/interaction-states)). It needs the Loom JS renderer. `useLayout` works everywhere.
+`when` also takes `colorScheme` and `reduceMotion` conditions ([Interaction states](/docs/motion/interaction-states)). It needs the Loom JS renderer. `useLayout` works everywhere.

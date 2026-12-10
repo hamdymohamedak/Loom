@@ -5,7 +5,7 @@ title: Screens that open at once
 # Screens that open at once
 
 ::: warning Experimental
-First-screen snapshots are experimental, and their behavior and stored format can change between releases. Read [Privacy](/guide/startup/privacy) before using them.
+First-screen snapshots are experimental, and their behavior and stored format can change between releases. Read [Privacy](/docs/startup/privacy) before using them.
 :::
 
 A launch snapshot covers the first screen. `<LoomScreenSnapshot>` does the same for any screen the

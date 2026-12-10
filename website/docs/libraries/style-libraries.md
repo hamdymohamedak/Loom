@@ -1,6 +1,6 @@
 # Style libraries
 
-What a style library needs to do so Loom's adapter for it can be removed, or so its trees fold. Each section starts from where the library stands today: [Supported libraries](/guide/compatibility/libraries#ui-kits).
+What a style library needs to do so Loom's adapter for it can be removed, or so its trees fold. Each section starts from where the library stands today: [Supported libraries](/docs/compatibility/libraries#ui-kits).
 
 ## Unistyles
 

@@ -5,7 +5,7 @@ aside: false
 # LayoutAnimation
 
 React Native's `LayoutAnimation.configureNext(config, onAnimationDidEnd)` works on Loom, on iOS and on
-Android, once [`@react-native-loom/transitions`](/guide/motion/style-transitions#install) is installed. Call it before the state change; the next commit animates, natively, with no JavaScript per
+Android, once [`@react-native-loom/transitions`](/docs/motion/style-transitions#install) is installed. Call it before the state change; the next commit animates, natively, with no JavaScript per
 frame.
 
 ```tsx
@@ -55,5 +55,5 @@ With the `transitions` setting off, or with Reduce Motion on, every change appli
 ## Notes
 
 - React Native on Android has layout animations off by default. Loom turns them on.
-- `LayoutAnimation` and [`transition`](/guide/motion/style-transitions) can be used on the same
+- `LayoutAnimation` and [`transition`](/docs/motion/style-transitions) can be used on the same
   screen. A view with `transition` animates by its own style.

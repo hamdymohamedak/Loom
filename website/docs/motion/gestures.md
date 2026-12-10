@@ -4,7 +4,7 @@ aside: false
 
 # Gesture and pointer values
 
-A pan, a pinch, a rotation and the pointer as native values. They are sources like the scroll offset: see [Sources](/guide/motion/native-values#sources) for how a source attaches, and [Combining values](/guide/motion/native-values#combining-values), [What a value drives](/guide/motion/native-values#what-a-value-drives) and [Smoothing](/guide/motion/native-values#smoothing) for what to do with the numbers.
+A pan, a pinch, a rotation and the pointer as native values. They are sources like the scroll offset: see [Sources](/docs/motion/native-values#sources) for how a source attaches, and [Combining values](/docs/motion/native-values#combining-values), [What a value drives](/docs/motion/native-values#what-a-value-drives) and [Smoothing](/docs/motion/native-values#smoothing) for what to do with the numbers.
 
 ## `usePanSource()`
 

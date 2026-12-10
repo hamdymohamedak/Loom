@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 export const root = path.resolve(import.meta.dirname, '..');
-export const CONTENT = ['guide', 'reference', 'architecture', 'benchmarks.md', 'index.md'];
+export const CONTENT = ['docs', 'reference', 'architecture', 'benchmarks.md', 'index.md'];
 export const EXPO_ONLY = ['reference/expo-plugin.md'];
 
 export function loadVersions() {

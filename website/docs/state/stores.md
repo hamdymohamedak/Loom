@@ -42,7 +42,7 @@ function rename(name: string) {
 }
 ```
 
-Reads follow the same rules as signals ([Reading values](/guide/state/reading)), one field at a
+Reads follow the same rules as signals ([Reading values](/docs/state/reading)), one field at a
 time:
 - `app.user.name` inside a `Text` is a binding. Renaming the user updates that text and renders
   nothing.
@@ -115,7 +115,7 @@ The same goes for an object's keys: adding or removing one notifies whatever lis
 Your own components receive the store itself. A child that reads `item.qty` updates when the
 quantity changes, and nothing else does: not the parent, not the other rows. It can also write back
 (`item.qty += 1`). The child's file needs nothing special: the plugin follows the store into it
-through the prop ([How it finds Loom state](/guide/state/compiler#how-it-finds-loom-state)), so a
+through the prop ([How it finds Loom state](/docs/state/compiler#how-it-finds-loom-state)), so a
 field read in its `View` or `Text` is a binding with no render, and a read in its body renders only
 the child.
 
@@ -146,7 +146,7 @@ data leaves your app some other way, such as an argument to a library function. 
 read-only, and development builds freeze it so a write through it fails loudly. Write through the
 store instead, as `onAdd` does above.
 
-[LoomList](/guide/lists/) receives a snapshot the same way, and binds the rows that changed
+[LoomList](/docs/lists/) receives a snapshot the same way, and binds the rows that changed
 natively.
 
 ## What a store holds
@@ -177,4 +177,4 @@ variable first.
 
 DevTools lists each store with its current value, and every field that something reads appears as
 a signal named by its path (`app.cart.items[0].qty`), with its observers and the views bound to it
-([Debugging](/guide/state/debugging)).
+([Debugging](/docs/state/debugging)).

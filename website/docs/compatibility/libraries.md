@@ -1,10 +1,10 @@
 # Supported libraries
 
-Most libraries work on Loom unchanged, with no Loom-specific setup. The interfaces Loom keeps for them are listed in [What Loom presents to libraries](/guide/libraries/contracts).
+Most libraries work on Loom unchanged, with no Loom-specific setup. The interfaces Loom keeps for them are listed in [What Loom presents to libraries](/docs/libraries/contracts).
 
 One library needs more than these contracts: Reanimated's layout animations and shared element
 transitions. Loom builds a small adapter into the app for it, automatically. See
-[Reanimated](/guide/motion/reanimated).
+[Reanimated](/docs/motion/reanimated).
 
 ## Verified libraries
 
@@ -15,7 +15,7 @@ its own thread, on the React Native release of the Loom line.
 
 | Library                                | Version           | Notes                                                                                            |
 | -------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------ |
-| react-native-reanimated                | 4.7.1, 4.8.0, 4.8.1 | Animations, layout animations, shared element transitions. See [Reanimated](/guide/motion/reanimated)   |
+| react-native-reanimated                | 4.7.1, 4.8.0, 4.8.1 | Animations, layout animations, shared element transitions. See [Reanimated](/docs/motion/reanimated)   |
 | react-native-worklets                  | 0.13.x and 0.14.x |                                                                                                  |
 | react-native-screens                   | 4.30.1            | With @react-navigation/native-stack: push, pop, header, modal, transparent modal                 |
 | @react-navigation/native-stack         | 7.21.0            |                                                                                                  |
@@ -45,9 +45,9 @@ its own thread, on the React Native release of the Loom line.
 ## UI kits
 
 Style libraries work with Loom without any setting. What differs between them is whether their trees fold
-([view folding](/guide/rendering/folding)): folding applies to a tree of React Native's own `View` and `Text`, so a
+([view folding](/docs/rendering/folding)): folding applies to a tree of React Native's own `View` and `Text`, so a
 library that puts its own components in their place renders that tree unfolded, correctly, unless the component tells
-Loom what it does. It does that with [`loomHost`](/guide/libraries/wrapping-view-text), one
+Loom what it does. It does that with [`loomHost`](/docs/libraries/wrapping-view-text), one
 function on the component.
 
 Wrap the Metro config in `withLoom` last, after the library's own wrapper. The library's Metro plugin then sees the app's
@@ -73,7 +73,7 @@ Today: folds, through Loom's adapter (Unistyles 3, tested on 3.8.1). Unistyles r
 that link each styled node to its native registry; the adapter makes the same link for the nodes of a folded block.
 Theme switches reach folded nodes from C++ with no render, and scoped themes work.
 
-What Unistyles needs to do is in [Style libraries](/guide/libraries/style-libraries#unistyles).
+What Unistyles needs to do is in [Style libraries](/docs/libraries/style-libraries#unistyles).
 
 ### Uniwind
 
@@ -82,7 +82,7 @@ resolve `className` with a hook; the adapter resolves it with Uniwind's own styl
 and follows what each style depends on, so a theme switch (`dark:` classes) or an orientation change updates folded
 nodes with no render.
 
-What Uniwind needs to do is in [Style libraries](/guide/libraries/style-libraries#uniwind).
+What Uniwind needs to do is in [Style libraries](/docs/libraries/style-libraries#uniwind).
 
 ### NativeWind
 
@@ -92,7 +92,7 @@ hover, focus and active. A folded node has no component to keep that state in, s
 to reimplement it. NativeWind 4 creates the elements itself through its JSX import source, so the compiler leaves those
 files as plain JSX.
 
-What NativeWind needs to do is in [Style libraries](/guide/libraries/style-libraries#nativewind).
+What NativeWind needs to do is in [Style libraries](/docs/libraries/style-libraries#nativewind).
 
 ### Tamagui
 
@@ -101,7 +101,7 @@ Tamagui renders them, and React Native's own `View` and `Text` next to them fold
 into its own `View`, which Loom leaves alone, so compiler mode needs nothing from Loom. The compiler
 (`@tamagui/metro-plugin`) runs on Metro 0.84 to 0.87, which React Native 0.87 and 0.88 use.
 
-What Tamagui needs to do is in [Style libraries](/guide/libraries/style-libraries#tamagui).
+What Tamagui needs to do is in [Style libraries](/docs/libraries/style-libraries#tamagui).
 
 ### Emotion and other JSX import sources
 
@@ -110,9 +110,9 @@ compiler leave the file as plain JSX: its runtime does work when the element is 
 To fold, such a library would put `loomHost` on the components it renders instead.
 
 A library that reaches into the renderer can also talk to Loom directly; see
-[Supporting Loom in your library](/guide/libraries/).
+[Supporting Loom in your library](/docs/libraries/).
 
-Libraries that render with Loom's own JS renderer or bind signals need nothing extra: they see the same host components ([Loom's JS renderer](/guide/rendering/js-renderer)).
+Libraries that render with Loom's own JS renderer or bind signals need nothing extra: they see the same host components ([Loom's JS renderer](/docs/rendering/js-renderer)).
 
 A library that works on the same React Native version is expected to work on Loom, listed or not. One that does not is a Loom bug: report a minimal reproduction.
 

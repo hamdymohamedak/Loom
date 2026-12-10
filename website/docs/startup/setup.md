@@ -5,7 +5,7 @@ aside: false
 # Setup
 
 ::: warning Experimental
-First-screen snapshots are experimental and under development. Their behavior, APIs and stored format can change between releases. Use them with care: a snapshot is a copy of what was on screen, saved on the device. Keep private data out of it by marking such screens `sensitive`, wrapping private parts in [LoomShell](/guide/startup/loomshell), and calling `clearAll()` on logout ([Privacy](/guide/startup/privacy)).
+First-screen snapshots are experimental and under development. Their behavior, APIs and stored format can change between releases. Use them with care: a snapshot is a copy of what was on screen, saved on the device. Keep private data out of it by marking such screens `sensitive`, wrapping private parts in [LoomShell](/docs/startup/loomshell), and calling `clearAll()` on logout ([Privacy](/docs/startup/privacy)).
 :::
 
 This page turns snapshots on, saves a first screen and names the launch. Read it when you add
@@ -21,7 +21,7 @@ npm install @react-native-loom/startup
 
 ## Turn them on
 
-Snapshots need the [Loom JS renderer](/guide/rendering/setup), the default: it records
+Snapshots need the [Loom JS renderer](/docs/rendering/setup), the default: it records
 the screen for `capture`, and it is what lets React adopt the replayed views. Under ReactFabric,
 `capture` does nothing. Then set `snapshot`:
 
@@ -30,7 +30,7 @@ the screen for `capture`, and it is what lets React adopt the replayed views. Un
 - **iOS:** `snapshot` in the `Loom` dictionary of `Info.plist`, or the `-LoomSnapshot YES` launch argument while debugging
 
 The setting is read at startup. `snapshotTrace` is switched on the same way
-(`debug.loom.snapshot_trace`, `LoomSnapshotTrace`); see [Debugging](/guide/startup/debugging).
+(`debug.loom.snapshot_trace`, `LoomSnapshotTrace`); see [Debugging](/docs/startup/debugging).
 
 ## Capture the screen
 
@@ -96,9 +96,9 @@ which stored route a launch replays.
 2. Launch again. Loom records it a second time and compares it with the first.
 3. Launch a third time. The saved screen appears before JavaScript loads.
 
-A screen that renders differently on the first two launches never replays; see [Misses](/guide/startup/misses).
+A screen that renders differently on the first two launches never replays; see [Misses](/docs/startup/misses).
 
 ## Next
 
-- [LoomShell](/guide/startup/loomshell) for screens made of data.
-- [Bundled snapshots](/guide/startup/bundled) for the first launch after an install.
+- [LoomShell](/docs/startup/loomshell) for screens made of data.
+- [Bundled snapshots](/docs/startup/bundled) for the first launch after an install.

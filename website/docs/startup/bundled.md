@@ -5,7 +5,7 @@ aside: false
 # Bundled snapshots
 
 ::: warning Experimental
-First-screen snapshots are experimental, and their behavior and stored format can change between releases. Read [Privacy](/guide/startup/privacy) before using them.
+First-screen snapshots are experimental, and their behavior and stored format can change between releases. Read [Privacy](/docs/startup/privacy) before using them.
 :::
 
 A runtime snapshot exists only after the first launch. A bundled snapshot ships inside the app build
@@ -62,14 +62,14 @@ capture per OS major version you support, for example iOS 18 and iOS 26.
 
 `pull` warns about every plain snapshot it finds, because a plain snapshot shows the content of the
 account it was captured on. For screens with user data, bundle only
-[LoomShell](/guide/startup/loomshell) regions.
+[LoomShell](/docs/startup/loomshell) regions.
 
 ## How a file is chosen
 
 The device's own runtime snapshot always comes first. A bundled file is used only when there is no
 runtime snapshot for the launch, and it matches loosely, because it was captured on another device.
 
-- **Launch key, color scheme, [variant](/guide/startup/privacy#variants):** Exactly
+- **Launch key, color scheme, [variant](/docs/startup/privacy#variants):** Exactly
 - **OS version:** The same major version (iOS major, Android API level). An entry without `osVersion` matches any
 - **Locale:** The language (`en` of `en-US`); the region is ignored
 - **Font scale:** Within 0.15
@@ -82,7 +82,7 @@ never needs the app version to match, since it ships with the build.
 A runtime snapshot, by contrast, needs the whole environment to match, including the OS version and
 the window size within 1 dp.
 
-Because a bundled snapshot matches any width, a bundled [LoomShell](/guide/startup/loomshell)'s
+Because a bundled snapshot matches any width, a bundled [LoomShell](/docs/startup/loomshell)'s
 placeholders sit at the captured frames, not stretched to the launch window.
 
 ## After a bundled launch
@@ -94,5 +94,5 @@ which wins from then on.
 
 ## Related
 
-- [Misses and mismatches](/guide/startup/misses)
+- [Misses and mismatches](/docs/startup/misses)
 <!--expo-->- [Expo plugin options](/reference/expo-plugin)<!--/expo-->

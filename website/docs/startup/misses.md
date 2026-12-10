@@ -5,7 +5,7 @@ aside: false
 # Misses and mismatches
 
 ::: warning Experimental
-First-screen snapshots are experimental, and their behavior and stored format can change between releases. Read [Privacy](/guide/startup/privacy) before using them.
+First-screen snapshots are experimental, and their behavior and stored format can change between releases. Read [Privacy](/docs/startup/privacy) before using them.
 :::
 
 A launch can fall back to a normal one, and a replayed screen can differ from React's first render.
@@ -42,7 +42,7 @@ turned off for it until the app version or build changes. A successful hydration
 keep their snapshots.
 
 A bundled file is turned off for the current build after one mismatch. See
-[Bundled snapshots](/guide/startup/bundled#after-a-bundled-launch).
+[Bundled snapshots](/docs/startup/bundled#after-a-bundled-launch).
 
 ## Keeping the first render stable
 
@@ -51,10 +51,10 @@ Common causes of a mismatch:
 - a first render that depends on time (`5m ago`) or a random value;
 - local data that changed since the capture;
 - a first render that reads cached data on one launch and shows a spinner on the next;
-- a JavaScript splash drawn on the replayed launch (see [Splash screens](/guide/startup/splash)).
+- a JavaScript splash drawn on the replayed launch (see [Splash screens](/docs/startup/splash)).
 
 Keep such values out of the first render, or put them inside a
-[LoomShell](/guide/startup/loomshell) region, where React does not match the content.
+[LoomShell](/docs/startup/loomshell) region, where React does not match the content.
 
 A relative time is different on every launch, so it never matches the capture:
 
@@ -75,4 +75,4 @@ shell: the snapshot stores placeholders for it, and React fills the region when 
 ```
 
 A development build warns when a route is disabled after mismatches. Find which node differed in
-the [trace](/guide/startup/debugging).
+the [trace](/docs/startup/debugging).

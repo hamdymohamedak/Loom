@@ -47,7 +47,7 @@ function Player() {
 ```
 
 The library's native side hears which view produces the source and publishes into it
-(`loom::SourceKind::define`), see [Supporting Loom](/guide/libraries/native-values).
+(`loom::SourceKind::define`), see [Supporting Loom](/docs/libraries/native-values).
 
 ## Props of any library
 

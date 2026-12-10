@@ -16,7 +16,7 @@ const scroll = useScrollSource();
 
 A native value is computed by the UI thread each frame from a source (a scroll offset, a finger, the
 keyboard), with no JavaScript. Put it straight in a style. Guide:
-[Scroll and keyboard values](/guide/motion/native-values), [Gesture and pointer values](/guide/motion/gestures).
+[Scroll and keyboard values](/docs/motion/native-values), [Gesture and pointer values](/docs/motion/gestures).
 
 ## Sources
 
@@ -169,7 +169,7 @@ from 0 (hidden) to 1 (shown).
 An `env()` value as a read-only native value, starting at the current value. `name` is
 `'safe-area-inset-top'`, `'safe-area-inset-right'`, `'safe-area-inset-bottom'`,
 `'safe-area-inset-left'` or `'keyboard-inset-height'`. See
-[Viewport units, calc() and env()](/guide/layout/units-and-env#useenv).
+[Viewport units, calc() and env()](/docs/layout/units-and-env#useenv).
 
 <p class="api-meta"><code>useEnv(name): LoomNativeValue</code></p>
 

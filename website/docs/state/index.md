@@ -56,21 +56,21 @@ only that one, renders again, as it would with React state.
 - A **signal** holds one value. Make one inside a component with `useLoomSignal`, or anywhere with
   `signal`. Read and write it through `.value`.
 - A **computed value** is derived from other values and kept up to date
-  ([Derived values and effects](/guide/state/derived)).
+  ([Derived values and effects](/docs/state/derived)).
 - An **effect** runs code when the values it read change.
 - A **store** is a plain object or array whose every field is reactive, for state with structure
-  ([Stores](/guide/state/stores)).
+  ([Stores](/docs/state/stores)).
 
 You read values the way you read any variable. Where the read happens decides what updates; that is
-the one idea to learn ([Reading values](/guide/state/reading)). The Babel plugin makes it work
-([The compiler](/guide/state/compiler)).
+the one idea to learn ([Reading values](/docs/state/reading)). The Babel plugin makes it work
+([The compiler](/docs/state/compiler)).
 
 ## Requirements
 
 - **The Loom JS renderer**, on by default, which updates views from Loom state
-  ([Choosing a renderer](/guide/rendering/setup)).
+  ([Choosing a renderer](/docs/rendering/setup)).
 - **The Babel plugin** `react-native-loom/babel`, which turns reads into bindings and subscriptions
-  ([The compiler](/guide/state/compiler)).
+  ([The compiler](/docs/state/compiler)).
 
 On React Native's own renderer the API still imports and works as plain JavaScript: a component that
 reads a value renders again when it changes, like React state. You get the same behavior but none
@@ -80,14 +80,14 @@ of the savings.
 
 | Page | Read it to |
 |---|---|
-| [Your first signal](/guide/state/first-signal) | Make one, show it, change it |
-| [Reading values](/guide/state/reading) | Know what a read costs, by where it happens |
-| [Derived values and effects](/guide/state/derived) | Compute from other values, run side effects |
-| [Stores](/guide/state/stores) | Hold objects and lists, and global state |
-| [Components with Loom state](/guide/state/components) | Components whose body runs once |
-| [Patterns](/guide/state/patterns) | Lists, forms, animation, shared and per-screen state |
-| [Signals that skip JavaScript](/guide/state/native) | Write without a JavaScript commit |
-| [The compiler](/guide/state/compiler) | Set up the plugin and see what it rewrites |
-| [Debugging](/guide/state/debugging) | DevTools: values, bindings, re-renders, rewrites |
-| [TypeScript](/guide/state/typescript) | Type signals in props and styles |
-| [Migrating a screen](/guide/state/migrating) | Move a screen from useState, step by step |
+| [Your first signal](/docs/state/first-signal) | Make one, show it, change it |
+| [Reading values](/docs/state/reading) | Know what a read costs, by where it happens |
+| [Derived values and effects](/docs/state/derived) | Compute from other values, run side effects |
+| [Stores](/docs/state/stores) | Hold objects and lists, and global state |
+| [Components with Loom state](/docs/state/components) | Components whose body runs once |
+| [Patterns](/docs/state/patterns) | Lists, forms, animation, shared and per-screen state |
+| [Signals that skip JavaScript](/docs/state/native) | Write without a JavaScript commit |
+| [The compiler](/docs/state/compiler) | Set up the plugin and see what it rewrites |
+| [Debugging](/docs/state/debugging) | DevTools: values, bindings, re-renders, rewrites |
+| [TypeScript](/docs/state/typescript) | Type signals in props and styles |
+| [Migrating a screen](/docs/state/migrating) | Move a screen from useState, step by step |

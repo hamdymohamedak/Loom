@@ -13,23 +13,23 @@ compatibility layer.
 ## Find your case
 
 **Your library is built from React Native's components, or uses React Native's public native API** (a native view, a
-TurboModule). Nothing to do: it renders and runs as it does on Fabric. [Supported libraries](/guide/compatibility/libraries)
+TurboModule). Nothing to do: it renders and runs as it does on Fabric. [Supported libraries](/docs/compatibility/libraries)
 lists the ones checked on every release.
 
 **Your library exports its own `View` or `Text`** (a style library, a theme, a design system). It works as it is, and
 the trees that use it render unfolded. Add one function, `loomHost`, and they fold too:
-[Wrapping View and Text](/guide/libraries/wrapping-view-text).
+[Wrapping View and Text](/docs/libraries/wrapping-view-text).
 
 **Your native code reaches into the renderer**: it animates props from C++, reads layout, or reacts to a commit. Fabric's
-C++ contracts keep working on Loom ([What keeps working](/guide/libraries/fallback)), and Loom's C++ API does the same
+C++ contracts keep working on Loom ([What keeps working](/docs/libraries/fallback)), and Loom's C++ API does the same
 work faster, from the same codebase as your Fabric path:
 
-1. [How Loom differs from Fabric](/guide/libraries/how-loom-works): the model, in one page.
-2. [Detect Loom and build](/guide/libraries/setup): the `#if LOOM_RENDERER` split and the build setup.
-3. [Reading and writing nodes](/guide/libraries/nodes): the API, and the three ways to write a prop.
-4. [Typed props](/guide/libraries/typed-props), [Animating from C++](/guide/libraries/animating) and
-   [Native values](/guide/libraries/native-values), for what your library does.
-5. [Threads](/guide/libraries/threads), [Testing and versioning](/guide/libraries/testing).
+1. [How Loom differs from Fabric](/docs/libraries/how-loom-works): the model, in one page.
+2. [Detect Loom and build](/docs/libraries/setup): the `#if LOOM_RENDERER` split and the build setup.
+3. [Reading and writing nodes](/docs/libraries/nodes): the API, and the three ways to write a prop.
+4. [Typed props](/docs/libraries/typed-props), [Animating from C++](/docs/libraries/animating) and
+   [Native values](/docs/libraries/native-values), for what your library does.
+5. [Threads](/docs/libraries/threads), [Testing and versioning](/docs/libraries/testing).
 
 ## The example library
 
@@ -46,5 +46,5 @@ screen runs its animation driver. One C++ TurboModule, `LoomExample`, has six me
 
 ## The API is still settling
 
-Loom's API for libraries is versioned (`LOOM_API_VERSION` in C++, see [Testing and versioning](/guide/libraries/testing)),
+Loom's API for libraries is versioned (`LOOM_API_VERSION` in C++, see [Testing and versioning](/docs/libraries/testing)),
 and parts of it are new: `loomHost` may change before it is stable. These pages say so when something changes.
