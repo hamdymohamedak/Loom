@@ -16,6 +16,8 @@ launches without a snapshot.
 
 ## Android
 
+Register the listener in `MainApplication.kt`, in `onCreate` after `loadReactNative(this)`:
+
 ```kotlin
 // On the UI thread, at the frame after the replayed views are placed.
 LoomSnapshotEvents.addFirstFrameListener(
@@ -24,7 +26,45 @@ LoomSnapshotEvents.addFirstFrameListener(
     })
 ```
 
-A listener registered after the frame has already happened runs at once.
+The class is `com.facebook.react.fabric.LoomSnapshotEvents`. A listener registered after the frame has already
+happened runs at once.
+
+<!--expo-->### Expo
+
+An Expo app does not edit `MainApplication.kt`: a local config plugin adds the listener when the project is generated. With
+`expo-splash-screen` as the native splash, create `plugins/loom-splash.js`:
+
+```js
+const {withMainApplication} = require('expo/config-plugins');
+
+module.exports = config =>
+  withMainApplication(config, c => {
+    let src = c.modResults.contents;
+    if (!src.includes('LoomSnapshotEvents')) {
+      src = src.replace(
+        /(\nimport android\.app\.Application\n)/,
+        '$1import com.facebook.react.fabric.LoomSnapshotEvents\nimport expo.modules.splashscreen.SplashScreenManager\n',
+      );
+      src = src.replace(
+        '    loadReactNative(this)\n',
+        `    loadReactNative(this)
+    LoomSnapshotEvents.addFirstFrameListener(
+        object : LoomSnapshotEvents.FirstFrameListener {
+          override fun onFirstReplayedFrame() {
+            SplashScreenManager.hide()
+          }
+        })
+`,
+      );
+    }
+    c.modResults.contents = src;
+    return c;
+  });
+```
+
+List it after Loom in `app.json`: `"plugins": [["react-native-loom", {"snapshot": true}], "expo-splash-screen", "./plugins/loom-splash"]`,
+then run `npx expo prebuild`. On a launch with a snapshot the replayed screen is on screen while JavaScript is still
+loading; without one, the splash stays until the content appears.<!--/expo-->
 
 ## iOS
 
