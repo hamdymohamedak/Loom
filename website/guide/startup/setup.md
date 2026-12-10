@@ -54,11 +54,11 @@ expired, was dropped, or belongs to another environment.
 
 ### `maxAgeMs`
 
-How long the snapshot stays valid. Default 24 hours (`0` also means 24 hours). An older one is a miss and is deleted.
+A prop of `LoomSnapshot` and an option of `capture`. How long the snapshot stays valid. Default 24 hours (`0` also means 24 hours). An older one is a miss and is deleted.
 
 ### `sensitive`
 
-Set to `true` to not save this screen.
+A prop of `LoomSnapshot` and an option of `capture`. Set to `true` to not save this screen.
 
 ## When recording stops
 

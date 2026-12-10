@@ -2,13 +2,13 @@
 
 ## Testing
 
-- Run the example screen: `apps/loom-test-app` with `--es scenario example` on Android
+- Run the example screen: `apps/loom-test-app` of the Loom repository with `--es scenario example` on Android
   (`-scenario example` on iOS). It prints `[example] {...}` with the renderer, a frame
   measured from native, the result of `setOpacity` and the frame count.
 - Run the native values check: the same screen publishes a source from a C++ thread, binds a view to it
   and logs `[example-sources] {...}` (the published value, the value of an expression read in C++, and the view's
   width over time, which moves with no JavaScript).
-- Run the driver: the `anim-loom-api` screen of `apps/loom-bench-app` animates 60 views with
+- Run the driver: the `anim-loom-api` screen of the Loom repository's `apps/loom-bench-app` animates 60 views with
   `animate()` and logs `[bench] anim-loom-api started=...`; `started=false` means the renderer
   offered no animation backend.
 - Build the library both ways: with `loom.renderer=true` (the Loom branch) and with

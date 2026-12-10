@@ -73,11 +73,11 @@ A footer below each section.
 Rows of one type share cells. The root element `renderItem` returns may depend only on the type. See
 [Rows](/guide/lists/rows).
 
+<p class="api-meta"><code>(item: T, index: number) =&gt; string | number</code> · default: one type</p>
+
 `getItemType`, `getItemSpan`, `isStickyItem` and `stickyHeaderIndices` are read when `data` or `extraData`
 changes, so an inline function costs nothing on re-render. Change `extraData` to apply a new result without
 changing the rows.
-
-<p class="api-meta"><code>(item: T, index: number) =&gt; string | number</code> · default: one type</p>
 
 ### `ListHeaderComponent`
 

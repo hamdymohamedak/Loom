@@ -29,27 +29,27 @@ The keys an expansion emits take part in everything a style key does: transition
 
 ### What the options do
 
-#### on
+#### `on`
 
 Where the prop exists: `'host'` (every host component, the default), `'View'`, `'Text'`, `'Image'`, `'ScrollView'`, `'TextInput'`, a host type name, or a list of them. A style key is shared by every component.
 
-#### process
+#### `process`
 
 React Native's attribute `process`: the value is converted before it is sent (for example `processColor`).
 
-#### diff
+#### `diff`
 
 React Native's attribute `diff`: whether an object value changed.
 
-#### expand
+#### `expand`
 
 `(value, env) => object | null`. `env` has `colorScheme`, `fontScale` and `window`, each read when asked for. An expansion that reads `env` runs again only when React renders the view, so give it `cache: false`; a native expansion (below) follows the window by itself.
 
-#### cache
+#### `cache`
 
 False when `expand` reads anything but its value. The default is true.
 
-#### takesOver
+#### `takesOver`
 
 Defining a name twice throws, naming it. A definition with `takesOver: true` takes the prop over instead. The app that installed both libraries owns that choice; the later definition wins.
 
@@ -80,23 +80,23 @@ std::string error = loom::defineExtension("acme.css", [](loom::Extension& ext) {
 
 `defineExtension` returns an empty string, or why the definition was refused. Definitions are process-wide and made before the first React instance starts, so call it from your library's startup, not from a view. Loom refuses a definition made later, a prop another extension already defines (unless this one says `takesOver()`), a prop that is one of React Native's own, and a requirement that is not defined.
 
-### expand
+### `expand`
 
 Turns the value into other props and style keys. `ExpandedProps::set` takes a key id (`loom::Key::Width`, or `loom::PropKeys::idOf("glow")`) and a typed value; nothing is a string map or a `folly::dynamic`. What it emits lays out in the commit that carries the prop. Removing the prop, or an expansion that stops emitting a key, resets what it had emitted.
 
-### precedence
+### `precedence`
 
 `Precedence::BelowElementProps` is the default: the element's own props win, and an element that sets an emitted key itself owns it from then on. `Precedence::AboveElementProps` is for a theme or a design system that has to win: the expansion's keys replace the element's, and the element's later writes to them are set back.
 
-### affectsLayout
+### `affectsLayout`
 
 True when a change to the prop changes layout. Loom then marks the node's style dirty. A prop that only emits keys needs it only when what it emits is layout.
 
-### repaintOnly
+### `repaintOnly`
 
 `repaintOnly()` for a prop that only repaints (a color, an opacity, a transform): its changes take the fast paint-only commit and the animation lanes. A visual prop must not emit layout keys.
 
-### needsNativeView
+### `needsNativeView`
 
 `needsNativeView(false)` for a prop that decorates a view without needing a native view of its own: a view whose only special props are such props can still be flattened away. A prop with `onAdded`, `onChanged` or `onRemoved` keeps its node's view unless it says so: the hooks act through the view.
 
@@ -104,7 +104,7 @@ True when a change to the prop changes layout. Loom then marks the node's style 
 
 Run on the commit thread when the prop is first set, when it changes (with the previous and the new value), and when it is removed (its value `null`, or its node deleted). They get the surface and tag of the node, and must not touch views.
 
-### on
+### `on`
 
 `on({"View", "Paragraph"})` restricts the prop to the components Loom's nodes carry those names for. The default is every host component.
 
@@ -127,15 +127,15 @@ loom::defineExtension("acme.pager", [](loom::Extension& ext) {
 });
 ```
 
-### messageChannel
+### `messageChannel`
 
 Ordered messages from JavaScript. `defineChannel(name)` in JavaScript returns a sender; each message carries a node tag, numbers and typed values. The handler runs on the commit thread, after the commit's node operations and before its layout, in the order JavaScript sent them.
 
-### callableFromJs
+### `callableFromJs`
 
 A function JavaScript calls synchronously with `callNativeFunction(name, ...arguments)`.
 
-### emitToJs
+### `emitToJs`
 
 `loom::emitToJs(name, arguments)` tells JavaScript something happened, from any thread: the handler registered with `onNativeEvent(name, handler)` runs on the JavaScript thread. `onNativeEvent` returns a function that removes the handler.
 

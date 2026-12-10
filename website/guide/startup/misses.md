@@ -37,9 +37,8 @@ the correct screen.
 A prop that differs is not a mismatch. The view is adopted and the new props are written to it.
 
 A snapshot that mismatched is never replayed again: its file is deleted at once, and the next
-launch captures a new one. Two mismatches in
-a row for one environment delete that snapshot and turn it off until the app
-version or build changes. A successful hydration resets the count. Other environments and routes
+launch captures a new one. If two launches in a row mismatch for one environment, replay is also
+turned off for it until the app version or build changes. A successful hydration resets the count. Other environments and routes
 keep their snapshots.
 
 A bundled file is turned off for the current build after one mismatch. See

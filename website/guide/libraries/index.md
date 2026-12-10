@@ -33,8 +33,8 @@ work faster, from the same codebase as your Fabric path:
 
 ## The example library
 
-`examples/loom-example-library` is a small library that supports both renderers on Android and iOS from one C++ file.
-It is linked into `apps/loom-test-app` (the `example` screen) and into `apps/loom-bench-app`, whose `anim-loom-api`
+[`examples/loom-example-library`](https://github.com/streetwriters/Loom/tree/main/examples/loom-example-library) in the Loom repository is a small library that supports both renderers on Android and iOS from one C++ file.
+It is linked into [`apps/loom-test-app`](https://github.com/streetwriters/Loom/tree/main/apps/loom-test-app) (the `example` screen) and into [`apps/loom-bench-app`](https://github.com/streetwriters/Loom/tree/main/apps/loom-bench-app), whose `anim-loom-api`
 screen runs its animation driver. One C++ TurboModule, `LoomExample`, has six methods, used across these pages:
 
 - `renderer()`: which renderer answered, `'loom'` or `'fabric'`

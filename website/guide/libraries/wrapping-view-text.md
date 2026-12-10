@@ -98,7 +98,7 @@ An object kept for the node between runs, and a way to run `loomHost` again: wha
   color, accessibility props) is left out, with a warning in development.
 - An element with press or focus handlers is never folded, so a wrapper's interaction state is rarely needed.
 - Check your `loomHost` with the same app twice, once with the Babel plugin's `fold: false`: the screen must look and
-  measure the same. Loom's compat app does this for every UI kit (`scripts/ui-compat.sh`).
+  measure the same. Loom's own compatibility checks do this for every UI kit.
 
 ## Libraries Loom adapts today
 

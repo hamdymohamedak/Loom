@@ -28,8 +28,17 @@ children render in a transition.
 </LoomScreenSnapshot>
 ```
 
-- `id: string`, required: names the screen; one snapshot per id.
-- `sensitive?: boolean`: never stores the screen.
+#### `id`
+
+Names the screen; one snapshot per id.
+
+<p class="api-meta"><code>string</code> · required</p>
+
+#### `sensitive`
+
+Never stores the screen.
+
+<p class="api-meta"><code>boolean</code></p>
 
 ### `LoomScreenPrerender`
 
@@ -39,10 +48,17 @@ Screens that already have a snapshot are skipped.
 
 <p class="api-meta"><code>ComponentType&lt;LoomScreenPrerenderProps&gt;</code></p>
 
-- `screens: Array<{id, render}>`, required: in order. `render` returns the screen's content, without its
-  `LoomScreenSnapshot`.
-- `enabled?: boolean`, default `true`: set it to `false` to pause, for example while the user scrolls or
-  on a slow network.
+#### `screens`
+
+In order. `render` returns the screen's content, without its `LoomScreenSnapshot`.
+
+<p class="api-meta"><code>Array&lt;&#123;id, render&#125;&gt;</code> · required</p>
+
+#### `enabled`
+
+Set it to `false` to pause, for example while the user scrolls or on a slow network.
+
+<p class="api-meta"><code>boolean</code> · default <code>true</code></p>
 
 ## First-screen snapshots
 
@@ -62,11 +78,29 @@ when snapshots are off.
 </LoomSnapshot>
 ```
 
-- `route: string`, required: the route the screen is stored and replayed under.
-- `delay?: number`, default `500`: milliseconds after mount before the capture, so the screen has settled.
-- `sensitive?: boolean`: skips the capture, for a screen showing private data.
-- `maxAgeMs?: number`, default 24 hours: the snapshot replays only while younger than this. `0` is the
-  default. A bundled snapshot has no age limit.
+#### `route`
+
+The route the screen is stored and replayed under.
+
+<p class="api-meta"><code>string</code> · required</p>
+
+#### `delay`
+
+Milliseconds after mount before the capture, so the screen has settled.
+
+<p class="api-meta"><code>number</code> · default <code>500</code></p>
+
+#### `sensitive`
+
+Skips the capture, for a screen showing private data.
+
+<p class="api-meta"><code>boolean</code></p>
+
+#### `maxAgeMs`
+
+The snapshot replays only while younger than this. `0` is the default. A bundled snapshot has no age limit.
+
+<p class="api-meta"><code>number</code> · default <code>24 hours</code></p>
 
 ### `LoomSnapshot.capture`
 
@@ -133,10 +167,23 @@ A region a snapshot stores as placeholders. Where nothing is replayed it is a pl
 
 <p class="api-meta"><code>ComponentType&lt;LoomShellProps&gt;</code> · takes View props</p>
 
-- `id?: string`, default `'shell'`: names the region in the snapshot.
-- `ready?: boolean`, default `true`: while `false`, the children aren't mounted and the placeholders
-  stay up.
-- `color?: string`: the placeholder color. The default is a neutral gray that follows the color scheme.
+#### `id`
+
+Names the region in the snapshot.
+
+<p class="api-meta"><code>string</code> · default <code>'shell'</code></p>
+
+#### `ready`
+
+While `false`, the children aren't mounted and the placeholders stay up.
+
+<p class="api-meta"><code>boolean</code> · default <code>true</code></p>
+
+#### `color`
+
+The placeholder color. The default is a neutral gray that follows the color scheme.
+
+<p class="api-meta"><code>string</code></p>
 
 ## Splash
 
@@ -159,17 +206,39 @@ children.
 </LoomSnapshotSplash>
 ```
 
-- `animation`, required: what a replayed launch plays, by target. `root` is the splash itself; any other
-  key is the `id` of a `Target` (its `nativeID`). Each target is drawn without the targets inside it, so
-  nested parts animate on their own. `{duration, targets}` sets a default duration (500 ms) for targets
-  that give none.
-- `play?: boolean`: plays `animation` on a normal launch too, with the native driver and the same values
-  a replay plays, then unmounts. Without it the app animates the children itself.
-- `hold?: number`: with `play`, milliseconds a normal launch shows the splash before playing. A replay
-  never holds.
-- `captureDelay?: number`, default `300`: milliseconds after mount before native draws the splash.
-- `onFinish?: () => void`: the splash is gone, after `play` finishes or at mount on a replayed launch.
-- `onLayout`, `style` and `children`, as on `View`.
+#### `animation`
+
+What a replayed launch plays, by target. `root` is the splash itself; any other key is the `id` of a `Target` (its `nativeID`). Each target is drawn without the targets inside it, so nested parts animate on their own. `{duration, targets}` sets a default duration (500 ms) for targets that give none.
+
+<p class="api-meta">required</p>
+
+#### `play`
+
+Plays `animation` on a normal launch too, with the native driver and the same values a replay plays, then unmounts. Without it the app animates the children itself.
+
+<p class="api-meta"><code>boolean</code></p>
+
+#### `hold`
+
+With `play`, milliseconds a normal launch shows the splash before playing. A replay never holds.
+
+<p class="api-meta"><code>number</code></p>
+
+#### `captureDelay`
+
+Milliseconds after mount before native draws the splash.
+
+<p class="api-meta"><code>number</code> · default <code>300</code></p>
+
+#### `onFinish`
+
+The splash is gone, after `play` finishes or at mount on a replayed launch.
+
+<p class="api-meta"><code>() =&gt; void</code></p>
+
+#### `onLayout`, `style` and `children`
+
+As on `View`.
 
 ### `LoomSnapshotSplash.Target`
 
