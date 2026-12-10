@@ -209,6 +209,8 @@ export default defineConfig({
             {text: 'Native sources', link: '/architecture/native-sources'},
             {text: 'Paint and warp', link: '/architecture/paint'},
             {text: 'Transitions', link: '/architecture/transitions'},
+            {text: 'Reanimated', link: '/architecture/reanimated'},
+            {text: 'Animated', link: '/architecture/animated'},
             {text: 'State and conditional styles', link: '/architecture/styles'},
             {text: 'Text', link: '/architecture/text'},
             {text: 'Frame monitoring', link: '/architecture/performance'},
