@@ -163,9 +163,7 @@ A library that reaches into the renderer can also talk to Loom directly; see
 
 Libraries that render with Loom's own JS renderer or bind signals need nothing extra: they see the same host components ([Loom's JS renderer](/guide/rendering/js-renderer)).
 
-A library missing from the list works if it uses only the interfaces above, which is what most
-libraries do. If one does not, report a minimal reproduction: Loom treats it as a Loom bug, since
-libraries are meant to work unchanged.
+A library that works on the same React Native version is expected to work on Loom, listed or not. One that does not is a Loom bug: report a minimal reproduction.
 
 ## New React Native releases and library releases
 

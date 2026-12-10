@@ -7,7 +7,8 @@ it takes about five minutes.
 
 - React Native 0.87 or newer on the New Architecture, with Hermes, and the React version that release uses. Install the Loom line with your React Native minor.
 - Node.js 20 or newer.
-- Expo: a development build. Expo Go does not include Loom.
+- Expo: a development build, on the SDK that ships your Loom line's React Native minor ([Expo SDK](/reference/expo-plugin#expo-sdk)). Expo Go does not include Loom.
+- iOS and Android versions: the same as React Native.
 
 Loom is in alpha, and first-screen snapshots are experimental.
 
