@@ -118,6 +118,7 @@ export default defineConfig({
             {text: 'Viewport units, calc() and env()', link: '/guide/layout/units-and-env'},
             {text: 'Measuring text', link: '/guide/layout/measure-text'},
             {text: 'Sticky views', link: '/guide/layout/sticky-views'},
+            {text: 'TextInput', link: '/guide/layout/text-input'},
           ],
         },
         {

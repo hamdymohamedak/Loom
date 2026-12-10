@@ -87,6 +87,8 @@ view back like a sticker. [Warping views](/guide/motion/warp)
   [Viewport units, calc() and env()](/guide/layout/units-and-env)
 - **Measuring text synchronously.** `measureText` gives the size a `Text` will have, without rendering
   it. [Measuring text](/guide/layout/measure-text)
+- **TextInput.** A field follows a signal without rendering, and `textCase` and `allowedCharacters` filter
+  what is typed natively. [TextInput](/guide/layout/text-input)
 
 ## Startup
 
