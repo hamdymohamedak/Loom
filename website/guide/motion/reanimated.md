@@ -40,10 +40,8 @@ Reanimated chooses that path at build time through two static feature flags. Loo
 integration sets them for Reanimated's native build on both platforms, whatever the app
 configures:
 
-| Flag                                        | Value on Loom |
-| ------------------------------------------- | ------------- |
-| `USE_ANIMATION_BACKEND`                     | `true`        |
-| `FORCE_REACT_RENDER_FOR_SETTLED_ANIMATIONS` | `false`       |
+- `USE_ANIMATION_BACKEND` is `true`.
+- `FORCE_REACT_RENDER_FOR_SETTLED_ANIMATIONS` is `false`.
 
 Other static flags are the app's own (`reanimated.staticFeatureFlags` in `package.json`).
 
@@ -146,16 +144,15 @@ own and does not affect touch handling or layout.
 
 Without the flag, none of the shared transition code is compiled in.
 
-## Android build note for React Native 0.89
+## Android build note
 
-This applies to Reanimated 4.7.x, which supports React Native 0.86 to 0.88; Reanimated 4.8.0
-supports 0.87 to 0.89. On 0.89, the 4.7.x Android build compiles
+This applies to Reanimated 4.7.x on a React Native release newer than the ones it declares. There, the Android build compiles
 against React Native's generic graphics headers instead of the Android ones React Native itself
 is built with, and the two define colors with different sizes. The view props Reanimated reads
 then disagree with the ones React Native wrote for every field after the first color: layout
 animations only read `opacity` and are unaffected, but shared element transitions read box
 shadows and border radii from the wrong place. Loom's integration compiles Reanimated against
-the Android headers. This goes away with Reanimated 4.8.0.
+the Android headers. Reanimated 4.8 and newer do not need it.
 
 ## What would make the adapter unnecessary
 

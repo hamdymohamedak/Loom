@@ -311,6 +311,7 @@ animate back to your data's order.
 ```tsx
 onReorder={({fromIndex, toIndex}) => setItems(items => move(items, fromIndex, toIndex))}
 ```
+
 ## Ref handle
 
 `LoomListHandle`, from `ref`.

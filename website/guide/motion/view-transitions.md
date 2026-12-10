@@ -49,11 +49,9 @@ registerViewTransitionClass('late', {delay: 150});
 </ViewTransition>
 ```
 
-| Option | Default | |
-| --- | --- | --- |
-| `duration` | `250` | Milliseconds. |
-| `delay` | `0` | Milliseconds before it starts; the view holds its starting state until then. |
-| `easing` | `'ease'` | `'linear'`, `'ease'`, `'ease-in'`, `'ease-out'`, `'ease-in-out'`, or a cubic-bezier `[x1, y1, x2, y2]`. |
+- **`duration`** (default `250`): milliseconds.
+- **`delay`** (default `0`): milliseconds before it starts; the view holds its starting state until then.
+- **`easing`** (default `'ease'`): `'linear'`, `'ease'`, `'ease-in'`, `'ease-out'`, `'ease-in-out'`, or a cubic-bezier `[x1, y1, x2, y2]`.
 
 - A class sets the timing; what animates stays the same (move, fade, morph). An exit takes the class
   of the view that leaves, the other kinds the class of the view that arrives.

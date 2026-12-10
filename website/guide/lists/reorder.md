@@ -16,12 +16,11 @@ JavaScript is told once, at the drop.
   keyExtractor={t => t.id}
   renderItem={({item}) => <TaskRow task={item} />}
   reorderable
-  onReorder={({key, fromIndex, toIndex}) => {
-    const [moved] = tasks.splice(fromIndex, 1);
-    tasks.splice(toIndex, 0, moved);
-  }}
+  onReorder={({fromIndex, toIndex}) => setTasks(move(tasks, fromIndex, toIndex))}
 />
 ```
+
+`tasks` is React state here, and `move` returns a new array with the item moved. When the data is a Loom store, change it in place instead: `const [moved] = tasks.splice(fromIndex, 1); tasks.splice(toIndex, 0, moved);`.
 
 A long press lifts a row. When the user drops it, `onReorder` reports the item's key, where it was and
 where it went (and, in a list with sections, which section it went to).

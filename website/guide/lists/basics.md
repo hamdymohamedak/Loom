@@ -18,6 +18,7 @@ npm install --save-exact @react-native-loom/list@<react-native-loom version>
 ## A first list
 
 ```tsx
+import {StyleSheet, Text, View} from 'react-native';
 import {LoomList} from 'react-native-loom';
 
 type Message = {id: string; author: string; text: string};
@@ -41,6 +42,11 @@ function MessageRow({message}: {message: Message}) {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  row: {padding: 12},
+  author: {fontWeight: '600'},
+});
 ```
 
 `keyExtractor` is required. Keys identify items across data changes, so they must be unique and

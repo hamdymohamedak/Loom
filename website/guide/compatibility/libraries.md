@@ -35,7 +35,7 @@ transitions. Loom builds a small adapter into the app for it, automatically. See
 Each library below has a self-checking screen in Loom's compatibility app that exercises its native side (mounting, layout, measuring, commands,
 state from native code, events) and compares the results with what the library should
 produce. The screens run on iOS and Android devices, with JavaScript on the main thread and on
-its own thread, on React Native 0.89.
+its own thread, on the React Native release of the Loom line.
 
 | Library                                | Version           | Notes                                                                                            |
 | -------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------ |
@@ -170,6 +170,6 @@ libraries are meant to work unchanged.
 ## New React Native releases and library releases
 
 Some library releases predate the newest React Native minor and declare support only up to the one
-before it (Reanimated 4.7.x on React Native 0.89, for example). Where such a release fails to build or
+before it (an older Reanimated on a newer React Native minor, for example). Where such a release fails to build or
 misbehaves on the new minor itself, independently of Loom, Loom's integration applies the smallest build-level fix
 that makes it work, without modifying `node_modules`.

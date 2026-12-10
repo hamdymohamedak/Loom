@@ -62,7 +62,7 @@ function dispatchInBatch(handle, type, payload) {
 }
 ```
 
-The flag is React Native's own, and in React Native 0.89 it defaults to `true`, the same switch
+The flag is React Native's own, and it defaults to `true`, the same switch
 Fabric's renderer uses. `LoomEvents-test.js` runs every case under both values: capture and bubble
 order, `stopPropagation` in each phase, direct events, responder negotiation and stealing,
 `PanResponder`, and `Pressable`.
