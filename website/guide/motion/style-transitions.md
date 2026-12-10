@@ -4,8 +4,20 @@ aside: false
 
 # Animating style changes
 
-With [`@react-native-loom/transitions`](/reference/configuration#feature-packages) installed, add `transition` to a view's style and its changes animate natively, from the value on screen to
+With [`@react-native-loom/transitions`](#install) installed, add `transition` to a view's style and its changes animate natively, from the value on screen to
 the new one. You write no animation code and no JavaScript runs per frame.
+
+## Install
+
+Add the package next to `react-native-loom`, at the same version (they are released together, and a mismatch stops `loom materialize`):
+
+```sh
+npm install --save-exact @react-native-loom/transitions@<react-native-loom version>
+```
+
+Yarn and pnpm take the same package and version; on Expo use `npx expo install @react-native-loom/transitions` and run `npx expo prebuild` again. Then rebuild the native app: the package adds native code, so a reload is not enough. `LayoutAnimation` and `<ViewTransition>` use the same package. Without the package the feature does nothing and logs a warning once, naming it.
+
+## Use it
 
 ```tsx
 <View

@@ -8,6 +8,16 @@ aside: false
 of shapes. You describe the picture as a list of shapes, and Loom draws it natively on iOS and Android.
 Install the [`@react-native-loom/paint`](/reference/configuration#feature-packages) package to use it; the picture is the same on both platforms.
 
+## Install
+
+Add the package next to `react-native-loom`, at the same version (they are released together, and a mismatch stops `loom materialize`):
+
+```sh
+npm install --save-exact @react-native-loom/paint@<react-native-loom version>
+```
+
+Yarn and pnpm take the same package and version; on Expo use `npx expo install @react-native-loom/paint` and run `npx expo prebuild` again. Then rebuild the native app: the package adds native code, so a reload is not enough. Without the package the feature does nothing and logs a warning once, naming it.
+
 ## Your first drawing
 
 ```tsx
