@@ -1,30 +1,6 @@
 # Supported libraries
 
-Most libraries work on Loom unchanged, with no Loom-specific setup. Loom replaces Fabric's
-shadow tree and mounting, not the interfaces libraries are written against:
-
-- **Generated (codegen) components and view managers** mount through the same component views
-  and view managers as on stock React Native.
-- **Turbo Modules and Nitro modules** are untouched.
-- **Fabric's C++ contracts** that libraries reach into are presented by Loom on its own tree:
-  - a component whose descriptor carries its own logic (custom state, `adopt`,
-    `measureContent`, a hand-written ShadowNode) gets a real ShadowNode, so its layout, state
-    updates from native code and measuring behave as in Fabric;
-  - `ShadowTree::commit` from a library is applied to Loom's tree;
-  - `UIManager::getNewestCloneOfShadowNode` and `getRelativeLayoutMetrics` read Loom's tree;
-  - React Native's shared animation backend writes animated props straight to views.
-
-React Native's own `Animated` runs every animation natively on Loom, including ones written with
-`useNativeDriver: false`. See [Animated](/guide/motion/animated).
-
-::: tip Think of a travel adapter
-Libraries are built with Fabric-shaped plugs. Loom's wall sockets are a different shape, so Loom
-keeps an adapter in every socket that a Fabric plug can use. A library plugs in exactly as before.
-An adapter that nothing is plugged into costs nothing.
-:::
-
-Each of these costs nothing until a library uses it: a plain generated component gets no
-ShadowNode, and an app without animations pays nothing for the animation backend.
+Most libraries work on Loom unchanged, with no Loom-specific setup. The interfaces Loom keeps for them are listed in [What Loom presents to libraries](/guide/libraries/contracts).
 
 One library needs more than these contracts: Reanimated's layout animations and shared element
 transitions. Loom builds a small adapter into the app for it, automatically. See
@@ -97,12 +73,7 @@ Today: folds, through Loom's adapter (Unistyles 3, tested on 3.8.1). Unistyles r
 that link each styled node to its native registry; the adapter makes the same link for the nodes of a folded block.
 Theme switches reach folded nodes from C++ with no render, and scoped themes work.
 
-What Unistyles needs to do so the adapter can be removed:
-
-- Put `loomHost` on the `View` and `Text` its Babel plugin points to. For a style with a unistyle it returns the ref
-  callback its wrapper passes today: `UnistylesShadowRegistry.add(ref, style, scope)`, and a cleanup that calls
-  `remove(ref)`. It forwards the caller's ref (`env.ref`) and reads `ScopedThemeContext` with `env.read`.
-- Nothing else: the registry stays private to Unistyles.
+What Unistyles needs to do is in [Style libraries](/guide/libraries/style-libraries#unistyles).
 
 ### Uniwind
 
@@ -111,13 +82,7 @@ resolve `className` with a hook; the adapter resolves it with Uniwind's own styl
 and follows what each style depends on, so a theme switch (`dark:` classes) or an orientation change updates folded
 nodes with no render.
 
-What Uniwind needs to do so the adapter can be removed:
-
-- Put `loomHost` (with `mapsProps`) on its `View` and `Text`. It returns the props its wrapper passes to React Native's
-  component, from `UniwindStore.getStyles` with the `UniwindContext` read through `env.read`, and a `subscribe` to the
-  style's dependencies through `UniwindListener`.
-- For `Text`, the same props its `Text` adds (line breaks, `numberOfLines` from line clamping, the accent color as
-  `selectionColor`). A `Text` with a press handler is never folded, so its pressed state is not needed.
+What Uniwind needs to do is in [Style libraries](/guide/libraries/style-libraries#uniwind).
 
 ### NativeWind
 
@@ -127,16 +92,7 @@ hover, focus and active. A folded node has no component to keep that state in, s
 to reimplement it. NativeWind 4 creates the elements itself through its JSX import source, so the compiler leaves those
 files as plain JSX.
 
-What NativeWind needs to do for its trees to fold:
-
-- Put `loomHost` (with `mapsProps`) on the components it puts in place of `View` and `Text`: a function from the props
-  and what it reads (variables and containers, through `env.read`) to the props it renders, and a `subscribe` to the
-  rules, media queries and variables the result depends on.
-- Keep a node's own state with `env.state` and `env.invalidate()` where it needs it (interaction states); an element
-  with press or focus handlers is never folded, so most of it is not needed for a folded node.
-
-Separately from Loom: NativeWind 5 needs `expo` and `@expo/metro-config` installed in an app that is not an Expo app, and
-the `lightningcss` that `react-native-css` was built against (1.30.1).
+What NativeWind needs to do is in [Style libraries](/guide/libraries/style-libraries#nativewind).
 
 ### Tamagui
 
@@ -145,12 +101,7 @@ Tamagui renders them, and React Native's own `View` and `Text` next to them fold
 into its own `View`, which Loom leaves alone, so compiler mode needs nothing from Loom. The compiler
 (`@tamagui/metro-plugin`) runs on Metro 0.84 to 0.87, which React Native 0.87 and 0.88 use.
 
-What Tamagui needs to do:
-
-- Support Metro 0.88 in `@tamagui/metro-plugin`, for React Native 0.89: today it stops with "requires the Metro 0.84 to
-  0.87 resolver contract".
-- Optionally, for its own components to fold: `loomHost` (with `mapsProps`) on the `View` its compiler and its styled
-  components render, resolving theme tokens with the theme read through `env.read` and a `subscribe` to theme changes.
+What Tamagui needs to do is in [Style libraries](/guide/libraries/style-libraries#tamagui).
 
 ### Emotion and other JSX import sources
 

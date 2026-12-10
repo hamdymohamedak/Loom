@@ -147,7 +147,9 @@ export default defineConfig({
           text: 'For library authors',
           items: [
             {text: 'Supporting Loom in your library', link: '/guide/libraries/'},
+            {text: 'What Loom presents', link: '/guide/libraries/contracts'},
             {text: 'Wrapping View and Text', link: '/guide/libraries/wrapping-view-text'},
+            {text: 'Style libraries', link: '/guide/libraries/style-libraries'},
             {text: 'How Loom differs from Fabric', link: '/guide/libraries/how-loom-works'},
             {text: 'Detect Loom and build', link: '/guide/libraries/setup'},
             {text: 'Reading and writing nodes', link: '/guide/libraries/nodes'},
@@ -191,6 +193,7 @@ export default defineConfig({
           items: [
             {text: 'Overview', link: '/architecture/overview'},
             {text: 'Overrides model', link: '/architecture/overrides'},
+            {text: 'Frames and the immutable tree', link: '/architecture/frames'},
             {text: 'Implementing a platform', link: '/architecture/platforms'},
           ],
         },
