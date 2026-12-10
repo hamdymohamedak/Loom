@@ -40,8 +40,41 @@ back at once.
 `reorderScope="section"` keeps a drag inside its section. With `'list'`, the default, a row can be moved
 into another section, and `onReorder` includes the section it landed in.
 
-## Limits
+## Grids and masonry
 
-- Full-width items in a grid can't be dragged.
-- Masonry layouts can't be reordered.
-- A row can't be dragged from one list into another.
+A grid or masonry list reorders in any direction: the row follows the finger on both axes, and the row
+nearest to it takes its place. Full-width items stay where they are, and a row cannot be dropped across one.
+
+## Locking rows
+
+`isItemDraggable` and `isItemDroppable` take an item and its index. A row for which `isItemDraggable`
+returns `false` can't be lifted. A row for which `isItemDroppable` returns `false` can't be moved out of
+its place by a drag, so other rows pass around it.
+
+```tsx
+<LoomList
+  reorderable
+  isItemDraggable={item => !item.pinned}
+  isItemDroppable={item => !item.pinned}
+  ...
+/>
+```
+
+Both are read again when `data` or `extraData` changes.
+
+## Between lists
+
+Lists that share a `reorderGroup` exchange rows. Drag a row over another list of the group: the row's picture
+follows the finger, the other list opens a gap, and a drop puts the row there. A list inside a row of another
+list works the same way: the list under the finger, the innermost one, takes the row.
+
+```tsx
+<LoomList reorderable reorderGroup="board" listId="todo" data={todo} onReorder={onTodo} onReorderOut={onTodoOut} ... />
+<LoomList reorderable reorderGroup="board" listId="done" data={done} onReorder={onDone} onReorderOut={onDoneOut} ... />
+```
+
+On a drop into another list, the target gets `onReorder` with `fromList` (the source's `listId`), `fromIndex`
+(the index in the source) and `item`, and the source gets `onReorderOut` with the `item`, `fromIndex` and
+`toIndex`. Both run in the same update, so one state change can move the item. Call `settleReorder` on both
+lists' refs to confirm at once; otherwise both settle when the data arrives or after a second.
+

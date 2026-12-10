@@ -306,7 +306,34 @@ sections the section it landed in. The row stays where the user put it until you
 item in its new place. If the new data doesn't put it there, or none arrives within a second, the rows
 animate back to your data's order.
 
-<p class="api-meta"><code>(&#123;key, fromIndex, toIndex, toSection&#125;) =&gt; void</code></p>
+<p class="api-meta"><code>(&#123;key, fromIndex, toIndex, toSection, item, fromList&#125;) =&gt; void</code></p>
+
+`item` and `fromList` are set when the row came from another list of the `reorderGroup`.
+
+### `isItemDraggable`
+
+Return `false` to keep an item from being lifted. Read again when `data` or `extraData` changes.
+
+<p class="api-meta"><code>(item, index) =&gt; boolean</code></p>
+
+### `isItemDroppable`
+
+Return `false` to keep a dragged row from taking an item's place, so rows pass around it.
+
+<p class="api-meta"><code>(item, index) =&gt; boolean</code></p>
+
+### `reorderGroup`
+
+Lists with the same group exchange rows by drag.
+
+<p class="api-meta"><code>string</code></p>
+
+### `onReorderOut`
+
+A row of this list was dropped onto another list of the group: its `key`, `item`, `fromIndex` and the
+`toIndex` in the other list.
+
+<p class="api-meta"><code>(&#123;key, item, fromIndex, toIndex&#125;) =&gt; void</code></p>
 
 ```tsx
 onReorder={({fromIndex, toIndex}) => setItems(items => move(items, fromIndex, toIndex))}
