@@ -51,7 +51,7 @@ Loom patches is the one its patch was made from.
 
 ```sh
 $ npx loom validate
-loom: 271 overrides valid
+loom: 370 overrides valid
 ```
 
 Run it after installing or upgrading, or when a build fails in React Native's own files.

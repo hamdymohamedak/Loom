@@ -61,7 +61,7 @@ loom status                            # what Loom carries, by area
 ```
 
 ```text
-react-native@0.89.0-rc.4: 386 overrides
+react-native@0.89.0-rc.4: 370 overrides
 
 area               files    +lines   -lines  types
 renderer-core         66     40920        0  patch:1 platform:65
