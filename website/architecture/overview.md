@@ -81,7 +81,7 @@ How JavaScript is scheduled depends on the mode ([Choosing a mode](/guide/start/
 | Feature | Where it acts | Page |
 |---|---|---|
 | Loom JS renderer | Replaces the host-call boundary (step 1) with one buffer per commit | [JS renderer](/architecture/js-renderer), [JS events](/architecture/js-events) |
-| Loom state | Writes ops for bound props and text directly, with no React render; native signals skip the JS commit too | [Signals](/architecture/signals) |
+| Loom state | Writes ops for bound props and text directly, with no React render; `native: true` signals skip the JS commit too | [Signals](/architecture/signals) |
 | First-screen snapshots | Replays a saved tree into `LoomRenderer` before JavaScript loads; React adopts it later | [Snapshots](/architecture/snapshots) |
 | LoomList | Binds recycled cells to items on the worker from compiled binding programs | [LoomList](/architecture/lists) |
 | `paint` and `warp` | Compiles a draw list to a float frame that each platform rasterizes; warps a view and its children with a shader, or a mesh for `warp.curl` | [Paint and warp](/architecture/paint) |

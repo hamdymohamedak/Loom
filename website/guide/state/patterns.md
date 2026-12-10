@@ -112,7 +112,7 @@ function Upload({task}: {task: UploadTask}) {
 ```
 
 For values that change every frame, mark the signal `native` so each write skips the JavaScript commit
-and native patches the views ([Native updates](/guide/state/native)).
+and native patches the views ([Signals that skip JavaScript](/guide/state/native)).
 
 ## Animations and gestures
 

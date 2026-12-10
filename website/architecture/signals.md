@@ -62,9 +62,9 @@ At run time:
 | `loomComponent` | `LoomComponent.js` |
 | The compiler's `reactive` feature | `babel/reactive.js` |
 | The cross-file flow analysis and its index | `babel/flow.js`, `babel/flowIndex.js`, started by `integration/metro.js` |
-| The native signal table | `LoomSignalTable.cpp`, driven by `LoomRenderer` through `LoomBindingJSI.cpp` |
+| The signal table | `LoomSignalTable.cpp`, driven by `LoomRenderer` through `LoomBindingJSI.cpp` |
 
-Only the native signal table is C++; everything else is JavaScript. Bindings need the Loom JS
+Only the signal table is C++; everything else is JavaScript. Bindings need the Loom JS
 renderer, because its host config is where they attach.
 
 ## The signal graph
@@ -393,7 +393,7 @@ to dispose, or a long-lived signal would keep deleted views alive.
 | `tests/babel-reactive.test.js` | What the compiler rewrites and leaves, the flow analysis across files (barrels, namespaces, aliases, context, hooks, escapes), the index |
 | `LoomBind-test.js` | Props, style and style-array bindings, text as one `OP_TEXT`, instances not yet placed, disposal, 200 native bindings coalesced to one set |
 | `LoomComponent-test.js` | The body runs once, a hook inside re-renders it, props dropped and added later |
-| `LoomRendererTest.cpp` | The native signal table: bind, set, coalescing, rebind; paint keys; the fallback to a commit; unbind |
+| `LoomRendererTest.cpp` | The signal table: bind, set, coalescing, rebind; paint keys; the fallback to a commit; unbind |
 
 The JS-to-native boundary (the real `loomSignalSet`) is covered on devices by the bench app's
 Signals screen, not by an automated test.

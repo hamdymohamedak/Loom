@@ -99,7 +99,7 @@ What `computed` and `useLoomComputed` return.
 
 - `name?: string`: the name devtools show. Without one, development builds use the call site.
 - `native?: boolean`: lets a binding skip the JavaScript commit and write straight to the native view
-  (paint, layout and text props). Needs the Loom renderer. See [Native updates](/guide/state/native).
+  (paint, layout and text props). Needs the Loom renderer. See [Signals that skip JavaScript](/guide/state/native).
 
 ## Hooks
 

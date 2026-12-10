@@ -32,7 +32,7 @@ const count = useLoomSignal(0);
 </Pressable>
 ```
 
-[Why Loom state](/guide/state/), [Native updates](/guide/state/native)
+[Why Loom state](/guide/state/), [Signals that skip JavaScript](/guide/state/native)
 
 ## Lists
 

@@ -2,16 +2,16 @@
 aside: false
 ---
 
-# Native updates
+# Signals that skip JavaScript
 
 By default a bound write goes through a small JavaScript commit: no component renders, but
-JavaScript still builds the change for native to apply. A native signal skips that commit: the write
+JavaScript still builds the change for native to apply. A signal marked `native: true` skips that commit: the write
 goes straight to native, which patches the views itself. Read this page for values that change every
 frame.
 
 ::: tip Think of a dimmer switch
 A normal binding is like asking the front desk to dim the lights in your room: quick, but it goes
-through the desk (a small JavaScript commit) every time. A native signal wires a dimmer into the
+through the desk (a small JavaScript commit) every time. A `native: true` signal wires a dimmer into the
 wall. You turn it, and the light changes. For a value that changes every frame, that difference adds
 up.
 :::
@@ -22,14 +22,14 @@ up.
 const fade = useLoomSignal(1, {native: true});
 ```
 
-`native: true` hands the signal's value to Loom's native signal table, which patches every view the
+`native: true` hands the signal's value to Loom's signal table, which patches every view the
 signal is bound to:
 
 - paint props (opacity and colors, for example) directly on the view;
 - layout props through one native commit;
 - a text child through its text node.
 
-Many bindings of one native signal cost one native call per write. The component's own tree keeps
+Many bindings of one such signal cost one native call per write. The component's own tree keeps
 the value it was created with, so React's diff does not fight the signal.
 
 ## What cannot update natively

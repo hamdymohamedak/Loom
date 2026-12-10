@@ -86,7 +86,7 @@ of the savings.
 | [Stores](/guide/state/stores) | Hold objects and lists, and global state |
 | [Components with Loom state](/guide/state/components) | Components whose body runs once |
 | [Patterns](/guide/state/patterns) | Lists, forms, animation, shared and per-screen state |
-| [Native updates](/guide/state/native) | Updates that skip JavaScript entirely |
+| [Signals that skip JavaScript](/guide/state/native) | Write without a JavaScript commit |
 | [The compiler](/guide/state/compiler) | Set up the plugin and see what it rewrites |
 | [Debugging](/guide/state/debugging) | DevTools: values, bindings, re-renders, rewrites |
 | [TypeScript](/guide/state/typescript) | Type signals in props and styles |

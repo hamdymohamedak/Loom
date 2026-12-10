@@ -64,7 +64,7 @@ export default defineConfig({
             {text: 'Stores', link: '/guide/state/stores'},
             {text: 'Components with Loom state', link: '/guide/state/components'},
             {text: 'Patterns', link: '/guide/state/patterns'},
-            {text: 'Native updates', link: '/guide/state/native'},
+            {text: 'Signals that skip JavaScript', link: '/guide/state/native'},
             {text: 'The compiler', link: '/guide/state/compiler'},
             {text: 'Debugging', link: '/guide/state/debugging'},
             {text: 'TypeScript', link: '/guide/state/typescript'},
