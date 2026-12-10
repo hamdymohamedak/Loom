@@ -1,6 +1,6 @@
 # Manual setup
 
-`npx loom setup` makes these edits. Make them by hand when it skips a step, or to see what it does. Each one is independent, so a custom setup can apply only the ones it needs. For Expo, the config plugin makes them ([Getting started](/guide/start/getting-started)).
+`npx loom setup` makes these edits. Make them by hand when it skips a step, or to see what it does. Each one is independent, so a custom setup can apply only the ones it needs.<!--expo--> For Expo, the config plugin makes them ([Getting started](/guide/start/getting-started)).<!--/expo-->
 
 ## Android settings script
 

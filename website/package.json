@@ -6,11 +6,12 @@
   "type": "module",
   "scripts": {
     "dev": "vitepress dev",
-    "build": "vitepress build",
+    "build": "node scripts/build-versions.mjs",
     "preview": "vitepress preview",
     "check-samples": "node scripts/check-samples.mjs",
     "build:versions": "node scripts/build-versions.mjs",
-    "snapshot": "node scripts/snapshot-version.mjs"
+    "add-version": "node scripts/add-version.mjs",
+    "freeze-page": "node scripts/freeze-page.mjs"
   },
   "devDependencies": {
     "vitepress": "1.6.4"

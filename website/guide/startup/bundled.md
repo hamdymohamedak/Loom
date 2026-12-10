@@ -45,14 +45,14 @@ that first launch matters.
 
 3. Ship the directory.
 
-   With Expo, point the plugin at it. Prebuild copies it into
+   <!--expo-->With Expo, point the plugin at it. Prebuild copies it into
    `android/app/src/main/assets/loom-snapshots` and into the iOS app bundle:
 
    ```json
    {"expo": {"plugins": [["react-native-loom", {"snapshot": true, "snapshots": {"bundledDir": "loom-snapshots"}}]]}}
    ```
 
-   In a bare app:
+   In a bare app:<!--/expo-->
    - **Android:** copy it to `android/app/src/main/assets/loom-snapshots/`.
    - **iOS:** add it to the app target as a folder reference named `loom-snapshots`.
 
@@ -95,4 +95,4 @@ which wins from then on.
 ## Related
 
 - [Misses and mismatches](/guide/startup/misses)
-- [Expo plugin options](/reference/expo-plugin)
+<!--expo-->- [Expo plugin options](/reference/expo-plugin)<!--/expo-->

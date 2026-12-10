@@ -20,7 +20,7 @@ module.exports = {
 };
 ```
 
-With Expo, add it the same way, after `babel-preset-expo`. The plugin has a few features, all on by
+<!--expo-->With Expo, add it the same way, after `babel-preset-expo`. <!--/expo-->The plugin has a few features, all on by
 default. The
 one described here is `reactive`. Turning it off with `['react-native-loom/babel', {reactive: false}]`
 leaves reads as you wrote them, which then never update a view or a component.

@@ -25,7 +25,7 @@ Snapshots need the [Loom JS renderer](/guide/rendering/setup), the default: it r
 the screen for `capture`, and it is what lets React adopt the replayed views. Under ReactFabric,
 `capture` does nothing. Then set `snapshot`:
 
-- **Expo:** `["react-native-loom", {"snapshot": true}]` in the config plugins
+<!--expo-->- **Expo:** `["react-native-loom", {"snapshot": true}]` in the config plugins<!--/expo-->
 - **Android:** `<meta-data android:name="loom.snapshot" android:value="true"/>` in the manifest, or `adb shell setprop debug.loom.snapshot 1` while debugging
 - **iOS:** `snapshot` in the `Loom` dictionary of `Info.plist`, or the `-LoomSnapshot YES` launch argument while debugging
 
@@ -72,8 +72,7 @@ combination of app version, build number, OS version (`Platform.Version`: the iO
 the Android API level), color scheme, variant, locale, font scale and window size (rounded to 1 dp). The least recently used file goes first.
 
 An app that draws its own theme can share one snapshot between light and dark with the
-`snapshotIgnoreSystemScheme` setting (Expo option `snapshotIgnoreSystemScheme`,
-`debug.loom.snapshot_ignore_system_scheme` on Android, the `Loom` dictionary on iOS).
+`snapshotIgnoreSystemScheme` setting (<!--expo-->Expo option `snapshotIgnoreSystemScheme`, <!--/expo-->`debug.loom.snapshot_ignore_system_scheme` on Android, the `Loom` dictionary on iOS).
 
 ## Name the launch
 

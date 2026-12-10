@@ -132,7 +132,7 @@ the config `loom materialize` writes next to Loom's tree:
 }
 ```
 
-On Expo, or when `setup` could not edit the file, add `"./node_modules/.loom/tsconfig.json"` to `extends`
+If `setup` could not edit the file<!--expo--> or the app is on Expo<!--/expo-->, add `"./node_modules/.loom/tsconfig.json"` to `extends`
 yourself (an array of paths needs TypeScript 5 or newer; on older versions use it as the only `extends`).
 The file exists after the first `loom materialize`, which `setup` runs, and again after any build; if
 TypeScript says it cannot read it, run `npx loom materialize`.

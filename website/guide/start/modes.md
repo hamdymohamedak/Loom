@@ -51,6 +51,7 @@ loom.js=main
 
 Run `pod install` and rebuild.
 
+<!--expo-->
 ### Expo
 
 ```json
@@ -58,6 +59,7 @@ Run `pod install` and rebuild.
 ```
 
 Run `npx expo prebuild` and rebuild.
+<!--/expo-->
 
 ## Switching modes
 

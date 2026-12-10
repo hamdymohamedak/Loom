@@ -42,7 +42,7 @@ the first time, render them before they are shown.
 
 ### In a navigator
 
-Navigators built on react-native-screens (React Navigation's native stack, Expo Router) can mount a route
+Navigators built on react-native-screens (React Navigation's native stack<!--expo-->, Expo Router<!--/expo-->) can mount a route
 before it is pushed: React Navigation's `navigation.preload(name, params)` renders the route inside a native
 `<Screen>` that is not presented yet. The route's `<LoomScreenSnapshot id>` captures it there, with its real
 params, navigation hooks and providers, so this is the way to prerender a route:

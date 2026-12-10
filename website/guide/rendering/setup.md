@@ -19,14 +19,15 @@ renderer):
 module.exports = withLoom(config, __dirname, {jsRenderer: 'fabric'});
 ```
 
+<!--expo-->
 With Expo, set it in the config plugin, which writes that option when it adds `withLoom`:
 
 ```json
 ["react-native-loom", {"jsRenderer": "fabric"}]
 ```
+<!--/expo-->
 
-`npx loom setup --js-renderer fabric` does the same in a bare app. The plugin and
-`setup` add `withLoom` once: to change the renderer later, edit the `withLoom` line. A
+`npx loom setup --js-renderer fabric` sets it in a bare app. The `setup` command<!--expo--> and the plugin<!--/expo--> add `withLoom` once: to change the renderer later, edit the `withLoom` line. A
 `LOOM_JS_RENDERER` environment variable sets it for one bundle without editing the file.
 
 ## Checking which one runs
@@ -39,7 +40,7 @@ console.log(Loom.jsRenderer); // 'loom' or 'fabric'
 
 ## Requirements
 
-The Loom JS renderer runs React 19.3 through its own copy of React's reconciler. Loom's Metro
+The Loom JS renderer runs React @@react@@ through its own copy of React's reconciler. Loom's Metro
 integration checks the versions when it bundles and fails the build with a message when they don't
 match. It also requires the `scheduler` package to resolve to its React Native build, which is the
 default in a React Native app.

@@ -67,7 +67,7 @@ Launch snapshots, the snapshot splash and screen snapshots. Without it `LoomSnap
 
 ### `enableReleaseTooling`
 
-`LoomPerformance` and the jank reporter do nothing in a release build until the app opts in. Development builds always have them. In a bare app, set it in `package.json`; on Expo, set the plugin option of the same name. Rebuild the app after changing it.
+`LoomPerformance` and the jank reporter do nothing in a release build until the app opts in. Development builds always have them. In a bare app, set it in `package.json`<!--expo-->; on Expo, set the plugin option of the same name<!--/expo-->. Rebuild the app after changing it.
 
 ```json
 {"loom": {"enableReleaseTooling": true}}
@@ -238,7 +238,7 @@ blocks as one fiber each. On by default; set it to false and the compiled code b
 under the Fabric JS renderer. Read-only for JavaScript (`Loom.jsFold`). See
 [Loom's JS renderer](/guide/rendering/js-renderer).
 
-<p class="api-meta">startup setting, <code>true</code> by default (the Expo plugin option <code>jsFold</code> writes it) · iOS, Android · config key <code>jsFold</code> (Android: <code>loom.jsFold</code>) · override <code>NSUserDefaults</code> <code>LoomJsFold</code>; <code>debug.loom.js_fold</code></p>
+<p class="api-meta">startup setting, <code>true</code> by default<!--expo--> (the Expo plugin option <code>jsFold</code> writes it)<!--/expo--> · iOS, Android · config key <code>jsFold</code> (Android: <code>loom.jsFold</code>) · override <code>NSUserDefaults</code> <code>LoomJsFold</code>; <code>debug.loom.js_fold</code></p>
 
 ### `snapshot`
 
@@ -261,7 +261,7 @@ narrows what `snapshot` already enables. See [Debugging](/guide/startup/debuggin
 Snapshots ignore the system light/dark scheme, so one file serves both. Use it when the app draws
 its own theme. It is a startup setting.
 
-<p class="api-meta">boolean · default <code>false</code> · iOS, Android · config key <code>snapshotIgnoreSystemScheme</code> (Android: <code>loom.snapshotIgnoreSystemScheme</code>; Expo plugin option <code>snapshotIgnoreSystemScheme</code>) · override <code>NSUserDefaults</code> <code>LoomSnapshotIgnoreSystemScheme</code>; <code>debug.loom.snapshot_ignore_system_scheme</code></p>
+<p class="api-meta">boolean · default <code>false</code> · iOS, Android · config key <code>snapshotIgnoreSystemScheme</code> (Android: <code>loom.snapshotIgnoreSystemScheme</code><!--expo-->; Expo plugin option <code>snapshotIgnoreSystemScheme</code><!--/expo-->) · override <code>NSUserDefaults</code> <code>LoomSnapshotIgnoreSystemScheme</code>; <code>debug.loom.snapshot_ignore_system_scheme</code></p>
 
 ## Build info
 
@@ -280,7 +280,7 @@ Which JavaScript renderer the bundle contains: Loom's (default) or React Native'
 module.exports = withLoom(config, __dirname, {jsRenderer: 'fabric'});
 ```
 
-On Expo, set the `jsRenderer` plugin option; for one bundle, set `LOOM_JS_RENDERER=fabric`.
+For one bundle, set `LOOM_JS_RENDERER=fabric`.<!--expo--> On Expo, set the `jsRenderer` plugin option.<!--/expo-->
 
 <p class="api-meta"><code>'loom' | 'fabric'</code> · default <code>'loom'</code> · Metro option <code>jsRenderer</code> · read-only in JavaScript</p>
 

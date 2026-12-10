@@ -10,8 +10,8 @@ Run these from your app's root.
 ### `loom setup`
 
 Configures a bare React Native app for Loom: the Android, iOS, Metro, React Native CLI and Babel
-files, the build switches and the JS renderer setting, then optionally `pod install`. Expo apps use the
-[config plugin](/reference/expo-plugin) instead.
+files, the build switches and the JS renderer setting, then optionally `pod install`.<!--expo--> Expo apps use the
+[config plugin](/reference/expo-plugin) instead.<!--/expo-->
 
 ```sh
 npx loom setup
@@ -38,8 +38,8 @@ Checks the app and writes nothing. It reports whether the installed `react-nativ
 
 ```sh
 $ npx loom doctor
-✗ Versions: react-native 0.80.0 is not supported by Loom 0.89.0 (it supports react-native 0.89.0)
-    Upgrade react-native to 0.89.0, or install the Loom release made for react-native 0.80 if one is published.
+✗ Versions: react-native 0.80.0 is not supported by Loom @@rn@@.0 (it supports react-native @@rn@@.0)
+    Upgrade react-native to @@rn@@.0, or install the Loom release made for react-native 0.80 if one is published.
 ```
 
 Upgrading React Native itself is up to the app: Loom runs on the React Native you install and does not change the app's Gradle or Xcode setup.

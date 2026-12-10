@@ -11,7 +11,7 @@ per file:
 
 ```json
 {
-  "upstream": {"package": "react-native", "minor": "0.89", "version": "0.89.0-rc.4", "supported": ["0.89.0-rc.4"]},
+  "upstream": {"package": "react-native", "minor": "@@rn@@", "version": "@@rnfull@@", "supported": ["@@rnfull@@"]},
   "overrides": [
     {"type": "patch", "file": "Libraries/Components/View/View.js", "area": "js-renderer", "layer": "core",
      "baseHash": "dd100d02b96a665bc16773bc5b68f01007a11680803046c598610a19ff134f7e"},
@@ -55,13 +55,13 @@ by default. Building the materialized tree instead is for developing Loom itself
 ## Upgrading and measuring
 
 ```sh
-loom upgrade --to 0.89.1 --dry-run     # report what each patch's 3-way merge would do
-loom upgrade --to 0.89.1               # merge every patch onto the new upstream file
+loom upgrade --to @@rn@@.1 --dry-run     # report what each patch's 3-way merge would do
+loom upgrade --to @@rn@@.1               # merge every patch onto the new upstream file
 loom status                            # what Loom carries, by area
 ```
 
 ```text
-react-native@0.89.0-rc.4: 370 overrides
+react-native@@@rnfull@@: 370 overrides
 
 area               files    +lines   -lines  types
 renderer-core         66     40920        0  patch:1 platform:65

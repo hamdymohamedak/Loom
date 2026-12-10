@@ -7,7 +7,7 @@ it takes about five minutes.
 
 - React Native 0.87 or newer on the New Architecture, with Hermes, and the React version that release uses. Install the Loom line with your React Native minor.
 - Node.js 20 or newer.
-- Expo: a development build, on the SDK that ships your Loom line's React Native minor ([Expo SDK](/reference/expo-plugin#expo-sdk)). Expo Go does not include Loom.
+<!--expo-->- Expo: a development build, on the SDK that ships your Loom line's React Native minor ([Expo SDK](/reference/expo-plugin#expo-sdk)). Expo Go does not include Loom.<!--/expo-->
 - iOS and Android versions: the same as React Native.
 
 Loom is in alpha, and first-screen snapshots are experimental.
@@ -208,7 +208,7 @@ its own Loom release line with the same minor number, and a new React Native min
 minor. Install the line that matches your app:
 
 ```sh
-npm install react-native-loom@0.87   # an app on React Native 0.87
+npm install react-native-loom@@@rn@@   # an app on React Native @@rn@@
 ```
 
 The peer dependency enforces the match. Within a line, versions are looser:
@@ -216,7 +216,7 @@ The peer dependency enforces the match. Within a line, versions are looser:
 - **React Native patches.** A patch release Loom hasn't verified yet still works, with a warning, as
   long as it didn't change any file Loom replaces. If it did, `loom materialize` stops and asks you to
   update Loom.
-- **Loom patches.** Loom's patch numbers are its own: Loom 0.87.4 can run on React Native 0.87.1.
+- **Loom patches.** Loom's patch numbers are its own: Loom @@rn@@.4 can run on React Native @@rn@@.1.
 - **Your own patches.** Patches to `react-native` (patch-package, `pnpm patch`) have no effect on files
   Loom replaces, and `loom materialize` lists them as warnings.
 
@@ -226,9 +226,9 @@ Loom needs Node.js 20 or newer.
 
 ## Turn Loom off or remove it
 
-To build stock React Native without removing anything, set `loom.renderer=false` in `android/gradle.properties` and `"loom.renderer": "false"` in `ios/Podfile.properties.json` (Expo: the plugin option `"renderer": false`), then rebuild. The app then uses React Native's own artifacts and none of Loom's native code. To bundle React Native's JS renderer too, set `jsRenderer: 'fabric'` ([Choosing a renderer](/guide/rendering/setup)).
+To build stock React Native without removing anything, set `loom.renderer=false` in `android/gradle.properties` and `"loom.renderer": "false"` in `ios/Podfile.properties.json`<!--expo--> (Expo: the plugin option `"renderer": false`)<!--/expo-->, then rebuild. The app then uses React Native's own artifacts and none of Loom's native code. To bundle React Native's JS renderer too, set `jsRenderer: 'fabric'` ([Choosing a renderer](/guide/rendering/setup)).
 
-To remove Loom, undo the edits `loom setup` made: the Gradle settings and `reactNativeDir` lines, the Podfile lines, `withLoom` in `metro.config.js`, `reactNativePath` in `react-native.config.js`, the Babel plugin and the `tsconfig.json` entry. Then uninstall `react-native-loom` and every `@react-native-loom/*` package, run `pod install` and rebuild. On Expo, remove the plugin from `app.json` and prebuild again.
+To remove Loom, undo the edits `loom setup` made: the Gradle settings and `reactNativeDir` lines, the Podfile lines, `withLoom` in `metro.config.js`, `reactNativePath` in `react-native.config.js`, the Babel plugin and the `tsconfig.json` entry. Then uninstall `react-native-loom` and every `@react-native-loom/*` package, run `pod install` and rebuild.<!--expo--> On Expo, remove the plugin from `app.json` and prebuild again.<!--/expo-->
 
 ## Tests
 
@@ -244,7 +244,7 @@ module.exports = {preset: '@react-native/jest-preset', ...loomJestConfig(__dirna
 ## Next
 
 - **Pick where JavaScript runs.** It runs on its own thread by default. Set `loom.js=main` in
-  `android/gradle.properties` and `ios/Podfile.properties.json` (Expo: `"js": "main"`) to run it on the
+  `android/gradle.properties` and `ios/Podfile.properties.json`<!--expo--> (Expo: `"js": "main"`)<!--/expo--> to run it on the
   main thread. See [Choosing a mode](/guide/start/modes).
 - **Opt into features.** [What Loom can do](/guide/start/capabilities) lists them, each with its guide.
 - **Types.** The `tsconfig.json` step adds Loom's props and style types ([Prop types](/reference/build-tools#prop-types)).

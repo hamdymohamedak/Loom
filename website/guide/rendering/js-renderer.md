@@ -91,7 +91,7 @@ Very little. Your app, React Native's components and the libraries Loom supports
 [What stays the same](/guide/rendering/what-stays-the-same) covers what that includes. A short list of behaviors
 differs on purpose; [Differences from Fabric](/guide/rendering/differences) lists all of them.
 
-Loom is in alpha. The JS renderer is pinned to React 19.3. Each bundle contains one renderer, so switching back to ReactFabric is a Metro option and a new bundle ([Choosing a renderer](/guide/rendering/setup)).
+Loom is in alpha. The JS renderer is pinned to React @@react@@. Each bundle contains one renderer, so switching back to ReactFabric is a Metro option and a new bundle ([Choosing a renderer](/guide/rendering/setup)).
 
 ## Next
 

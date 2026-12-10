@@ -2,6 +2,8 @@
 import {withBase} from 'vitepress';
 import {computed, onBeforeUnmount, onMounted, ref} from 'vue';
 
+declare const __LOOM_HOME__: {install: string; alt: string; run: string};
+const home = __LOOM_HOME__;
 const copied = ref(false);
 function copy() {
   navigator.clipboard?.writeText('npm install react-native-loom');
@@ -348,8 +350,8 @@ const libs = [
       <h2>No code changes.</h2>
       <p class="lh-sub">Loom replaces the node tree, layout and mounting between React's commit and the native views. React, Hermes, Yoga and your libraries stay as they are.</p>
       <ol class="lh-steps3">
-        <li><span>1</span><h3>Install</h3><code>npx expo install react-native-loom</code><p>Or <code>npx react-native-loom setup</code> in a bare app.</p></li>
-        <li><span>2</span><h3>Rebuild</h3><code>npx expo run:android</code><p>About five minutes.</p></li>
+        <li><span>1</span><h3>Install</h3><code>{{ home.install }}</code><p v-html="home.alt"></p></li>
+        <li><span>2</span><h3>Rebuild</h3><code>{{ home.run }}</code><p>About five minutes.</p></li>
         <li><span>3</span><h3>Run your app</h3><code>npm start</code><p>Same screens, same libraries.</p></li>
       </ol>
       <p class="lh-undo">Switch Loom off and the build is stock React Native again.</p>

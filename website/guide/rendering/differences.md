@@ -18,5 +18,5 @@ development it is frozen, as on `ReactFabric`; in production a later mutation is
 
 ## Known limits
 
-- The Loom JS renderer is pinned to React 19.3 and `react-reconciler` 0.34.0. Another React
+- The Loom JS renderer is pinned to React @@react@@ and `react-reconciler` @@reconciler@@. Another React
   version needs a branch of Loom built for it.
