@@ -34,10 +34,7 @@ the value it was created with, so React's diff does not fight the signal.
 
 ## Without the option
 
-A signal without `native` starts on the JavaScript lane. Once five views are bound to it, the views bound
-after that use the native lane when their prop can be native, so a signal shared by many views costs one native
-call per write with no `native` option. Pass `native: false` to keep a signal on the JavaScript lane, and
-`native: true` to start it native.
+A signal bound to many views updates them natively; `native: false` keeps it on JavaScript.
 
 ## What cannot update natively
 
