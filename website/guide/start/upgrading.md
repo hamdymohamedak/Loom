@@ -26,7 +26,7 @@ snapshot must match.
 
 ## Over-the-air updates
 
-The JavaScript Loom bundles (its renderer and the Babel plugin's output) share a commit format with the native Loom of the same version. An update bundle needs the native build of the same Loom version, and a build that adds or removes a feature package needs a new native build before its bundle can be delivered.
+At startup the JS renderer compares its commit format version with the native build's and stops with a message when they differ. Nothing else between a bundle and the native build is checked, so deliver a bundle to builds of the same Loom version. A feature package adds native code, so installing or removing one needs a new native build before its bundle is delivered.
 
 How Loom itself follows React Native releases is described in
 [Overrides model](/architecture/overrides).

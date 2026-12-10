@@ -99,5 +99,4 @@ Keeps `LoomPerformance` and the jank reporter in release builds. Without it they
 
 ## Expo SDK
 
-Every Expo SDK on React Native 0.87 or newer works, through the Loom release for that React Native
-minor. See [Getting started](/guide/start/getting-started#loom-and-react-native-versions).
+Each Loom release line asks for the Expo SDK that ships its React Native minor: the `expo` peer range in its `package.json` says which. Install the Loom line that matches your SDK's React Native minor ([Getting started](/guide/start/getting-started#loom-and-react-native-versions)).
