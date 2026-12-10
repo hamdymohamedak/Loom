@@ -388,7 +388,7 @@ export function LoomListSections() {
   );
 }
 
-export function LoomListReorder() {
+function ReorderScreen({layout}: {layout: 'list' | 'grid' | 'masonry'}) {
   const route = useRoute();
   useScreenReady(route.name, true);
   const [rows, setRows] = useState(() => makePosts(30));
@@ -416,7 +416,11 @@ export function LoomListReorder() {
         keyExtractor={(item: any) => item.id}
         renderItem={({item}: any) => <FeedRow item={item} onPress={() => {}} onLongPress={() => {}} />}
         reorderable
-        isItemDraggable={(item: any) => item.id !== 'p3'}
+        numColumns={layout === 'grid' ? 3 : layout === 'masonry' ? 2 : 1}
+        masonry={layout === 'masonry'}
+        columnGap={6}
+        isItemDraggable={(item: any) => layout !== 'list' || item.id !== 'p3'}
+        isItemDroppable={(item: any) => layout !== 'list' || item.id !== 'p3'}
         onReorder={onReorder}
         estimatedItemSize={96}
         itemGap={6}
@@ -424,6 +428,18 @@ export function LoomListReorder() {
       />
     </View>
   );
+}
+
+export function LoomListReorder() {
+  return <ReorderScreen layout="list" />;
+}
+
+export function LoomListReorderGrid() {
+  return <ReorderScreen layout="grid" />;
+}
+
+export function LoomListReorderMasonry() {
+  return <ReorderScreen layout="masonry" />;
 }
 
 export function LoomListCarousels() {
