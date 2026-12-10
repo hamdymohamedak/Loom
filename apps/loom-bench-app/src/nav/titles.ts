@@ -154,6 +154,7 @@ export const SCREEN_TITLES: Record<string, string> = {
   'loomlist-reorder-grid': 'Reorder grid',
   'loomlist-reorder-masonry': 'Reorder masonry',
   'loomlist-reorder-lists': 'Reorder between lists',
+  a11y: 'Accessibility',
   'loomlist-reorder-nested': 'Reorder nested lists',
   'loomlist-carousels': 'Carousels',
   'loomlist-100k': '100,000 rows',

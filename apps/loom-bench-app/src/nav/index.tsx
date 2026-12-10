@@ -1,3 +1,4 @@
+import {AccessibilityScreen} from '../screens/accessibility';
 import React, {useState} from 'react';
 import {JankTestScreen, SourceLayoutScreen} from '../screens/jankTest';
 import {FlatList, Pressable, StyleSheet, Text, View} from 'react-native';
@@ -312,6 +313,7 @@ const PROFILE_SCREENS: [string, () => React.ComponentType<any>][] = [
   ['loomlist-reorder-grid', () => LoomListReorderGrid],
   ['loomlist-reorder-masonry', () => LoomListReorderMasonry],
   ['loomlist-reorder-lists', () => LoomListReorderLists],
+  ['a11y', () => AccessibilityScreen],
   ['loomlist-reorder-nested', () => LoomListReorderNested],
   ['loomlist-carousels', () => LoomListCarousels],
   ['loomlist-empty', () => LoomListEmpty],

@@ -7,6 +7,8 @@ Rows are native views, so the accessibility props on a row's views (`accessible`
 recycled row carries the props of the item it shows now. The list itself is a scrollable container that offers
 scroll forward and scroll backward to assistive services, moving by a viewport.
 
+On iOS, a screen reader is offered the rows on screen, in reading order; rows that scrolled away are not offered.
+
 Give each row's main view `accessible` and a label, so a screen reader reads a row as one item.
 
 ## Right-to-left

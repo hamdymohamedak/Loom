@@ -25,6 +25,7 @@ const GROUPS: Group[] = [
       {id: 'loomlist-reorder', title: 'Reorder', text: 'Drag a row to move it', icon: 'hand'},
       {id: 'loomlist-reorder-grid', title: 'Reorder grid', text: 'Drag a cell in any direction', icon: 'hand'},
       {id: 'loomlist-reorder-lists', title: 'Reorder between lists', text: 'Drag a card to another list', icon: 'hand'},
+      {id: 'a11y', title: 'Accessibility', text: 'Labels on rows, paint, warp and a shell', icon: 'hand'},
       {id: 'loomlist-reorder-nested', title: 'Reorder nested lists', text: 'Lists inside a list', icon: 'hand'},
       {id: 'loomlist-reorder-masonry', title: 'Reorder masonry', text: 'Drag a card between columns', icon: 'hand'},
       {id: 'loomlist-carousels', title: 'Carousels', text: 'Lists inside a list', icon: 'motion'},
