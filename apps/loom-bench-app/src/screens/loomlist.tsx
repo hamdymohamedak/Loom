@@ -416,6 +416,7 @@ export function LoomListReorder() {
         keyExtractor={(item: any) => item.id}
         renderItem={({item}: any) => <FeedRow item={item} onPress={() => {}} onLongPress={() => {}} />}
         reorderable
+        isItemDraggable={(item: any) => item.id !== 'p3'}
         onReorder={onReorder}
         estimatedItemSize={96}
         itemGap={6}
