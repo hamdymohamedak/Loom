@@ -891,6 +891,12 @@ void RCTLoomAnswerTextInputNow(BOOL waitInEdit)
 static char kLoomInputFrameSyncKey;
 #endif
 
+#if LOOM_RENDERER
+@interface RCTFabricSurface (LoomReplay)
+- (void)loomReplayDidMount;
+@end
+#endif
+
 @implementation RCTSurfacePresenter {
   RCTMountingManager *_mountingManager; // Thread-safe.
   RCTSurfaceRegistry *_surfaceRegistry; // Thread-safe.
@@ -1825,6 +1831,9 @@ static void RCTLoomNoteFirstMount()
                                     only:touchedObservers];
   [_mountingManager.delegate mountingManager:_mountingManager didMountComponentsWithRootTag:surfaceId];
   if (replayedTreeMounted) {
+    // The surface starts only once the bundle has run; until then its hosting view keeps the surface view out of
+    // the window. A mounted replay is the surface's first mount, so it shows now.
+    [[self surfaceForRootTag:surfaceId] loomReplayDidMount];
     // The replayed tree is on screen with this commit: the native splash may hide with it.
     RCTLoomStartupFirstFrame([_mountingManager.componentViewRegistry findComponentViewWithTag:surfaceId].window);
   }

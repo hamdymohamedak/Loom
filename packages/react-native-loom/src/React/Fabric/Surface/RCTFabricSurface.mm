@@ -54,6 +54,8 @@ using namespace facebook::react;
   // The root component view is attached to `_view` (set on the main thread when the view is created, so a start on
   // the JS thread needs no main-thread hop before the app runs).
   std::atomic<bool> _rootAttached;
+  // A snapshot replay is mounted on the root view before the surface has started.
+  std::atomic<bool> _replayMounted;
 
   // Can be accessed from the main thread only.
   RCTSurfaceView *_Nullable _view;
@@ -184,6 +186,7 @@ using namespace facebook::react;
   std::lock_guard<std::mutex> lock(_surfaceMutex);
 
   _startPending = NO;
+  _replayMounted = false;
 
   if (_surfaceHandler->getStatus() != SurfaceHandler::Status::Running) {
     return;
@@ -233,9 +236,22 @@ using namespace facebook::react;
 
 - (RCTSurfaceStage)stage
 {
-  return _surfaceHandler->getStatus() == SurfaceHandler::Status::Running ? RCTSurfaceStageRunning
-                                                                         : RCTSurfaceStagePreparing;
+  const auto status = _surfaceHandler->getStatus();
+  return status == SurfaceHandler::Status::Running ||
+          (_replayMounted && status == SurfaceHandler::Status::Registered)
+      ? RCTSurfaceStageRunning
+      : RCTSurfaceStagePreparing;
 }
+
+#if LOOM_RENDERER
+- (void)loomReplayDidMount
+{
+  if (_replayMounted.exchange(true)) {
+    return;
+  }
+  [self _propagateStageChange];
+}
+#endif
 
 - (void)_propagateStageChange
 {

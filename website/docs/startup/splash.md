@@ -37,7 +37,7 @@ An Expo app does not edit `MainApplication.kt`: a local config plugin adds the l
 ```js
 const {withMainApplication} = require('expo/config-plugins');
 
-module.exports = config =>
+const withLoomSplashAndroid = config =>
   withMainApplication(config, c => {
     let src = c.modResults.contents;
     if (!src.includes('LoomSnapshotEvents')) {
@@ -60,6 +60,8 @@ module.exports = config =>
     c.modResults.contents = src;
     return c;
   });
+
+module.exports = withLoomSplashAndroid;
 ```
 
 List it after Loom in `app.json`: `"plugins": [["react-native-loom", {"snapshot": true}], "expo-splash-screen", "./plugins/loom-splash"]`,
@@ -68,18 +70,53 @@ loading; without one, the splash stays until the content appears.<!--/expo-->
 
 ## iOS
 
-```objc
+Add the observer in `AppDelegate.swift`, in `application(_:didFinishLaunchingWithOptions:)` before React Native
+starts:
+
+```swift
 // On the main thread, once the replayed frame is committed.
-[[NSNotificationCenter defaultCenter]
-    addObserverForName:@"LoomSnapshotFirstFrame" object:nil
-    queue:NSOperationQueue.mainQueue usingBlock:^(NSNotification *note) {
-      // hide the splash, no fade: the replay is already underneath it
-    }];
+NotificationCenter.default.addObserver(
+  forName: Notification.Name("LoomSnapshotFirstFrame"), object: nil, queue: .main
+) { _ in
+  // hide the splash, no fade: the replayed screen is already underneath it
+}
 ```
 
-Register the observer before launch finishes.
+Without a splash library there is nothing to add: once the launch storyboard is gone, the replayed screen is what
+shows until JavaScript has loaded.
 
-Both fire at most once per process, and never on a miss.
+<!--expo-->### Expo
+
+With `expo-splash-screen`, the observer posts `RCTContentDidAppearNotification`, which hides that splash. Add it to
+the same `plugins/loom-splash.js`:
+
+```js
+const {withAppDelegate} = require('expo/config-plugins');
+
+const withLoomSplashIos = config =>
+  withAppDelegate(config, c => {
+    let src = c.modResults.contents;
+    if (!src.includes('LoomSnapshotFirstFrame')) {
+      src = src.replace(
+        '    let delegate = ReactNativeDelegate()\n',
+        `    NotificationCenter.default.addObserver(
+      forName: Notification.Name("LoomSnapshotFirstFrame"), object: nil, queue: .main
+    ) { _ in
+      NotificationCenter.default.post(name: Notification.Name("RCTContentDidAppearNotification"), object: nil)
+    }
+    let delegate = ReactNativeDelegate()
+`,
+      );
+    }
+    c.modResults.contents = src;
+    return c;
+  });
+```
+
+Then export both: `module.exports = config => withLoomSplashIos(withLoomSplashAndroid(config));`, where
+`withLoomSplashAndroid` is the Android plugin above. Then run `npx expo prebuild`.<!--/expo-->
+
+Both events fire at most once per process, and never on a miss.
 
 ## An animated splash drawn in JavaScript
 
