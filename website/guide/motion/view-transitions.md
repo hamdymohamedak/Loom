@@ -62,5 +62,3 @@ registerViewTransitionClass('late', {delay: 150});
   the default, and `'none'` turns that kind off.
 
 Nothing animates when the user asks for less motion: Reduce Motion on iOS, animations turned off (animator duration scale 0) on Android.
-
-It needs the Loom JS renderer, on iOS and Android.

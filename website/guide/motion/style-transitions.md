@@ -71,5 +71,3 @@ Any of `'opacity'`, `'backgroundColor'`, `'borderColor'`, `'borderRadius'`, `'tr
   keep it to a few labels rather than every row of a list.
 - A `transition` value with a mistake logs an error in development naming the component, the file
   and line, and the bad part. Loom then uses the default for that part.
-
-It needs the Loom JS renderer, on iOS and Android.

@@ -21,7 +21,7 @@ npm install --save-exact @react-native-loom/startup@<react-native-loom version>
 
 ## Turn them on
 
-Snapshots need the [Loom JS renderer](/guide/rendering/setup) (`jsRenderer: "loom"`): it records
+Snapshots need the [Loom JS renderer](/guide/rendering/setup), the default: it records
 the screen for `capture`, and it is what lets React adopt the replayed views. Under ReactFabric,
 `capture` does nothing. Then set `snapshot`:
 

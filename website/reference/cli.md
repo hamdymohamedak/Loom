@@ -14,7 +14,7 @@ files, the build switches and the JS renderer setting, then optionally `pod inst
 [config plugin](/reference/expo-plugin) instead.
 
 ```sh
-npx react-native-loom setup
+npx loom setup
 ```
 
 It first checks that the installed `react-native` minor matches this Loom release, then asks where

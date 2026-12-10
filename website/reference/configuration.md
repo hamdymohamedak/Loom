@@ -4,7 +4,7 @@ outline: [2, 3]
 
 # Configuration
 
-Loom has four build switches, set per platform as shown below. They have the same names and meaning on Android and iOS. Startup and runtime behaviour (JS renderer, snapshots, text, jank reporter) is set with the [runtime settings](#runtime-settings) below.
+Loom has three build switches, set per platform as shown below. They have the same names and meaning on Android and iOS. Startup and runtime behaviour (JS renderer, snapshots, text, jank reporter) is set with the [runtime settings](#runtime-settings) below.
 
 ## Build switches
 
@@ -44,8 +44,7 @@ JavaScript is not in the bundle:
 npm install @react-native-loom/list @react-native-loom/paint @react-native-loom/transitions @react-native-loom/startup
 ```
 
-Using a feature whose package is missing logs a warning once, naming the package; the API does nothing (a `LoomList`
-renders nothing). Rebuild the app after installing or removing a package.
+Install each one from its own guide, which says what to run next. A feature whose package is missing logs a warning once, naming the package, and does nothing (a `LoomList` renders nothing). Rebuild the native app after installing or removing a package, and install it in the app's own `package.json`, also in a monorepo.
 
 ### `@react-native-loom/list`
 
@@ -66,7 +65,11 @@ Launch snapshots, the snapshot splash and screen snapshots. Without it `LoomSnap
 
 ### `enableReleaseTooling`
 
-Keeps `LoomPerformance` and the jank reporter in release builds. Development builds always have them.
+`LoomPerformance` and the jank reporter do nothing in a release build until the app opts in. Development builds always have them. In a bare app, set it in `package.json`; on Expo, set the plugin option of the same name. Rebuild the app after changing it.
+
+```json
+{"loom": {"enableReleaseTooling": true}}
+```
 
 <p class="api-meta"><code>true</code>, <code>false</code> (default)</p>
 
@@ -135,21 +138,17 @@ import {Loom} from 'react-native-loom';
 Loom.asyncText = false;
 Loom.jankBudgetMs = 30;
 Loom.jsOnMainThread; // read-only build info
-Loom.jsRenderer; // 'loom' | 'fabric', a startup setting, read-only
+Loom.jsRenderer; // 'loom' | 'fabric', what the bundle contains, read-only
 ```
 
 Each setting is a native atomic read with a relaxed load, so a read costs what a constant would. A
 write applies to work that starts afterwards: the next text draw, the next commit. Nothing is done
 per node. Settings that matter mostly at startup (`earlyCreate`, `asyncTextFirstDraw`) should be
-written at the top of `index.js`, before the first screen renders. The startup settings (`jsRenderer`,
-`jsFold`) and the read-only build info cannot be written from JavaScript at all; set them natively.
+written at the top of `index.js`, before the first screen renders. The startup setting `jsFold` and the read-only build info cannot be written from JavaScript at all; set them natively.
 
-### Summary
+### Reading the settings
 
-Defaults are per platform: iOS / Android. "Native key" is the key in the `Loom` dictionary of
-`Info.plist` and the suffix of `loom.<name>` in the Android manifest.
-
-Each setting below lists its type, default (iOS / Android when they differ), platforms, native config key and debugging override.
+Each setting below lists its type, default (iOS / Android when they differ), platforms, native config key and debugging override. The native key is the key in the `Loom` dictionary of `Info.plist` and the suffix of `loom.<name>` in the Android manifest.
 
 ### Resolution order
 
@@ -164,7 +163,7 @@ At startup the host resolves each setting in this order, each step replacing the
 
 ```xml
 <application ...>
-  <meta-data android:name="loom.jsRenderer" android:value="true" />
+  <meta-data android:name="loom.asyncText" android:value="false" />
   <meta-data android:name="loom.jankBudgetMs" android:value="30" />
 </application>
 ```
@@ -177,9 +176,6 @@ At startup the host resolves each setting in this order, each step replacing the
   <key>jankBudgetMs</key><integer>30</integer>
 </dict>
 ```
-
-With Expo, the config plugin writes `jsRenderer` for you (plugin option `jsRenderer: "loom"`; see
-[Getting started](/guide/start/getting-started#install)).
 
 Rules for the JS object:
 
@@ -270,12 +266,16 @@ Print worker and commit timing. Most of the timing code is compiled in only with
 
 ### `jsRenderer`
 
-Which JavaScript renderer React runs on: React Native's own `ReactFabric` (default) or Loom's own.
-The renderer is chosen before React loads, so a restart applies a change and JavaScript sees the
-value as read-only (`Loom.jsRenderer` is `'loom'` or `'fabric'`). It is independent of
-`loom.renderer`, which replaces the native renderer. See [Loom's JS renderer](/guide/rendering/js-renderer).
+Which JavaScript renderer the bundle contains: Loom's (default) or React Native's `ReactFabric`. Metro decides when it bundles, so changing it means a new bundle; `Loom.jsRenderer` reads the result and is read-only. It is independent of `loom.renderer`, which replaces the native renderer. See [Loom's JS renderer](/guide/rendering/js-renderer).
 
-<p class="api-meta">startup setting, <code>false</code> (reads as <code>&#x27;fabric&#x27;</code>; <code>true</code> reads as <code>&#x27;loom&#x27;</code>) · iOS, Android · config key <code>jsRenderer</code> (Android: <code>loom.jsRenderer</code>; Expo plugin option <code>jsRenderer: &quot;fabric&quot; \ · override </code>NSUserDefaults<code> </code>LoomJsRenderer<code>, launch argument </code>-LoomJsRenderer loom<code>; </code>debug.loom.js_renderer`</p>
+```js
+// metro.config.js
+module.exports = withLoom(config, __dirname, {jsRenderer: 'fabric'});
+```
+
+On Expo, set the `jsRenderer` plugin option; for one bundle, set `LOOM_JS_RENDERER=fabric`.
+
+<p class="api-meta"><code>'loom' | 'fabric'</code> · default <code>'loom'</code> · Metro option <code>jsRenderer</code> · read-only in JavaScript</p>
 
 ### `jsFold`
 
@@ -290,7 +290,7 @@ under the Fabric JS renderer. Read-only for JavaScript (`Loom.jsFold`). See
 
 First-screen snapshots: capture the native tree once a screen is ready and replay it before
 JavaScript runs on the next launch of the same route. With it off nothing in the snapshot path runs
-and a launch is unchanged. Needs `jsRenderer: 'loom'`: under ReactFabric, `capture` records nothing. See [First-screen snapshots](/guide/startup/), [Setup](/guide/startup/setup) and the
+and a launch is unchanged. Needs the Loom JS renderer, which is the default: under ReactFabric, `capture` records nothing. See [First-screen snapshots](/guide/startup/), [Setup](/guide/startup/setup) and the
 [tuning properties](#snapshot-tuning) below.
 
 <p class="api-meta">boolean · default <code>false</code> · iOS, Android · config key <code>snapshot</code> (Android: <code>loom.snapshot</code>) · override <code>NSUserDefaults</code> <code>LoomSnapshot</code>; <code>debug.loom.snapshot</code></p>
@@ -380,7 +380,7 @@ dp) match the launch. Bundled snapshots match more loosely; see
 
 ### Signals
 
-Signals have no runtime setting of their own and need `jsRenderer` on; see [Loom state](/guide/state/).
+Signals have no runtime setting of their own and need the Loom JS renderer, the default; see [Loom state](/guide/state/).
 
 ### Read-only build info
 

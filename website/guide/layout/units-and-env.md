@@ -55,5 +55,3 @@ import {useEnv} from 'react-native-loom';
 const top = useEnv('safe-area-inset-top');
 <View style={{transform: [{translateY: top.multiply(0.5)}]}} />
 ```
-
-It needs the Loom JS renderer, on iOS and Android.

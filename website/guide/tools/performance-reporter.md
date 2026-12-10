@@ -58,5 +58,5 @@ Off unless enabled: nothing is rendered, sampled or recorded. While a session ru
 the JavaScript thread (1000 times a second by default; lower `sampleHz` on low-end phones), the
 display link runs to time frames, and each commit records two timestamps.
 
-It needs the Loom JS renderer, on iOS and Android. Functions show file and line when the bundle
+Functions show file and line when the bundle
 keeps them; release bundles show names only.

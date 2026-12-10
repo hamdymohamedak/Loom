@@ -413,5 +413,3 @@ on Loom unchanged, and the two work side by side.
 - It draws over the content scrolling under it (as `zIndex: 1` among its siblings unless it sets one).
 - `':stuck'` styles it while pinned. Loom moves it with a transform, so it cannot have its own, and its
   `transition` never animates that movement.
-
-It needs the Loom JS renderer, on iOS and Android.

@@ -90,5 +90,3 @@ function App() {
 - Effects run during the prerender as in any render: keep screens that start network requests or
   analytics on mount out, or guard those effects.
 - `enabled={false}` pauses it, for example on a slow network or while the user scrolls.
-
-It needs the Loom JS renderer, on iOS and Android.

@@ -7,8 +7,7 @@ aside: false
 React itself doesn't know about native views. A small piece of code called the *renderer* sits
 between React and the platform. React tells it what changed, and it tells the platform. React
 Native's renderer is called ReactFabric. Loom replaces it with its own. This page explains why,
-and what you get from the change. Read it if you are deciding whether to turn the Loom JS renderer
-on.
+and what you get from the change. It is on by default; read it to see what it does and what differs.
 
 ## Where the time goes in a React Native update
 
@@ -92,12 +91,11 @@ Very little. Your app, React Native's components and the libraries Loom supports
 [What stays the same](/guide/rendering/what-stays-the-same) covers what that includes. A short list of behaviors
 differs on purpose; [Differences from Fabric](/guide/rendering/differences) lists all of them.
 
-The renderer is in alpha. It is pinned to React 19.3, and both renderers ship in every build so you
-can switch back with a setting.
+Loom is in alpha. The JS renderer is pinned to React 19.3. Each bundle contains one renderer, so switching back to ReactFabric is a Metro option and a new bundle ([Choosing a renderer](/guide/rendering/setup)).
 
 ## Next
 
-- [Turning it on](/guide/rendering/setup)
+- [Choosing a renderer](/guide/rendering/setup)
 - [What stays the same](/guide/rendering/what-stays-the-same)
 - [Folding](/guide/rendering/folding)
 - [Differences from Fabric](/guide/rendering/differences)

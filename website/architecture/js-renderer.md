@@ -73,7 +73,7 @@ React Native always loads `Libraries/Renderer/shims/ReactFabric.js` as its rende
 of that file picks one, once, before React loads:
 
 ```js
-if (require('../loom/LoomSelect').isEnabled()) {      // nativeFabricUIManager.loomSettings.jsRenderer
+if (require('../loom/LoomSelect').isEnabled()) {      // the renderer the bundle was built with
   ReactFabric = require('../loom/LoomRenderer');
 } else if (__DEV__) {
   ReactFabric = require('../implementations/ReactFabric-dev');
@@ -82,7 +82,7 @@ if (require('../loom/LoomSelect').isEnabled()) {      // nativeFabricUIManager.l
 }
 ```
 
-Both renderers are in the bundle, and nothing in the app imports either directly. The same check
+Only the renderer the app chose is in the bundle (Metro resolves the other to an empty module), and nothing in the app imports either directly. The same check
 decides whether `StyleSheet.create` registers style IDs and whether the JSX runtime turns `View` and
 `Text` into host elements.
 

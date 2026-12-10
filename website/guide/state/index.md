@@ -69,8 +69,8 @@ the one idea to learn ([Reading values](/guide/state/reading)). The Babel plugin
 
 ## Requirements
 
-- **The Loom JS renderer** (`jsRenderer: "loom"`), which updates views from Loom state
-  ([Turning it on](/guide/rendering/setup)).
+- **The Loom JS renderer**, on by default, which updates views from Loom state
+  ([Choosing a renderer](/guide/rendering/setup)).
 - **The Babel plugin** `react-native-loom/babel`, which turns reads into bindings and subscriptions
   ([The compiler](/guide/state/compiler)).
 

@@ -2,10 +2,10 @@
 aside: false
 ---
 
-# Turning it on
+# Choosing a renderer
 
-This page shows how to switch an app to the Loom JS renderer, how to check which renderer is
-running, and how to compare the two. You need the Loom native renderer installed first
+The Loom JS renderer is on by default. This page shows how to bundle React Native's renderer instead, how to check which renderer is
+running, and how to compare the two. You need Loom installed first
 ([Getting started](/guide/start/getting-started)).
 
 ## The setting
@@ -25,7 +25,7 @@ With Expo, set it in the config plugin, which writes that option when it adds `w
 ["react-native-loom", {"jsRenderer": "fabric"}]
 ```
 
-`npx react-native-loom setup --js-renderer fabric` does the same in a bare app. The plugin and
+`npx loom setup --js-renderer fabric` does the same in a bare app. The plugin and
 `setup` add `withLoom` once: to change the renderer later, edit the `withLoom` line. A
 `LOOM_JS_RENDERER` environment variable sets it for one bundle without editing the file.
 

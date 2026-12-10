@@ -41,22 +41,23 @@ Where JavaScript runs. See [Choosing a mode](/guide/start/modes).
 ### `releaseProfiling`
 
 Release builds that keep DevTools and tracing.
-## Startup settings
 
 <p class="api-meta"><code>boolean</code> · default <code>false</code></p>
+
+## Startup settings
 
 Written to the manifest (`loom.<name>`) and the `Loom` dictionary of `Info.plist`.
 
 ### `jsRenderer`
 
-[The Loom JS renderer](/guide/rendering/js-renderer). `'fabric'` runs React Native's own JS renderer
-instead.
+[The Loom JS renderer](/guide/rendering/js-renderer), on by default. `'fabric'` bundles React Native's own JS renderer
+instead; the plugin writes the choice into `metro.config.js`.
 
 <p class="api-meta"><code>'fabric' | 'loom'</code> · default <code>'loom'</code></p>
 
 ### `jsFold`
 
-[Folding](/guide/rendering/folding). Has an effect only with `jsRenderer: 'loom'`.
+[Folding](/guide/rendering/folding). Has an effect only with the Loom JS renderer, the default.
 
 <p class="api-meta"><code>boolean</code> · default <code>true</code></p>
 
@@ -75,22 +76,24 @@ instead.
 ### `snapshotIgnoreSystemScheme`
 
 One snapshot for light and dark.
-## Bundled snapshots
 
 <p class="api-meta"><code>boolean</code> · default <code>false</code></p>
+
+## Bundled snapshots
 
 ### `snapshots`
 
 Copies the directory (the output of `loom snapshot pull`) into `android/app/src/main/assets/loom-snapshots` and into the iOS app bundle as the folder reference `loom-snapshots`. The directory must exist. See [Bundled snapshots](/guide/startup/bundled).
+
 <p class="api-meta"><code>&#123;bundledDir: string&#125;</code></p>
 
 ## Features
 
-The optional features are packages (`@react-native-loom/list`, `@react-native-loom/paint`): install them in the app, see [Feature packages](/reference/configuration#feature-packages). The plugin takes one setting.
+The optional features are packages you install in the app, each from its own guide; see [Feature packages](/reference/configuration#feature-packages). The plugin takes one setting.
 
 ### `enableReleaseTooling`
 
-Keeps `LoomPerformance` and the jank reporter in release builds.
+Keeps `LoomPerformance` and the jank reporter in release builds. Without it they do nothing in a release build.
 
 <p class="api-meta"><code>boolean</code> · default <code>false</code></p>
 

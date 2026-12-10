@@ -82,5 +82,3 @@ when: [
 States work on any view, also inside FlashList, LegendList and FlatList rows. Later state keys win
 over earlier ones in the order of the table; a state wins over `when`. A mistake in a state value
 logs an error in development naming the component and line.
-
-It needs the Loom JS renderer, on iOS and Android.

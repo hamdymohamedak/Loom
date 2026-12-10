@@ -17,10 +17,10 @@ feature plugs in. Each feature then has its own page.
 ```
 
 1. **React renders, and a JavaScript renderer turns the commit into host calls.** By default that's
-   React Native's `ReactFabric` (patched for Loom), which calls `createNode`, `cloneNode…`,
+   Loom's own JS renderer, which writes the whole commit as one compact buffer instead
+   ([JS renderer](/architecture/js-renderer)). With `jsRenderer: 'fabric'` it is React Native's `ReactFabric` (patched for Loom), which calls `createNode`, `cloneNode…`,
    `appendChild` and `completeRoot`. Loom answers these with `LoomBinding.cpp`, in place of Fabric's
-   `UIManagerBinding`. With `jsRenderer: 'loom'`, Loom's own JS renderer writes the whole commit as
-   one compact buffer instead ([JS renderer](/architecture/js-renderer)). That buffer has no React in it, so another UI
+   `UIManagerBinding`. The buffer has no React in it, so another UI
    framework can be plugged in on top of it ([Building a renderer](/architecture/renderers)).
 2. **`LoomRenderer.cpp` keeps a mutable node tree.** A commit reconciles only the nodes that changed,
    runs Yoga layout and text measurement on what needs it, and emits one batch of view operations.
