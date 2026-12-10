@@ -141,7 +141,8 @@ The generated config does two things. It adds `react-native-loom/props` to `type
 `react-native`'s types from Loom's tree. Without it, React Native's types stay as they are.
 
 TypeScript does not merge `compilerOptions` across `extends`: an option your own `tsconfig.json` sets replaces
-the generated one. If you set `types`, add `react-native-loom/props` to it, or Loom's props are reported as
+the generated one. `loom setup` lists the `types` your config already inherits (such as `jest`) together with
+`react-native-loom/props` in your `tsconfig.json`. If you edit by hand and set `types`, add `react-native-loom/props` to it, or Loom's props are reported as
 unknown. If you set `paths`, add the `react-native` entry, or React Native's types stay the stock ones (no
 signals or native values in styles):
 
