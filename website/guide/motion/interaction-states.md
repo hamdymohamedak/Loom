@@ -54,7 +54,7 @@ A TextInput is empty.
 
 ### `':stuck'`
 
-A [`position: 'sticky'`](/guide/motion/native-values#sticky-views) view is pinned.
+A [`position: 'sticky'`](/guide/layout/sticky-views) view is pinned.
 
 ## Device conditions
 

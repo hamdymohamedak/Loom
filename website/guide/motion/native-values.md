@@ -2,7 +2,7 @@
 aside: false
 ---
 
-# Scroll, gesture, pointer and keyboard values
+# Scroll and keyboard values
 
 A native value is a number the UI thread produces: a scroll offset, a finger's pan, a pinch, the
 keyboard height. Styles computed from it update natively in the same frame, without JavaScript and without a
@@ -30,6 +30,8 @@ function Screen() {
 
 ## Sources
 
+Gestures and the pointer have their own page: [Gesture and pointer values](/guide/motion/gestures).
+
 A source is also an event handler: give it to the event prop that drives it, `onScroll` or
 `onTouchStart`. Loom attaches it natively when the view mounts, before the first event, so it adds
 no props to React Native's components. FlashList, LegendList and FlatList wrap `onScroll` in their
@@ -49,154 +51,9 @@ Loom only sees it at the first event, so it starts following from the frame afte
 
 Give it to a scroll view as `onScroll`. `x` and `y` are the content offset.
 
-### `usePanSource()`
-
-Give it to any view as `onTouchStart`.
-
-- `x`, `y`: the translation of the fingers' centroid, so a two-finger drag is a pan too. What they
-  do on release is set by `release` ([On release](#on-release)).
-- `vx`, `vy`: the velocity in points per second while the fingers are down; 0 at rest.
-- `active`: 1 while a finger is down.
-- `fingers`: how many fingers are down; 0 at rest.
-
-```tsx
-const pan = usePanSource({release: 'stay'});
-
-// A card you drag and drop, tilting with the speed of the drag.
-<View
-  onTouchStart={pan}
-  style={{transform: [{translateX: pan.x}, {translateY: pan.y}, {rotate: pan.vx.interpolate([-2000, 2000], [-12, 12])}]}}
-/>
-```
-
-### `useGestureSource()`
-
-Give it to any view as `onTouchStart`; with a pan source, `onTouchStart={pan.with(gesture)}`.
-
-- `scale`: the pinch scale, 1 at rest.
-- `rotation`: the two-finger rotation in degrees, 0 at rest.
-- `focalX`, `focalY`: the point between the fingers (or under one finger), in the view.
-- `pressed`: 1 while a finger is down on the view.
-- `fingers`: how many fingers are down; 0 at rest.
-
-They return to rest on release. Add `.spring()` to ease them back, and `pressed.timing()` gives a
-hold progress. With `useGestureSource({release: 'stay'})` the scale and rotation stay where the
-pinch left them, and the next pinch continues from there: a photo stays zoomed.
-
-
-```tsx
-const gesture = useGestureSource();
-
-<View
-  onTouchStart={gesture}
-  style={{
-    transform: [{scale: gesture.scale.spring()}, {rotate: gesture.rotation.spring()}],
-    backgroundColor: gesture.pressed.timing({duration: 600}).interpolate([0, 1], ['#e5e7eb', '#f97316']),
-  }}
-/>
-```
-
-Taps and pressables inside the view keep working.
-
-### `usePointerSource()`
-
-A mouse, trackpad or stylus hovering over a view (iPad, Android with a mouse or stylus). Give it to
-the view as `onPointerMove`.
-
-- `x`, `y`: the pointer in the view's coordinates. They keep the last position after it leaves, so
-  a hover effect can fade out where the pointer left.
-- `inside`: 1 while the pointer is over the view.
-
-```tsx
-const pointer = usePointerSource();
-
-<View onPointerMove={pointer} style={{opacity: pointer.inside.timing({duration: 150}).interpolate([0, 1], [0.6, 1])}} />
-```
-
-On a phone with no pointer, `inside` stays 0.
-
 ### `keyboard`
 
 `height` in points, followed every frame (interactive dismiss included); `progress` from 0 to 1.
-
-## Your own values
-
-A source does not have to come from the platform. `useSource` makes one that your code, or a native
-library, publishes numbers to. Each channel is a native value like `scroll.y`, so any prop can follow it
-without JavaScript running per frame.
-
-```tsx
-import {useEffect} from 'react';
-import {useSource} from 'react-native-loom';
-
-function Meter({level}: {level: number}) {
-  const meter = useSource('app.meter', ['level']);
-  useEffect(() => {
-    meter.set('level', level); // publish from JavaScript, as often as you like
-  }, [level]);
-  return <View style={{width: meter.level.interpolate([0, 1], [20, 220])}} />;
-}
-```
-
-The name finds the source from anywhere. A native library that publishes `app.meter` (in C++:
-`loom::Source::create(runtime, "app.meter", 1)->set(0, value)`) drives the same source from its own thread, with
-no JavaScript at all. Use `vendor.library.thing` names so two libraries never share one by accident: a name with a
-different channel count than the existing source is an error.
-
-`source.set(channel, value)` takes a channel name or number, or an object of several
-(`source.set({x: 1, y: 2})`). `source.read(channel)` gives the current value.
-
-`source.settle(channel, {to, velocity, snap})` lets the native frame loop move a channel by itself, as a spring,
-until it rests (a new `set` stops it). It is how a pan source springs to a snap point on release.
-
-### A source per view
-
-Scroll offsets and pans belong to a view: each view that wants one produces its own. A native library can offer the
-same for its views. `defineSourceKind` names the kind, its channels and the prop a source goes in:
-
-```tsx
-import {defineSourceKind} from 'react-native-loom';
-
-const progress = defineSourceKind('acme.video', {channels: ['time', 'duration'], prop: 'progressSource'});
-
-function Player() {
-  const source = progress.use();
-  return <VideoView progressSource={source} style={{width: source.time.divide(source.duration).multiply(300)}} />;
-}
-```
-
-The library's native side hears which view produces the source and publishes into it
-(`loom::SourceKind::define`), see [Supporting Loom](/guide/libraries/native-values).
-
-### Props of any library
-
-You can bind a prop of a view from any library on npm. No change to the library is needed. The value
-reaches the view as a prop update with a native commit, the way a layout length does:
-
-```tsx
-import LottieView from 'lottie-react-native';
-import {asProp, useScrollSource} from 'react-native-loom';
-
-function Check() {
-  const scroll = useScrollSource();
-  return (
-    <>
-      <ScrollView onScroll={scroll}>{/* ... */}</ScrollView>
-      <LottieView
-        source={require('./check.json')}
-        progress={asProp(scroll.y.interpolate([0, 300], [0, 1]))}
-      />
-    </>
-  );
-}
-```
-
-The Lottie animation plays as you scroll, with the scroll offset read and the prop updated natively. The
-library types its `progress` as a `number`, so `asProp` hands TypeScript the value as one; it changes nothing at
-run time. It works for any number prop, and for colors with `interpolate` and color outputs
-(`asProp<string>(...)`). A component that checks or
-converts the prop in JavaScript first can't take one (`Text`'s `numberOfLines`). Without the Loom renderer
-the prop gets its first value and stays there.
 
 ## Combining values
 
@@ -343,49 +200,6 @@ useEffect(() => {
 }, [scroll]);
 ```
 
-## On release
-
-`usePanSource({release})` decides what `x` and `y` do when the finger lifts:
-
-- `'snap'` (the default) returns them to 0 at once.
-- `'stay'` keeps them where the finger left them, and the next drag continues from there.
-- `'spring'`, or a spring config, springs them natively from the finger's speed, so a flick
-  carries on the way it was going:
-
-```tsx
-const pan = usePanSource({release: {snapX: [-120, 0, 120]}});
-
-<View onTouchStart={pan} style={{transform: [{translateX: pan.x}]}} />
-```
-
-### `stiffness`, `damping`, `mass`
-
-The spring. Defaults 170, 26, 1.
-
-### `snapX`, `snapY`
-
-Resting points. The spring goes to the one the release velocity points at (where the view would be
-about 0.2 s later at that speed); without them it goes to 0.
-
-A finger that lands while the spring runs stops it where it is, and the drag continues from there.
-The spring runs on the UI thread's display link with no JavaScript, at up to 120 Hz.
-
-## Combining gestures
-
-Most apps' gestures are one input gated by another, and conditions express that with no extra API:
-
-```tsx
-// Drag only after a long press.
-const armed = gesture.pressed.timing({duration: 400}).isAbove(0.99);
-transform: [{translateX: pan.x.multiply(armed)}]
-
-// Two-finger drag only.
-transform: [{translateY: pan.y.multiply(pan.fingers.isAbove(1))}]
-
-// Ignore small movements.
-transform: [{translateX: pan.x.isBetween(-10, 10).select(0, pan.x)}]
-```
-
 ## What this is for
 
 These sources aim to cover what most apps need from gestures with nothing to learn beyond values:
@@ -397,22 +211,3 @@ parent from scrolling, gestures that wait for another to fail, or per-finger tra
 anything complex or custom like that, use
 [react-native-gesture-handler](https://docs.swmansion.com/react-native-gesture-handler/). It runs
 on Loom unchanged, and the two work side by side.
-
-## Sticky views
-
-`position: 'sticky'` pins a view inside the nearest scroll view, at any depth, as on the web:
-
-```tsx
-<View>
-  <Text style={{position: 'sticky', top: 0, ':stuck': {backgroundColor: '#F9A826'}}}>Section</Text>
-  {rows}
-</View>
-```
-
-- `top` (or `bottom`, or `left`/`right` in a horizontal scroll view) is the distance from the edge it
-  pins at. It does not move the view in layout. Without one it pins at the top.
-- It stays inside its parent: it scrolls away with the end of its section.
-- It works inside FlashList, LegendList and FlatList rows; `stickyHeaderIndices` is not needed.
-- It draws over the content scrolling under it (as `zIndex: 1` among its siblings unless it sets one).
-- `':stuck'` styles it while pinned. Loom moves it with a transform, so it cannot have its own, and its
-  `transition` never animates that movement.

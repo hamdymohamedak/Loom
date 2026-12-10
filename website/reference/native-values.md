@@ -16,7 +16,7 @@ const scroll = useScrollSource();
 
 A native value is computed by the UI thread each frame from a source (a scroll offset, a finger, the
 keyboard), with no JavaScript. Put it straight in a style. Guide:
-[Scroll, gesture, pointer and keyboard values](/guide/motion/native-values).
+[Scroll and keyboard values](/guide/motion/native-values), [Gesture and pointer values](/guide/motion/gestures).
 
 ## Sources
 

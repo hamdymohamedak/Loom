@@ -54,7 +54,7 @@ takes FlatList's props. [Why LoomList](/guide/lists/), [Coming from FlatList](/g
 - **Scroll, gesture, pointer and keyboard values.** Drive styles, layout and other props from the scroll
   offset, a drag, a pinch, a hovering pointer or the keyboard, every frame on the UI thread.
   Collapsing headers, parallax, sticky views, drag and drop, pinch to zoom and hover effects take no
-  JavaScript per frame. For complex or custom gestures, use react-native-gesture-handler. [Scroll, gesture, pointer and keyboard values](/guide/motion/native-values)
+  JavaScript per frame. For complex or custom gestures, use react-native-gesture-handler. [Scroll and keyboard values](/guide/motion/native-values), [Gesture and pointer values](/guide/motion/gestures)
 
   ```tsx
   const scroll = useScrollSource();
