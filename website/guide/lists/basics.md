@@ -15,8 +15,6 @@ Add the package next to `react-native-loom`, at the same version (they are relea
 npm install --save-exact @react-native-loom/list@<react-native-loom version>
 ```
 
-Yarn and pnpm take the same package and version; on Expo use `npx expo install @react-native-loom/list` and run `npx expo prebuild` again. Then rebuild the native app: the package adds native code, so a reload is not enough. Without the package the feature does nothing and logs a warning once, naming it.
-
 ## A first list
 
 ```tsx

@@ -19,8 +19,6 @@ Add the package next to `react-native-loom`, at the same version (they are relea
 npm install --save-exact @react-native-loom/startup@<react-native-loom version>
 ```
 
-Yarn and pnpm take the same package and version; on Expo use `npx expo install @react-native-loom/startup` and run `npx expo prebuild` again. Then rebuild the native app: the package adds native code, so a reload is not enough. Without the package the feature does nothing and logs a warning once, naming it.
-
 ## Turn them on
 
 Snapshots need the [Loom JS renderer](/guide/rendering/setup) (`jsRenderer: "loom"`): it records
