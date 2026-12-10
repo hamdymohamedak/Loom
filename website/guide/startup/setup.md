@@ -65,6 +65,16 @@ A prop of `LoomSnapshot` and an option of `capture`. Set to `true` to not save t
 Recording starts with the first render and stops on its own after 20,000 nodes or 20 seconds, so an
 app that never calls `capture` does not keep recording.
 
+## How many files
+
+The store keeps at most 16 files, and a route keeps at most 4 environments. An environment is the
+combination of app version, build number, OS version (`Platform.Version`: the iOS system version,
+the Android API level), color scheme, variant, locale, font scale and window size (rounded to 1 dp). The least recently used file goes first.
+
+An app that draws its own theme can share one snapshot between light and dark with the
+`snapshotIgnoreSystemScheme` setting (Expo option `snapshotIgnoreSystemScheme`,
+`debug.loom.snapshot_ignore_system_scheme` on Android, the `Loom` dictionary on iOS).
+
 ## Name the launch
 
 A snapshot is looked up by the launch key, which says which screen this launch opens.
@@ -80,16 +90,6 @@ from `scene:willConnectToSession:options:`.
 
 The route key you pass to `capture` is the name the snapshot is stored under; the launch key picks
 which stored route a launch replays.
-
-## How many files
-
-The store keeps at most 16 files, and a route keeps at most 4 environments. An environment is the
-combination of app version, build number, OS version (`Platform.Version`: the iOS system version,
-the Android API level), color scheme, variant, locale, font scale and window size (rounded to 1 dp). The least recently used file goes first.
-
-An app that draws its own theme can share one snapshot between light and dark with the
-`snapshotIgnoreSystemScheme` setting (Expo option `snapshotIgnoreSystemScheme`,
-`debug.loom.snapshot_ignore_system_scheme` on Android, the `Loom` dictionary on iOS).
 
 ## Check it works
 

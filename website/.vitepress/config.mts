@@ -195,6 +195,7 @@ export default defineConfig({
             {text: 'Overrides model', link: '/architecture/overrides'},
             {text: 'Frames and the immutable tree', link: '/architecture/frames'},
             {text: 'Implementing a platform', link: '/architecture/platforms'},
+            {text: 'Maintainer commands', link: '/architecture/maintainer-commands'},
           ],
         },
         {
@@ -204,6 +205,7 @@ export default defineConfig({
             {text: 'JS events', link: '/architecture/js-events'},
             {text: 'Building a renderer', link: '/architecture/renderers'},
             {text: 'Snapshots', link: '/architecture/snapshots'},
+            {text: 'How LoomShell replays', link: '/architecture/loomshell'},
             {text: 'Signals', link: '/architecture/signals'},
             {text: 'LoomList', link: '/architecture/lists'},
             {text: 'Native sources', link: '/architecture/native-sources'},
