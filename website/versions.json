@@ -1,9 +1,33 @@
 {
   "latest": "0.89",
-  "next": {"rn": "0.89", "rnfull": "0.89.0-rc.4", "react": "19.3", "reconciler": "0.34.0", "expo": "59"},
+  "next": {
+    "rn": "0.89",
+    "rnfull": "0.89.0-rc.4",
+    "react": "19.3",
+    "reconciler": "0.34.0",
+    "expo": "59"
+  },
   "versions": {
-    "0.89": {"rn": "0.89", "rnfull": "0.89.0-rc.4", "react": "19.3", "reconciler": "0.34.0", "expo": "59"},
-    "0.88": {"rn": "0.88", "rnfull": "0.88.1", "react": "19.3", "reconciler": "0.34.0", "expo": "58"},
-    "0.87": {"rn": "0.87", "rnfull": "0.87.1", "react": "19.2", "reconciler": "0.33.0", "expo": null}
+    "0.89": {
+      "rn": "0.89",
+      "rnfull": "0.89.0",
+      "react": "19.3",
+      "reconciler": "0.34.0",
+      "expo": "59"
+    },
+    "0.88": {
+      "rn": "0.88",
+      "rnfull": "0.88.2",
+      "react": "19.3",
+      "reconciler": "0.34.0",
+      "expo": "58"
+    },
+    "0.87": {
+      "rn": "0.87",
+      "rnfull": "0.87.1",
+      "react": "19.2",
+      "reconciler": "0.33.0",
+      "expo": null
+    }
   }
 }
