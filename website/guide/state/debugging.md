@@ -30,7 +30,7 @@ export default function App() {
 }
 ```
 
-Both have the same tabs.
+Both have the same five tabs: Signals, Renders, Compiler, Snapshots and Renderer. Renderer shows the JS commit counts and timings, the recent commits, and the native commit statistics in a build with profiling.
 
 ## Signals
 

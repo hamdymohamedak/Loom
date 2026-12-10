@@ -1,7 +1,7 @@
 # Performance reporter
 
 Time to interactive, janky frames and a JavaScript profile, measured in the build your users run
-(release included) and shown inside the app.
+(release included, once `enableReleaseTooling` is on: [Configuration](/reference/configuration#enablereleasetooling)) and shown inside the app.
 
 ```tsx
 // index.js, before AppRegistry.registerComponent

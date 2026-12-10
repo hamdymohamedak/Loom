@@ -60,9 +60,8 @@ It is created when the screen mounts and dropped when it unmounts, like `useStat
 
 ## Forms
 
-A `TextInput` isn't a `View` or `Text`, so reading a value into its props is a body read: the
-component renders on each key press. Keep that render small by giving each field its own component,
-and show derived values (a character count, a validation message) in a `Text`, where they are bound:
+`TextInput` and `Switch` bind `value` like `View` and `Text` do: pass a signal or a store field and typing updates
+the native field with no render. Show derived values (a character count, a validation message) in a `Text`, where they are bound:
 
 ```tsx
 function EmailField({form}: {form: {email: string}}) {
@@ -164,7 +163,7 @@ one write. Signals that update natively keep updating, since they cost no commit
 only hears the result, so a signal `value` never has to undo a keystroke:
 
 ```tsx
-<TextInput value={code} onChangeText={t => (code.value = t)} textCase="upper" allowedCharacters="alphanumeric" maxLength={6} />
+<TextInput value={code.value} onChangeText={t => (code.value = t)} textCase="upper" allowedCharacters="alphanumeric" maxLength={6} />
 ```
 
 `textCase` is `'upper'` or `'lower'`; `allowedCharacters` is `'digits'`, `'letters'` or

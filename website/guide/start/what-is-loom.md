@@ -54,7 +54,7 @@ lets them do so without sharing a mutable structure.
 Loom is thread safe too, by a different route. It keeps one mutable tree and computes one commit at a
 time. A commit updates the nodes that changed, lays out what needs it and hands the UI thread one batch
 of view operations. Other threads read the tree between commits, so none of them sees a half-updated
-tree, and the UI thread never waits for the worker. There are no ancestor clones, no diff, and no
+tree, and the UI thread never waits for the worker. There are no ancestor clones, no immutable-tree diff, and no
 commit is ever built twice.
 
 The trade-off is small. Loom does not compute two commits at once, and a thread that needs the tree

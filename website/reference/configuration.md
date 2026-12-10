@@ -248,14 +248,14 @@ library's setup, does not hold up what was just mounted.
 Report main-thread tasks over the budget; see [Finding main-thread jank](/guide/tools/jank-reporter). Read
 on every task, so it can be switched while running.
 
-<p class="api-meta">boolean · default <code>true</code> · Android, debug builds (iOS has no jank reporter yet) · config key <code>jankReporter</code> (Android: <code>loom.jankReporter</code>) · override <code>NSUserDefaults</code> <code>LoomJankReporter</code>; <code>debug.loom.jank</code> (<code>0</code> turns it off)</p>
+<p class="api-meta">boolean · default <code>true</code> · iOS and Android, debug builds · config key <code>jankReporter</code> (Android: <code>loom.jankReporter</code>) · override <code>NSUserDefaults</code> <code>LoomJankReporter</code>; <code>debug.loom.jank</code> (<code>0</code> turns it off)</p>
 
 ### `jankBudgetMs`
 
 Milliseconds a main-thread task may take before the jank reporter reports it. On Android the Java
 half of the reporter is updated with each write.
 
-<p class="api-meta">number · default <code>50</code>; minimum <code>1</code> · Android, debug builds · config key <code>jankBudgetMs</code> (Android: <code>loom.jankBudgetMs</code>) · override <code>NSUserDefaults</code> <code>LoomJankBudgetMs</code>; <code>debug.loom.jank_budget_ms</code></p>
+<p class="api-meta">number · default <code>50</code>; minimum <code>1</code> · iOS and Android, debug builds · config key <code>jankBudgetMs</code> (Android: <code>loom.jankBudgetMs</code>) · override <code>NSUserDefaults</code> <code>LoomJankBudgetMs</code>; <code>debug.loom.jank_budget_ms</code></p>
 
 ### `profileWorker`
 

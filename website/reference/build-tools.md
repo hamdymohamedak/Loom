@@ -90,6 +90,12 @@ behind it, so the bundle carries only the parts of React Native in use instead o
 
 <p class="api-meta"><code>boolean</code> · default <code>true</code></p>
 
+#### `jsRenderer`
+
+Which JS renderer the bundle contains: `'loom'` (default) or `'fabric'`. See [Choosing a renderer](/guide/rendering/setup). The `LOOM_JS_RENDERER` environment variable sets it for one bundle.
+
+<p class="api-meta"><code>'loom' | 'fabric'</code> · default <code>'loom'</code></p>
+
 ### `loomJestModuleNameMapper`
 
 The `moduleNameMapper` the React Native Jest preset would give, pointed at the materialized tree. Jest
@@ -146,7 +152,7 @@ signals or native values in styles):
 The `paths` target is relative to `baseUrl` when you set one (`"../node_modules/..."` for `"baseUrl": "./src"`),
 and to the `tsconfig.json` otherwise.
 
-### `Native values, signals and Animated values in styles`
+### Native values, signals and Animated values in styles
 
 React Native's style types accept only plain numbers and strings, so `opacity: scroll.y.interpolate(...)`
 or `backgroundColor: signal` is a type error on a plain `View`. Loom's tree replaces React Native's own
@@ -159,9 +165,9 @@ drive accept a native value, a Loom signal or an `Animated` value: `opacity`, th
 `lineHeight`. `display` also accepts a signal, and `position` accepts `'sticky'`. Everything else, and a
 wrong value such as `opacity: 'x'`, is still an error.
 
-### `What they add`
+### What they add
 
-- View styles and Image styles: `transition`, `when`, and the state keys such as `':pressed'`
+- View styles: `transition`, `when`, and the state keys such as `':pressed'`
   ([Motion](/reference/motion), [Layout and text](/reference/layout)).
 - Text styles: `when`.
 - `paint` on `View`, `Text`, `ScrollView` and `TextInput`, and `warp` on the same four ([Drawing with paint](/guide/motion/paint), [Warping views](/guide/motion/warp)).

@@ -79,15 +79,15 @@ React DevTools, the element inspector and Fast Refresh connect the same way they
 ReactFabric. Debug builds of Loom's native code also check every commit they receive and stop with
 a precise message if one is malformed; release builds skip the check.
 
+## Style mistakes
+
+With `Loom.propCheck = true` in development, Loom checks each view's style values and logs an error for one that native would
+drop: a color it can't read, a string where a number goes, an unknown key ("did you mean
+`backgroundColor`?"), a value outside an enum. The error names the component, the file and line of
+its JSX, what was expected, and how to fix it. Release builds don't include the check.
+
 ## Next
 
 - [Differences from Fabric](/guide/rendering/differences): the deliberate changes, all in one
   table.
 - [Folding](/guide/rendering/folding): one fiber for a whole tree of views.
-
-## Style mistakes
-
-In development, Loom checks each view's style values and logs an error for one that native would
-drop: a color it can't read, a string where a number goes, an unknown key ("did you mean
-`backgroundColor`?"), a value outside an enum. The error names the component, the file and line of
-its JSX, what was expected, and how to fix it. Release builds don't include the check.

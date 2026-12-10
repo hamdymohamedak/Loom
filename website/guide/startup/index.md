@@ -29,7 +29,7 @@ setting off, nothing in the snapshot path runs.
 
 - **First launch**, or the first after a miss: a normal launch. Loom records the screen while it
   renders, and your `capture` call saves it.
-- **Every later cold launch**: the saved screen appears as soon as the native side is up, while the
+- **Every cold launch after the screen was captured twice alike**: the saved screen appears as soon as the native side is up, while the
   bundle is still loading. Then React hydrates it: views are adopted, handlers attach, and anything
   that changed since the capture is updated in place.
 - **Touches** on the screen before React has adopted it: a tap runs once React has the screen, if it

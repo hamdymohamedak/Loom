@@ -34,7 +34,7 @@ A view inside it has focus.
 
 ### `':hovered'`
 
-A pointer is over it (iPad pointer, Mac).
+A pointer is over it (the iPad pointer on iOS; Android does not set it).
 
 ### `':disabled'`
 
@@ -80,5 +80,5 @@ when: [
   (or the native [`transitions`](/reference/configuration) setting) does the same for the whole app.
 
 States work on any view, also inside FlashList, LegendList and FlatList rows. Later state keys win
-over earlier ones in the order of the table; a state wins over `when`. A mistake in a state value
+over earlier ones in the order they are listed above; a state wins over `when`. With `Loom.propCheck = true`, a mistake in a state value
 logs an error in development naming the component and line.

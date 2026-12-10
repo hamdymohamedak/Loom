@@ -4,6 +4,8 @@ aside: false
 
 # Warping views
 
+`warp` needs the [`@react-native-loom/paint`](/guide/motion/paint#install) package, which also provides the touch and motion sources.
+
 `warp` bends a view like jelly: ripples, waves, a pinch, a swirl, or a page curl. Everything inside
 the view bends with it (text, images, buttons, drawings), but it all stays real and touchable. Only the
 pixels move.
@@ -17,7 +19,7 @@ export function Cover({cover}: {cover: number}) {
   return (
     <View warp={warp.pinch({center: [touch.x, touch.y], radius: 80, strength: 0.8})}>
       <Image source={cover} style={{width: 300, height: 200}} />
-      <Text>Pull to refresh</Text>
+      <Text>Pinch me</Text>
     </View>
   );
 }

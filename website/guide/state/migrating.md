@@ -42,15 +42,7 @@ const coupon = useLoomSignal('');
 <TextInput value={coupon.value} onChangeText={text => (coupon.value = text)} />
 ```
 
-`TextInput` isn't a `View` or `Text`, so reading `coupon.value` in its props is a read in the body,
-and `Checkout` still renders on each key press. To stop that, give the field its own small component,
-so that only the field renders:
-
-```tsx
-function CouponField({coupon}: {coupon: Signal<string>}) {
-  return <TextInput value={coupon.value} onChangeText={text => (coupon.value = text)} />;
-}
-```
+`TextInput` binds `value` the way `View` and `Text` bind their props, so `Checkout` does not render on each key press.
 
 ## Step 2: the cart as a store
 

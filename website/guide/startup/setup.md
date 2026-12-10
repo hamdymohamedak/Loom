@@ -91,6 +91,14 @@ An app that draws its own theme can share one snapshot between light and dark wi
 `snapshotIgnoreSystemScheme` setting (Expo option `snapshotIgnoreSystemScheme`,
 `debug.loom.snapshot_ignore_system_scheme` on Android, the `Loom` dictionary on iOS).
 
+## Check it works
+
+1. Launch once. Loom records the screen and `capture` saves it.
+2. Launch again. Loom records it a second time and compares it with the first.
+3. Launch a third time. The saved screen appears before JavaScript loads.
+
+A screen that renders differently on the first two launches never replays; see [Misses](/guide/startup/misses).
+
 ## Next
 
 - [LoomShell](/guide/startup/loomshell) for screens made of data.

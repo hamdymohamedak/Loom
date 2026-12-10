@@ -15,7 +15,7 @@ Guides: [Performance reporter](/guide/tools/performance-reporter),
 
 ## LoomPerformance: the reporter
 
-Works in release builds.
+Works in release builds when `enableReleaseTooling` is on ([Configuration](/reference/configuration#enablereleasetooling)).
 
 ### `enableReporter`
 
@@ -127,7 +127,7 @@ Guide: [Debugging Loom state](/guide/state/debugging).
 ### `LoomDevOverlay`
 
 The in-app devtools, for apps without the React Native DevTools panel: a pill that opens the Signals,
-Renders, Snapshots and Renderer tabs. Render it once near the root. `bottom` is the distance from the
+Renders, Compiler, Snapshots and Renderer tabs. Render it once near the root. `bottom` is the distance from the
 bottom edge in points (default 90, which clears a tab bar). In production it renders nothing.
 
 <p class="api-meta"><code>ComponentType&lt;&#123;bottom?: number&#125;&gt;</code> · development builds</p>

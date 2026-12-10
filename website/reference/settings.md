@@ -116,43 +116,15 @@ Computes a commit on the submitting thread when the worker is idle. Needs `compu
 
 <p class="api-meta"><code>boolean</code> · read-only unless the build has <code>LOOM_INLINE_COMMITS</code></p>
 
-## Build info
+## Startup settings
 
-### `renderer`
-
-The native renderer in this build.
-
-<p class="api-meta"><code>'loom' | 'fabric'</code> · read-only</p>
-
-### `jsRenderer`
-
-The JS renderer React runs on: Loom's own, or React Native's `ReactFabric`. A startup setting; see [Configuration](/reference/configuration#jsrenderer).
-
-<p class="api-meta"><code>'loom' | 'fabric'</code> · read-only</p>
+Read when the app starts; set natively, not from JavaScript.
 
 ### `jsFold`
 
 Host-only `View` and `Text` subtrees fold into one block. A startup setting; see [Folding](/guide/rendering/folding).
 
 <p class="api-meta"><code>boolean</code> · read-only</p>
-
-### `jsOnMainThread`
-
-JavaScript runs on the thread that owns native views (`loom.js` is `main`). See [Choosing a mode](/guide/start/modes).
-
-<p class="api-meta"><code>boolean</code> · read-only</p>
-
-### `worker`
-
-Layout runs on a worker thread.
-
-<p class="api-meta"><code>boolean</code> · read-only</p>
-
-### `version`
-
-The `react-native-loom` package version.
-
-<p class="api-meta"><code>string</code> · read-only</p>
 
 ### `snapshot`
 
@@ -171,3 +143,35 @@ Prints one trace line per capture, replay and hydration step on the platform log
 Snapshots ignore light and dark mode, so one file serves both.
 
 <p class="api-meta"><code>boolean</code></p>
+
+## Build info
+
+### `renderer`
+
+The native renderer in this build.
+
+<p class="api-meta"><code>'loom' | 'fabric'</code> · read-only</p>
+
+### `jsRenderer`
+
+The JS renderer React runs on: Loom's own, or React Native's `ReactFabric`. A startup setting; see [Configuration](/reference/configuration#jsrenderer).
+
+<p class="api-meta"><code>'loom' | 'fabric'</code> · read-only</p>
+
+### `jsOnMainThread`
+
+JavaScript runs on the thread that owns native views (`loom.js` is `main`). See [Choosing a mode](/guide/start/modes).
+
+<p class="api-meta"><code>boolean</code> · read-only</p>
+
+### `worker`
+
+Layout runs on a worker thread.
+
+<p class="api-meta"><code>boolean</code> · read-only</p>
+
+### `version`
+
+The `react-native-loom` package version.
+
+<p class="api-meta"><code>string</code> · read-only</p>

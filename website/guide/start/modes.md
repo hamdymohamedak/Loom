@@ -101,7 +101,7 @@ In main-thread mode Loom's scheduler knows when the next refresh is due:
   and diffing for large commits (small ones run inline, where a handoff would cost more). The
   main thread is left with your JavaScript and applying views. See
   [What is Loom?](/guide/start/what-is-loom#where-javascript-runs).
-- **Android debug builds report blocks.** The [jank reporter](/guide/tools/jank-reporter) names every task
+- **Debug builds report blocks.** The [jank reporter](/guide/tools/jank-reporter) names every task
   that blocked the main thread, with sampled JavaScript stacks, and shows them as `longtask`
   entries in React Native DevTools.
 

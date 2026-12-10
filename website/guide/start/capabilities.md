@@ -69,7 +69,7 @@ takes FlatList's props. [Why LoomList](/guide/lists/), [Coming from FlatList](/g
 
 ## Paint and warp
 
-`paint` draws shapes, paths, gradients, text and images in a view from a small program, animated
+`paint` draws shapes, paths, gradients and text in a view from a small program, animated
 natively and shared between views. [Drawing with paint](/guide/motion/paint)
 
 ```tsx

@@ -39,8 +39,8 @@ its own thread, on React Native 0.89.
 
 | Library                                | Version           | Notes                                                                                            |
 | -------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------ |
-| react-native-reanimated                | 4.7.1 and 4.8.0   | Animations, layout animations, shared element transitions. See [Reanimated](/guide/motion/reanimated)   |
-| react-native-worklets                  | 0.13.1 and 0.14.0 |                                                                                                  |
+| react-native-reanimated                | 4.7.1, 4.8.0, 4.8.1 | Animations, layout animations, shared element transitions. See [Reanimated](/guide/motion/reanimated)   |
+| react-native-worklets                  | 0.13.x and 0.14.x |                                                                                                  |
 | react-native-screens                   | 4.30.1            | With @react-navigation/native-stack: push, pop, header, modal, transparent modal                 |
 | @react-navigation/native-stack         | 7.21.0            |                                                                                                  |
 | @react-navigation/bottom-tabs          | 7.21.0            |                                                                                                  |

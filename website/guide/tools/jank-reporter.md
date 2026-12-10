@@ -50,7 +50,7 @@ native code several times slower than release.
 
 ## In release builds
 
-`LoomPerformance` records long frames in any build, release included. It's off until you start it,
+`LoomPerformance` records long frames in release builds once the app sets `enableReleaseTooling` ([Configuration](/reference/configuration#enablereleasetooling)); without it the calls do nothing. It's off until you start it,
 and then costs one display-link callback per frame.
 
 ```tsx

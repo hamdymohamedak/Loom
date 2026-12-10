@@ -19,7 +19,7 @@ included. A number is the duration in milliseconds. An array gives properties di
 property takes the first entry that names it. `0` applies changes at once; inside a state style it times
 entering that state.
 
-<p class="api-meta"><code>number | LoomTransitionTiming | ReadonlyArray&lt;LoomTransitionTiming&gt;</code> · View and Image styles</p>
+<p class="api-meta"><code>number | LoomTransitionTiming | ReadonlyArray&lt;LoomTransitionTiming&gt;</code> · View styles</p>
 
 ```tsx
 <View style={{height: open ? 'auto' : 0, overflow: 'hidden', transition: 300}} />
@@ -136,7 +136,7 @@ heading for each shape, option and effect.
 
 ### `paint`
 
-Draws shapes, gradients, text and images behind and in front of a view's children, on `View`, `Text`,
+Draws shapes, gradients and text behind and in front of a view's children, on `View`, `Text`,
 `ScrollView` and `TextInput`. Guide: [Drawing with paint](/guide/motion/paint).
 
 ### `warp`
