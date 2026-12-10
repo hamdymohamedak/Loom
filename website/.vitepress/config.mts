@@ -39,6 +39,7 @@ export default defineConfig({
             {text: 'Getting started', link: '/guide/start/getting-started'},
             {text: 'Manual setup', link: '/guide/start/manual-setup'},
             {text: 'Choosing a mode', link: '/guide/start/modes'},
+            {text: 'Keeping JavaScript fast', link: '/guide/start/keeping-js-fast'},
             {text: 'Upgrading React Native', link: '/guide/start/upgrading'},
           ],
         },
