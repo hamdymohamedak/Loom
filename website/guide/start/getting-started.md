@@ -88,7 +88,7 @@ npx loom setup
 ```
 
 It asks where JavaScript should run, turns on the Loom JS renderer, edits each native, Metro and Babel
-file listed under manual setup below, and offers to run `pod install`. Each edit looks for one anchor
+file listed in [Manual setup](/guide/start/manual-setup), and offers to run `pod install`. Each edit looks for one anchor
 in its file, so custom setups work too. When an anchor is missing, that step changes nothing and prints
 the edit to make by hand, with a link to this page. Running it again is safe. `--dry-run` shows what it
 would change; `--yes` takes the defaults without asking.
@@ -97,72 +97,7 @@ would change; `--yes` takes the defaults without asking.
 
 **4. Build and run** as usual (`npx react-native run-android`, `run-ios`).
 
-**Manual setup.** Make these edits by hand when `setup` skips a step, or to see what it does.
-
-**Android.** Apply Loom's settings script in `android/settings.gradle`:
-
-```groovy
-apply from: file("../node_modules/react-native-loom/integration/android/loom.settings.gradle")
-```
-
-and point the React Native Gradle plugin at Loom's tree in `android/app/build.gradle`:
-
-```groovy
-react {
-  reactNativeDir = file("../../node_modules/.loom/react-native")
-}
-```
-
-Release builds with R8 (`minifyEnabled`) and `shrinkResources` need no extra keep rules: the settings script and
-Loom's classes keep what Loom's native code and startup settings read.
-
-**iOS.** In `ios/Podfile`, load Loom and use its React Native path:
-
-```ruby
-require_relative '../node_modules/react-native-loom/integration/ios/loom_pods'
-require File.join(Loom.react_native_path(__dir__), 'scripts/react_native_pods')
-
-use_react_native!(
-  :path => Loom.react_native_path(__dir__),
-  # ...your existing options...
-)
-```
-
-then run `bundle exec pod install` in `ios/`.
-
-**Metro and the CLI.** Wrap the Metro config in `withLoom`:
-
-```js
-// metro.config.js
-const {getDefaultConfig, mergeConfig} = require('@react-native/metro-config');
-const {withLoom} = require('react-native-loom/integration/metro');
-
-module.exports = withLoom(mergeConfig(getDefaultConfig(__dirname), {}), __dirname);
-```
-
-With another Metro wrapper (a UI kit's, Reanimated's), apply `withLoom` last.
-
-Then point the CLI at the same tree:
-
-```js
-// react-native.config.js
-module.exports = {reactNativePath: require('react-native-loom/integration/reactNativePath')(__dirname)};
-```
-
-The helper materializes the tree when a package manager pruned it (`pnpm install`, a branch switch), so React Native CLI commands keep working without a `postinstall` script.
-
-**The Loom JS renderer** needs no setting: `withLoom` bundles it.
-
-**The Babel plugin**, which makes Loom state work and folds view trees
-([The compiler](/guide/state/compiler)):
-
-```js
-// babel.config.js
-module.exports = {
-  presets: ['module:@react-native/babel-preset'],
-  plugins: ['react-native-loom/babel'],
-};
-```
+**Manual setup.** When `setup` skips a step, or to see what it does, make the edits by hand: [Manual setup](/guide/start/manual-setup).
 
 </template>
 </PlatformTabs>
@@ -181,24 +116,6 @@ nodeLinker: node-modules
 ```
 
 `npx loom setup` (`yarn loom setup`) sets this when it finds Yarn Berry. Delete `.pnp.cjs` and `.pnp.loader.mjs`, run `yarn install`, then run setup again. In a workspace, the setting lives in the repository's root `.yarnrc.yml`.
-
-## iOS with dynamic frameworks
-
-Loom works with `use_frameworks! :linkage => :dynamic`, where React Native builds from source and every pod is its own framework. A library that uses a React Native framework links it by declaring the dependency; for one that does not, add the framework to that pod in `post_install`:
-
-```ruby
-post_install do |installer|
-  installer.pods_project.targets.each do |t|
-    next unless t.name == '<the pod>'
-    t.build_configurations.each do |c|
-      c.build_settings['OTHER_LDFLAGS'] = ['$(inherited)', '-framework "React_FabricImage"', '-framework "CoreModules"']
-    end
-  end
-  react_native_post_install(installer, Loom.react_native_path(__dir__))
-end
-```
-
-`loom setup` points `react_native_post_install` at Loom's tree whatever path expression the Podfile used. Static linkage, the default, needs nothing extra.
 
 ## Optional features
 

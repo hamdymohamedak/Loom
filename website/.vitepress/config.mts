@@ -37,6 +37,7 @@ export default defineConfig({
             {text: 'What is Loom?', link: '/guide/start/what-is-loom'},
             {text: 'What Loom can do', link: '/guide/start/capabilities'},
             {text: 'Getting started', link: '/guide/start/getting-started'},
+            {text: 'Manual setup', link: '/guide/start/manual-setup'},
             {text: 'Choosing a mode', link: '/guide/start/modes'},
             {text: 'Upgrading React Native', link: '/guide/start/upgrading'},
           ],
