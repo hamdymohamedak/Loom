@@ -34,7 +34,7 @@ Options:
 
 ### `loom doctor`
 
-Checks the app and writes nothing. It reports whether the installed `react-native` is one this Loom supports, whether the feature packages match Loom's version, whether `android/build.gradle` meets what the installed `react-native` itself requires (`compileSdk`, `minSdk`, build tools, NDK, read from its own `gradle/libs.versions.toml`), whether Yarn's Plug'n'Play is in the way, and whether each step of `loom setup` is applied. Each problem comes with what to do about it. It exits 1 when there is a problem, so CI can run it.
+Checks the app and writes nothing. It reports whether the installed `react-native` is one this Loom supports, whether each feature package's supported Loom range includes the installed Loom, whether `android/build.gradle` meets what the installed `react-native` itself requires (`compileSdk`, `minSdk`, build tools, NDK, read from its own `gradle/libs.versions.toml`), whether Yarn's Plug'n'Play is in the way, and whether each step of `loom setup` is applied. Each problem comes with what to do about it. It exits 1 when there is a problem, so CI can run it.
 
 ```sh
 $ npx loom doctor

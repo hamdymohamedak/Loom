@@ -13,10 +13,10 @@ snapshots to an app.
 
 ## Install
 
-Add the package next to `react-native-loom`, at the same version (they are released together, and a mismatch stops `loom materialize`):
+Add the package next to `react-native-loom`:
 
 ```sh
-npm install --save-exact @react-native-loom/startup@<react-native-loom version>
+npm install @react-native-loom/startup
 ```
 
 ## Turn them on

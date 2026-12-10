@@ -37,7 +37,7 @@ changes only the app (a generated resource on Android, a generated one-file pod 
 ## Feature packages
 
 Signals, native values and layout are always built in. The optional features are packages the app installs next to
-`react-native-loom`, at the same version. A package that is not installed is not compiled into the app, and its
+`react-native-loom`. Each declares the Loom releases it supports as a peer range, and `loom materialize` stops with an error naming both versions when they don't fit. A package that is not installed is not compiled into the app, and its
 JavaScript is not in the bundle:
 
 ```sh

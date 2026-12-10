@@ -9,10 +9,10 @@ the new one. You write no animation code and no JavaScript runs per frame.
 
 ## Install
 
-Add the package next to `react-native-loom`, at the same version (they are released together, and a mismatch stops `loom materialize`):
+Add the package next to `react-native-loom`:
 
 ```sh
-npm install --save-exact @react-native-loom/transitions@<react-native-loom version>
+npm install @react-native-loom/transitions
 ```
 
 ## Use it
