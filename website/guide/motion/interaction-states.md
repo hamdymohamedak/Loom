@@ -77,7 +77,7 @@ when: [
   `transition: [{properties: ['backgroundColor'], duration: 120}, {properties: ['transform'], duration: 250}]`.
 - `borderColor` animates too (with `opacity`, `backgroundColor`, `borderRadius`, `transform` and the frame).
 - While the system's reduce motion setting is on, every transition is instant. `Loom.transitions = false`
-  (or the native [`transitions`](/reference/configuration) setting) does the same for the whole app.
+  (or the native [`transitions`](/reference/settings#transitions) setting) does the same for the whole app.
 
 States work on any view, also inside FlashList, LegendList and FlatList rows. Later state keys win
 over earlier ones in the order they are listed above; a state wins over `when`. With `Loom.propCheck = true`, a mistake in a state value

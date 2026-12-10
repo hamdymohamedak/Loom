@@ -28,7 +28,7 @@ Every option is optional. A wrong type fails the prebuild with a message naming 
 
 ### `renderer`
 
-Loom's renderer, or plain React Native. See [Configuration](/reference/configuration).
+Loom's renderer, or plain React Native. See [Settings](/reference/settings#build-switches).
 
 <p class="api-meta"><code>boolean</code> · default <code>true</code></p>
 
@@ -89,7 +89,7 @@ Copies the directory (the output of `loom snapshot pull`) into `android/app/src/
 
 ## Features
 
-The optional features are packages you install in the app, each from its own guide; see [Feature packages](/reference/configuration#feature-packages). The plugin takes one setting.
+The optional features are packages you install in the app, each from its own guide; see [Feature packages](/reference/settings#feature-packages). The plugin takes one setting.
 
 ### `enableReleaseTooling`
 

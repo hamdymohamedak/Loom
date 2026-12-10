@@ -62,7 +62,7 @@ Run `npx expo prebuild` and rebuild.
 ## Switching modes
 
 `loom.js` is read at startup, before the JavaScript thread is created, and stays fixed for the
-app's lifetime; see [Configuration](/reference/configuration). One prebuilt Loom serves both
+app's lifetime; see [Settings](/reference/settings). One prebuilt Loom serves both
 modes, so switching recompiles no React Native or Loom code: change `loom.js` in
 `ios/Podfile.properties.json` or `android/gradle.properties`, then run `pod install` or rebuild
 the app. It is a build-time setting: nothing in a built or running app can change it. Desktop and custom hosts call

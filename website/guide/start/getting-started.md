@@ -119,7 +119,7 @@ nodeLinker: node-modules
 
 ## Optional features
 
-Lists, paint, transitions and startup snapshots are separate packages, each installed from its own guide: [LoomList](/guide/lists/basics#install), [paint](/guide/motion/paint#install), [transitions](/guide/motion/style-transitions#install) and [snapshots](/guide/startup/setup#install). [Feature packages](/reference/configuration#feature-packages) describes each.
+Lists, paint, transitions and startup snapshots are separate packages, each installed from its own guide: [LoomList](/guide/lists/basics#install), [paint](/guide/motion/paint#install), [transitions](/guide/motion/style-transitions#install) and [snapshots](/guide/startup/setup#install). [Feature packages](/reference/settings#feature-packages) describes each.
 
 ## Monorepos
 
@@ -192,4 +192,4 @@ module.exports = {preset: '@react-native/jest-preset', ...loomJestConfig(__dirna
 - **Opt into features.** [What Loom can do](/guide/start/capabilities) lists them, each with its guide.
 - **Types.** The `tsconfig.json` step adds Loom's props and style types ([Prop types](/reference/build-tools#prop-types)).
 - **Turn Loom off or remove it.** See [below](#turn-loom-off-or-remove-it).
-- **Every setting** is on [Configuration](/reference/configuration).
+- **Every setting** is on [Settings](/reference/settings).

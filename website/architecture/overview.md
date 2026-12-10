@@ -100,7 +100,7 @@ How JavaScript is scheduled depends on the mode ([Choosing a mode](/guide/start/
   classes ships inside ReactAndroid, so store installs compile the startup path ahead of time. The
   platform text stack is warmed on a background thread.
 - **Views are created while layout runs.** Large first commits send their view creates to the UI
-  thread before layout finishes ([`earlyCreate`](/reference/configuration#earlycreate)).
+  thread before layout finishes ([`earlyCreate`](/reference/settings#earlycreate)).
 - **A snapshot is read before JavaScript.** It is read and parsed when the surface starts (on
   Android, before the runtime exists). On iOS it is replayed in time-boxed slices on the main
   thread, so JavaScript starts while the replay is mounted.

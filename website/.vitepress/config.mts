@@ -169,7 +169,8 @@ export default defineConfig({
         {
           text: 'Build and setup',
           items: [
-            {text: 'Configuration', link: '/reference/configuration'},
+            {text: 'Settings', link: '/reference/settings'},
+            {text: 'Advanced and tuning', link: '/reference/configuration'},
             {text: 'Babel and Metro', link: '/reference/build-tools'},
             {text: 'CLI', link: '/reference/cli'},
             {text: 'Expo plugin', link: '/reference/expo-plugin'},
@@ -178,8 +179,7 @@ export default defineConfig({
         {
           text: 'Runtime API',
           items: [
-            {text: 'Settings and build info', link: '/reference/settings'},
-            {text: 'State', link: '/reference/state'},
+                        {text: 'State', link: '/reference/state'},
             {text: 'LoomList', link: '/reference/loomlist'},
             {text: 'Motion', link: '/reference/motion'},
             {text: 'Native values', link: '/reference/native-values'},
