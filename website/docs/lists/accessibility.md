@@ -11,9 +11,10 @@ Give each row's main view `accessible` and a label, so a screen reader reads a r
 
 ## Right-to-left
 
-Under right-to-left, as with FlatList, a grid fills its columns from the right, a horizontal list starts at the
-right edge and scrolls towards the left, and an `inverted` list mirrors the same way. Text and the content of a row
-follow the layout direction.
+A grid or masonry list follows the layout direction of the list: under right-to-left, including inside a view with
+`direction: 'rtl'`, the first column is at the right edge. A list inside `direction: 'ltr'` stays left to right.
+A horizontal list starts at the right edge when the app is in right-to-left (`I18nManager.isRTL`), and `inverted`
+mirrors as in FlatList. Text and the content of a row follow the layout direction.
 
 `paddingLeft` and `paddingRight` in `contentContainerStyle` are physical sides: they stay on the left and the
 right of the screen.
