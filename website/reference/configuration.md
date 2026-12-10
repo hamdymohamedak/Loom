@@ -20,12 +20,6 @@ JavaScript on its own thread, or on the main thread. Decided at app startup; the
 
 <p class="api-meta"><code>background</code> (default), <code>main</code></p>
 
-### `loom.compileFromSource`
-
-Build Loom from source instead of using the prebuilt. When the property is not set, Android uses the prebuilt only if one is published for the installed version, and builds from source for a Loom linked into the app (`file:` or a workspace) or a version that has no prebuilt. Set it to `false` to require the prebuilt.
-
-<p class="api-meta"><code>true</code>, <code>false</code> (default: the prebuilt when one exists)</p>
-
 ### `loom.releaseProfiling`
 
 Release builds that keep DevTools and tracing, so a release build can be profiled.
@@ -96,8 +90,7 @@ loom.js=main
 `loom.releaseProfiling`), and Hermes keeps React Native's own `com.facebook` coordinates. The
 repository comes from the `LOOM_MAVEN_REPOSITORY` environment variable (a local directory works).
 
-Diagnostics that only exist in a source build, `loom.profile` (C++ and mount timers) and
-`loom.cppTests`, imply `loom.compileFromSource=true`.
+`loom.profile` (C++ and mount timers) and `loom.cppTests` exist only in a build of Loom from source, which is for developing Loom itself.
 
 Runtime settings have their own section below. The `debug.loom.*` system properties are the
 overrides with the highest precedence short of JavaScript (`adb shell setprop <name> <value>`, then

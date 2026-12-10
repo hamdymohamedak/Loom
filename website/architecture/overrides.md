@@ -50,8 +50,7 @@ changed. `node_modules/react-native` itself is never modified. It stays the merg
 
 The overrides patch React-Core and ReactAndroid sources, so an app can't use React Native's own
 prebuilt core binaries. Loom publishes a prebuilt core of its own, one per build type, and uses it
-by default. `loom.compileFromSource=true` builds the materialized tree instead
-([Configuration](/reference/configuration)).
+by default. Building the materialized tree instead is for developing Loom itself.
 
 ## Upgrading and measuring
 

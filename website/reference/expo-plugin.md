@@ -38,12 +38,6 @@ Where JavaScript runs. See [Choosing a mode](/guide/start/modes).
 
 <p class="api-meta"><code>&#x27;main&#x27; | &#x27;background&#x27;</code> · default <code>&#x27;background&#x27;</code></p>
 
-### `compileFromSource`
-
-Build Loom from source instead of using the prebuilt.
-
-<p class="api-meta"><code>boolean</code> · default <code>false</code></p>
-
 ### `releaseProfiling`
 
 Release builds that keep DevTools and tracing.
