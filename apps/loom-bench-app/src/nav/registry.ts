@@ -169,6 +169,7 @@ export const SCREEN_TAB: Record<string, TabName> = {
   'loomlist-reorder-masonry': 'ProfileTab',
   'loomlist-reorder-lists': 'ProfileTab',
   a11y: 'ProfileTab',
+  bindings: 'ProfileTab',
   'loomlist-reorder-nested': 'ProfileTab',
   'loomlist-carousels': 'ProfileTab',
   'loomlist-empty': 'ProfileTab',
