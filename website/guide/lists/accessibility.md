@@ -11,12 +11,9 @@ Give each row's main view `accessible` and a label, so a screen reader reads a r
 
 ## Right-to-left
 
-Text and the content of a row follow the layout direction, as in React Native.
+Under right-to-left, as with FlatList, a grid fills its columns from the right, a horizontal list starts at the
+right edge and scrolls towards the left, and an `inverted` list mirrors the same way. Text and the content of a row
+follow the layout direction.
 
-LoomList itself does not mirror for right-to-left layouts yet:
-
-- A grid fills its columns from the left, so the first item is in the left column.
-- A horizontal list starts at the left edge and scrolls towards the right.
-
-Keep the item order and the scroll direction of a right-to-left screen in mind when you pick `numColumns`
-or `horizontal`.
+`paddingLeft` and `paddingRight` in `contentContainerStyle` are physical sides: they stay on the left and the
+right of the screen.
