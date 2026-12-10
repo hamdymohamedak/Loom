@@ -153,6 +153,8 @@ export const SCREEN_TITLES: Record<string, string> = {
   'loomlist-reorder': 'Reorder',
   'loomlist-reorder-grid': 'Reorder grid',
   'loomlist-reorder-masonry': 'Reorder masonry',
+  'loomlist-reorder-lists': 'Reorder between lists',
+  'loomlist-reorder-nested': 'Reorder nested lists',
   'loomlist-carousels': 'Carousels',
   'loomlist-100k': '100,000 rows',
   'loomlist-feed': 'Feed',
