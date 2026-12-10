@@ -26,7 +26,19 @@ snapshot must match.
 
 ## Over-the-air updates
 
-At startup the JS renderer compares its commit format version with the native build's and stops with a message when they differ. Nothing else between a bundle and the native build is checked, so deliver a bundle to builds of the same Loom version. A feature package adds native code, so installing or removing one needs a new native build before its bundle is delivered.
+A bundle depends on the native build in four ways: the commit buffer format it writes, the programs the Babel plugin compiled into it (list bindings, prebuilt paint), the feature packages it contains, and whether the build is a Loom build. Treat them as one rule.
+
+An update bundle is safe on a binary when all of these match the bundle:
+
+- the same Loom version (`react-native-loom` and every `@react-native-loom/*` package);
+- the same set of feature packages installed;
+- the same `loom.renderer` build switch.
+
+The JS renderer choice (`jsRenderer`) and your own JavaScript can change freely, since the binary carries both renderers' native side.
+
+Anything else needs a new binary first: upgrading Loom or React Native, adding or removing a feature package, or changing the `loom.renderer` switch.
+
+On a mismatch, a development build logs `the JS renderer writes commit format N and native reads M` and carries on. Paint programs of an unsupported version are refused with an error naming the program. A release build checks nothing at run time, so a mismatched bundle misbehaves without a message, for example a list that fails to find its native component. Keep the bundle and the binary on the same Loom version.
 
 How Loom itself follows React Native releases is described in
 [Overrides model](/architecture/overrides).
