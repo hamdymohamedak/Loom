@@ -1,0 +1,108 @@
+# Expo plugin
+
+The `react-native-loom` config plugin applies Loom's Android, iOS and Metro edits on every
+`npx expo prebuild` and writes the startup settings. Read this page for the meaning and default of
+each option.
+
+```json
+{
+  "expo": {
+    "plugins": [
+      [
+        "react-native-loom",
+        {
+          "jsRenderer": "loom",
+          "snapshot": true,
+          "snapshots": {"bundledDir": "loom-snapshots"}
+        }
+      ]
+    ]
+  }
+}
+```
+
+Every option is optional. A wrong type fails the prebuild with a message naming the option. Run
+`prebuild` again after changing one.
+
+## Build switches
+
+### `renderer`
+
+Loom's renderer, or plain React Native. See [Settings](/reference/settings#build-switches).
+
+<p class="api-meta"><code>boolean</code> · default <code>true</code></p>
+
+### `js`
+
+Where JavaScript runs. See [Choosing a mode](/guide/start/modes).
+
+<p class="api-meta"><code>&#x27;main&#x27; | &#x27;background&#x27;</code> · default <code>&#x27;background&#x27;</code></p>
+
+### `releaseProfiling`
+
+Release builds that keep DevTools and tracing.
+
+<p class="api-meta"><code>boolean</code> · default <code>false</code></p>
+
+## Startup settings
+
+Written to the manifest (`loom.<name>`) and the `Loom` dictionary of `Info.plist`.
+
+### `jsRenderer`
+
+[The Loom JS renderer](/guide/rendering/js-renderer), on by default. `'fabric'` bundles React Native's own JS renderer
+instead; the plugin writes the choice into `metro.config.js`.
+
+<p class="api-meta"><code>'fabric' | 'loom'</code> · default <code>'loom'</code></p>
+
+### `jsFold`
+
+[Folding](/guide/rendering/folding). Has an effect only with the Loom JS renderer, the default.
+
+<p class="api-meta"><code>boolean</code> · default <code>true</code></p>
+
+### `snapshot`
+
+[First-screen snapshots](/guide/startup/setup).
+
+<p class="api-meta"><code>boolean</code> · default <code>false</code></p>
+
+### `snapshotTrace`
+
+[Snapshot trace](/guide/startup/debugging).
+
+<p class="api-meta"><code>boolean</code> · default <code>false</code></p>
+
+### `snapshotIgnoreSystemScheme`
+
+One snapshot for light and dark.
+
+<p class="api-meta"><code>boolean</code> · default <code>false</code></p>
+
+## Bundled snapshots
+
+### `snapshots`
+
+Copies the directory (the output of `loom snapshot pull`) into `android/app/src/main/assets/loom-snapshots` and into the iOS app bundle as the folder reference `loom-snapshots`. The directory must exist. See [Bundled snapshots](/guide/startup/bundled).
+
+<p class="api-meta"><code>&#123;bundledDir: string&#125;</code></p>
+
+## Features
+
+The optional features are packages you install in the app, each from its own guide; see [Feature packages](/reference/settings#feature-packages). The plugin takes one setting.
+
+### `enableReleaseTooling`
+
+Keeps `LoomPerformance` and the jank reporter in release builds. Without it they do nothing in a release build.
+
+<p class="api-meta"><code>boolean</code> · default <code>false</code></p>
+
+## Expo SDK
+
+Each Loom release line works with the Expo SDK that ships its React Native minor:
+
+- The 0.88 line works with Expo SDK 58.
+- The 0.89 line works with Expo SDK 59.
+- The 0.87 line has no Expo support: no Expo SDK targets React Native 0.87.
+
+Install the Loom line that matches your SDK's React Native minor ([Getting started](/guide/start/getting-started#loom-and-react-native-versions)).

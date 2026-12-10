@@ -8,7 +8,9 @@
     "dev": "vitepress dev",
     "build": "vitepress build",
     "preview": "vitepress preview",
-    "check-samples": "node scripts/check-samples.mjs"
+    "check-samples": "node scripts/check-samples.mjs",
+    "build:versions": "node scripts/build-versions.mjs",
+    "snapshot": "node scripts/snapshot-version.mjs"
   },
   "devDependencies": {
     "vitepress": "1.6.4"
