@@ -118,7 +118,9 @@ import kotlin.math.min
  */
 public open class ReactEditText public constructor(context: Context) :
     AppCompatEditText(context), LoomDecoratedView {
-  override val decoration: LoomViewDecoration = decorationFor(this)
+  // TextView's constructor calls `invalidate()` (through `setGravity`) before this class's fields exist.
+  private var decorationOnceBuilt: LoomViewDecoration? = null
+  override val decoration: LoomViewDecoration = decorationFor(this).also { decorationOnceBuilt = it }
   private val inputMethodManager: InputMethodManager
   private val TAG: String = ReactEditText::class.java.simpleName
 
@@ -1288,8 +1290,7 @@ public open class ReactEditText public constructor(context: Context) :
   }
 
   override fun invalidate() {
-    // Called by the base constructor, before the property exists.
-    decoration.contentChanged()
+    decorationOnceBuilt?.contentChanged()
     super.invalidate()
   }
 
