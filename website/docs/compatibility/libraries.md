@@ -122,3 +122,10 @@ Some library releases predate the newest React Native minor and declare support 
 before it (an older Reanimated on a newer React Native minor, for example). Where such a release fails to build or
 misbehaves on the new minor itself, independently of Loom, Loom's integration applies the smallest build-level fix
 that makes it work, without modifying `node_modules`.
+
+## Patching React Native
+
+An app's patch to `react-native` (pnpm `patchedDependencies`, patch-package or Yarn patches) keeps working. A file Loom does not replace carries the patch through to the build. For a file Loom replaces, Loom applies the same patch to its own copy, hunk by hunk, each time it materializes the tree. A hunk that already holds is skipped, and one that does not fit is reported as a warning naming the file, because Loom changes that code.
+
+To change a file Loom replaces in a way the app's patch cannot express, patch `react-native-loom` itself: the files under its `src` folder are what the tree is built from, and a change to them materializes the tree again on the next build. Edits made inside `node_modules/.loom/react-native` are overwritten.
+
