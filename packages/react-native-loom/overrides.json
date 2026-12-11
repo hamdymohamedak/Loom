@@ -2412,6 +2412,13 @@
       "area": "types",
       "baseHash": "cadc9a5ae7a88836de871811abe97f5b47902b18a35272443eaf52d058b5ca96",
       "layer": "core"
+    },
+    {
+      "type": "patch",
+      "file": "ReactAndroid/src/main/java/com/facebook/react/runtime/CoreReactPackage.kt",
+      "area": "startup",
+      "layer": "android",
+      "baseHash": "7ab6873a76ada45c78693b8d0f34302c582320324cb511e43b8accb2a96c7120"
     }
   ]
 }
