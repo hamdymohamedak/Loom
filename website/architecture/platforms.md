@@ -225,8 +225,14 @@ the phases in this order:
 1. **CreateAndProps.** `DirectCreateOperation` (tag, layoutable, componentName, props, optional
    `parsedProps`) and `DirectUpdatePropsOperation` (tag, props, optional `parsedProps`). `props` is
    the whole prop set on create and the changed keys on update, with resets as explicit nulls;
-   which components receive diffs is a trait. `parsedProps` is set only for components with their
+   which components receive diffs is a trait. `parsedProps` is set for components with their
    own `ComponentDescriptor`; a host that builds `Props` objects uses it instead of re-parsing.
+
+   An update with `animationFrame` set is what a layout animation shows, not React's props: a frame, or
+   a view hidden and shown again around a transition. `parsedProps` is then set for every component
+   and holds everything to draw, and `props` may leave out what it changed. Keep the last props
+   that came without the flag: the next update without it continues from those. The update can be in a
+   commit's batch, so read its own flag and not the batch's.
 
    Props are `LoomProps` ([Props](#props)), not maps.
 2. **Removes.** `DirectRemoveOperation` (parentTag, tag, index): detach, but keep the view alive
